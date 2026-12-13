@@ -4,7 +4,7 @@ import { Product } from '../../types/docket';
 import { Button, IconButton, Tag } from '../ui';
 import './CustomComponents.css';
 
-interface CompareFloatProps {
+export interface CompareFloatProps {
   visible: boolean;
   products: Product[];
   onRemove: (id: string) => void;
@@ -26,29 +26,39 @@ export const CompareFloat: React.FC<CompareFloatProps> = ({
   if (!visible) return null;
 
   return (
-    <aside className="dk-compare-float" aria-label="Comparison session tracker">
+    <div className="dk-compare-float" role="region" aria-label="Comparison tray">
       <div className="dk-compare-float__tags">
         {products.map(p => (
-          <Tag key={p.id} label={p.name.split(' (')[0]} selected onClick={() => onRemove(p.id)} />
+          <Tag key={p.id} label={p.name} selected onClick={() => onRemove(p.id)} />
         ))}
-        {/* Always keep default Tag when 0 selected, or to add more products via search */}
-        <Tag label="Add product" selected={false} onClick={onAddMore} />
+        <Tag
+          label={products.length === 0 ? 'Add product' : 'Add'}
+          selected={false}
+          onClick={onAddMore}
+        />
       </div>
 
       <div className="dk-compare-float__actions">
-        {products.length > 0 && (
-          <Button variant="outline" size="sm" onClick={onSaveComparison}>
-            <Bookmark size={13} />
-            Save
-          </Button>
-        )}
-        <Button variant="fill" size="sm" disabled={products.length < 2} onClick={onOpenCompare}>
-          Compare ({products.length})
+        <Button variant="fill" disabled={products.length === 0} onClick={onOpenCompare}>
+          Compare{products.length > 0 ? ` (${products.length})` : ''}
         </Button>
-        <IconButton variant="transparent" aria-label="Close compare float" onClick={onDismiss} style={{ width: 30, height: 30 }}>
-          <X size={16} />
+        <IconButton
+          variant="outline"
+          aria-label="Save comparison to profile"
+          title="Save comparison"
+          onClick={onSaveComparison}
+        >
+          <Bookmark size={20} />
+        </IconButton>
+        <IconButton
+          variant="transparent"
+          aria-label="Close comparison tray"
+          title="Close"
+          onClick={onDismiss}
+        >
+          <X size={20} />
         </IconButton>
       </div>
-    </aside>
+    </div>
   );
 };

@@ -1,10 +1,10 @@
 import React from 'react';
 import { Bookmark } from 'lucide-react';
 import { Product } from '../../types/docket';
-import { Button, IconButton } from '../ui';
+import { Button, IconButton, ProsCons } from '../ui';
 import './CustomComponents.css';
 
-interface ProductCardProps {
+export interface ProductCardProps {
   product: Product;
   format?: 'grid' | 'list';
   isCompared: boolean;
@@ -34,52 +34,43 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         role="button"
         tabIndex={0}
         onKeyDown={e => { if (e.key === 'Enter') onOpen(); }}
+        aria-label={`Open ${product.name}`}
       >
         <span className="dk-pcard__glyph">{product.imageGlyph}</span>
-        <span className="t-caption">{product.brand} · {product.releaseYear}</span>
+        <span className="t-caption" style={{ fontSize: 11 }}>{product.brand} · {product.releaseYear}</span>
       </div>
 
       <div className="dk-pcard__body">
         <div className="dk-pcard__header">
-          <div style={{ minWidth: 0 }}>
+          <div className="dk-pcard__title-stack">
             <button type="button" className="dk-pcard__title" onClick={onOpen}>
               {product.name}
             </button>
             <div className="dk-pcard__meta">
-              ${product.price.toLocaleString()} · {reviewCount} {reviewCount === 1 ? 'log' : 'logs'} · Score {product.docketScore}
+              ${product.price.toLocaleString()} · {product.docketScore}/100 · {reviewCount} reviews
             </div>
           </div>
-
           <IconButton
             variant="transparent"
+            active={isBookmarked}
             aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark product'}
             onClick={onToggleBookmark}
-            style={{ width: 28, height: 28, color: isBookmarked ? 'var(--text-heading)' : 'var(--icon-action)' }}
+            style={{ color: 'var(--icon-action)' }}
           >
-            <Bookmark size={16} fill={isBookmarked ? 'currentColor' : 'none'} />
+            <Bookmark size={22} fill={isBookmarked ? 'currentColor' : 'none'} />
           </IconButton>
         </div>
 
-        {format === 'list' && (
-          <div style={{ margin: '2px 0 4px' }}>
-            <Button variant={isCompared ? 'fill' : 'outline'} size="sm" onClick={onToggleCompare}>
-              {isCompared ? 'In Compare' : 'Compare'}
-            </Button>
-          </div>
-        )}
+        <ProsCons pro={product.topPro} con={product.topCon} padding="none" />
 
-        <div className="dk-pros-cons" style={format === 'list' ? { marginTop: 'auto' } : undefined}>
-          <div className="dk-pro-line" title={product.topPro}>{product.topPro}</div>
-          <div className="dk-con-line" title={product.topCon}>{product.topCon}</div>
+        <div className="dk-pcard__footer">
+          <Button
+            variant={isCompared ? 'fill' : 'outline'}
+            onClick={onToggleCompare}
+          >
+            {isCompared ? 'Compared ✓' : 'Compare'}
+          </Button>
         </div>
-
-        {format === 'grid' && (
-          <div className="dk-pcard__footer">
-            <Button variant={isCompared ? 'fill' : 'outline'} size="sm" onClick={onToggleCompare}>
-              {isCompared ? 'In Compare' : 'Compare'}
-            </Button>
-          </div>
-        )}
       </div>
     </article>
   );

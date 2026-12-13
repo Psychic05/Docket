@@ -1,7 +1,7 @@
 import React from 'react';
 import './DocketPrimitives.css';
 
-export type ButtonVariant = 'fill' | 'outline' | 'secondary' | 'transparent';
+export type ButtonVariant = 'fill' | 'outline' | 'secondary' | 'transparent' | 'skeleton';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

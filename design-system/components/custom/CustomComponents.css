@@ -1,37 +1,39 @@
 /* ==========================================================================
-   Docket v5 Custom Domain Components (Exact Figma Visual Grammar)
+   Docket_Proto Custom Domain Components — 1:1 Figma Parity
+   Strictly Flat (zero drop shadows), 2px borders, exact Figma geometry
    ========================================================================== */
 
-/* --- NAVBAR (matches v5 Figma: hamburger + Docket | centered Search | Compare, Sign Up, Log In) --- */
+/* --- NAVBAR (Figma: 430:2049 — 80px height, 20px padding, 2px bottom border) --- */
 .dk-nav {
   position: sticky;
   top: 0;
   z-index: 500;
-  background: var(--surface-page);
+  background: var(--surface-default-secondary);
   border-bottom: var(--border-width-md) solid var(--border-default);
 }
 .dk-nav__inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--rail-padding);
-  height: 64px;
+  padding: 0 var(--space-xl); /* 20px */
+  height: 80px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-lg);
 }
 .dk-nav__left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm); /* 8px */
 }
 .dk-nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: 22px;
+  font-size: var(--h6-size); /* 24px */
+  line-height: var(--h6-lh); /* 28px */
   color: var(--text-heading);
   background: none;
   border: none;
@@ -41,18 +43,18 @@
 .dk-nav__search {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-md); /* 12px */
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: 0 12px;
-  height: 36px;
+  border-radius: var(--radius-md); /* 2px */
+  padding: var(--space-sm) var(--space-md); /* 8px 12px */
+  height: 40px;
   min-width: 140px;
-  width: 220px;
-  background: var(--surface-page);
+  width: 240px;
+  background: var(--surface-default-secondary);
   transition: width 0.15s ease, border-color 0.15s ease;
 }
 .dk-nav__search:focus-within {
-  width: 320px;
+  width: 340px;
   border-color: var(--border-action);
 }
 .dk-nav__search input {
@@ -60,7 +62,9 @@
   outline: none;
   background: transparent;
   width: 100%;
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: var(--body-md-size); /* 16px */
+  line-height: var(--body-md-lh); /* 20px */
   color: var(--text-heading);
 }
 .dk-nav__search input::placeholder {
@@ -70,66 +74,43 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
+  gap: var(--space-md); /* 12px */
 }
 .dk-avatar-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 10px 0 6px;
+  gap: var(--space-sm);
+  height: 40px;
+  padding: 0 var(--space-md) 0 var(--space-xs);
   border-radius: var(--radius-md);
   border: var(--border-width-md) solid var(--border-default);
-  background: var(--surface-page);
+  background: var(--surface-default-secondary);
   color: var(--text-heading);
-  font-size: 13px;
+  font-size: var(--body-sm-size);
   cursor: pointer;
 }
 .dk-avatar-btn:hover {
   border-color: var(--border-action);
 }
 .dk-avatar-circle {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
   border: var(--border-width-md) solid var(--border-default);
-  background: var(--surface-default);
-  color: var(--text-heading);
-  font-weight: 500;
-  font-size: 11px;
+  background: var(--surface-default-secondary);
+  color: var(--text-body);
+  font-weight: 400;
+  font-size: var(--body-sm-size);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-/* Avatar Group (stacked verified owner circles like Product & Compare v5) */
-.dk-avatar-group {
-  display: inline-flex;
-  align-items: center;
-}
-.dk-avatar-group__item {
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  border: var(--border-width-md) solid var(--border-default);
-  background: var(--surface-page);
-  color: var(--text-heading);
-  font-size: 10px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: -6px;
-}
-.dk-avatar-group__item:first-child {
-  margin-left: 0;
-}
-
-/* --- FOOTER (pure white v5 footer with 2 right-aligned link columns) --- */
+/* --- FOOTER (Figma: 581:5309 — 48px 80px 32px, 40px gap, H5 brand, 2 link cols) --- */
 .dk-footer {
   border-top: var(--border-width-md) solid var(--border-default);
-  background: var(--surface-page);
+  background: var(--surface-default-secondary);
   margin-top: 72px;
   padding: 48px 0 32px;
 }
@@ -144,8 +125,16 @@
 .dk-footer__top {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 32px;
+}
+.dk-footer__brand {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--h5-size); /* 32px */
+  line-height: var(--h5-lh); /* 40px */
+  color: var(--text-heading);
 }
 .dk-footer__cols {
   display: flex;
@@ -155,21 +144,25 @@
 .dk-footer__col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 .dk-footer__col-title {
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: var(--caption-size); /* 12px */
+  line-height: var(--caption-lh); /* 16px */
+  font-weight: 300;
   text-transform: uppercase;
   color: var(--text-caption);
-  margin-bottom: 4px;
 }
 .dk-footer__link {
   background: none;
   border: none;
   padding: 0;
   text-align: left;
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: var(--body-sm-size); /* 12px */
+  line-height: var(--body-sm-lh); /* 16px */
+  font-weight: 400;
   color: var(--text-body);
   cursor: pointer;
 }
@@ -177,24 +170,27 @@
   color: var(--text-action);
 }
 .dk-footer__bottom {
-  border-top: 1px solid var(--border-default);
-  padding-top: 20px;
+  border-top: var(--border-width-sm) solid var(--border-default);
+  padding-top: 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--caption-size);
+  line-height: var(--caption-lh);
+  font-weight: 300;
   color: var(--text-caption);
 }
 
-/* --- PRODUCT CARD (exact v5 Figma Grid & List anatomy) --- */
+/* --- PRODUCT CARD (Figma: 433:2791 Grid / 459:11817 List / Compact) --- */
 .dk-pcard {
-  background: var(--surface-page);
+  background: var(--surface-default-secondary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: 12px;
+  border-radius: var(--radius-lg); /* 4px */
+  padding: var(--space-sm); /* 8px */
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-xl); /* 20px */
+  min-width: 240px;
   transition: border-color 0.12s ease;
 }
 .dk-pcard:hover {
@@ -203,20 +199,27 @@
 .dk-pcard--list {
   flex-direction: row;
   align-items: stretch;
-  gap: 16px;
-  padding: 14px;
+  gap: var(--space-lg); /* 16px */
+  padding: var(--space-md); /* 12px */
+}
+.dk-pcard__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm); /* 8px */
+  width: 100%;
 }
 .dk-pcard__thumb {
-  aspect-ratio: 1 / 0.88;
+  aspect-ratio: 4 / 3;
+  min-height: 100px;
   width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-md); /* 2px */
   background: var(--surface-default);
-  border: 1px solid var(--border-default);
+  border: var(--border-width-sm) solid var(--border-default);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-xs);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -234,7 +237,7 @@
 .dk-pcard__body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-md); /* 12px */
   flex: 1;
   min-width: 0;
 }
@@ -242,13 +245,20 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-sm);
+}
+.dk-pcard__title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm); /* 8px */
+  flex: 1;
+  min-width: 0;
 }
 .dk-pcard__title {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: 19px;
-  line-height: 23px;
+  font-size: var(--h6-size); /* 24px */
+  line-height: var(--h6-lh); /* 28px */
   color: var(--text-heading);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -264,113 +274,103 @@
   color: var(--text-action);
 }
 .dk-pcard__meta {
-  font-size: 12px;
-  line-height: 16px;
+  font-family: var(--font-body);
+  font-size: var(--caption-size); /* 12px */
+  line-height: var(--caption-lh); /* 16px */
+  font-weight: 300;
   color: var(--text-caption);
-  margin-top: 2px;
-}
-.dk-pros-cons {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.dk-pro-line,
-.dk-con-line {
-  font-size: 12px;
-  line-height: 16px;
-  padding: 5px 8px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dk-pro-line {
-  background: var(--surface-success);
-  color: var(--text-success);
-}
-.dk-con-line {
-  background: var(--surface-error);
-  color: var(--text-error);
 }
 .dk-pcard__footer {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
   margin-top: auto;
-  padding-top: 6px;
 }
 
-/* --- METRICS GRID (exact v5 white bordered boxes with colored score text & ? icon) --- */
+/* --- METRICS GRID (Figma: 410:385 & .metric-item 346:1436 — 2px radius, 12px padding, 6px gap) --- */
 .dk-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md); /* 12px */
 }
 .dk-metric {
-  background: var(--surface-page);
+  background: var(--surface-default-secondary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: 14px;
+  border-radius: var(--radius-md); /* 2px */
+  padding: var(--space-md); /* 12px */
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.dk-metric__top {
-  display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
-.dk-metric__label { font-size: 12px; color: var(--text-caption); }
-.dk-metric__score {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: 26px;
-  line-height: 32px;
-  color: var(--text-heading);
-}
-.dk-metric--good .dk-metric__score { color: var(--text-success); }
-.dk-metric--moderate .dk-metric__score { color: var(--text-heading); }
-.dk-metric--bad .dk-metric__score { color: var(--text-error); }
-.dk-metric__summary { font-size: 12px; line-height: 16px; color: var(--text-body); }
-
-/* --- REVIEW CARD (exact v5 Figma anatomy: bordered profile bar, bordered pros/cons box, bordered body box, thumb, Reply outline) --- */
-.dk-rcard {
-  background: var(--surface-page);
-  border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-xl);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.dk-rcard__profile-bar {
-  border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.dk-rcard__author {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.dk-rcard__box {
-  border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: 10px 12px;
+.dk-metric__stack {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.dk-metric__label {
+  font-family: var(--font-body);
+  font-size: var(--caption-size); /* 12px */
+  line-height: var(--caption-lh); /* 16px */
+  font-weight: 300;
+  color: var(--text-caption);
+}
+.dk-metric__score {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--h6-size); /* 24px */
+  line-height: var(--h6-lh); /* 28px */
+  color: var(--text-heading);
+}
+.dk-metric--good .dk-metric__score { color: var(--text-success); }
+.dk-metric--moderate .dk-metric__score { color: var(--text-warning); }
+.dk-metric--bad .dk-metric__score { color: var(--text-error); }
+.dk-metric__summary {
+  font-family: var(--font-body);
+  font-size: var(--body-sm-size); /* 12px */
+  line-height: var(--body-sm-lh); /* 16px */
+  font-weight: 400;
+  color: var(--text-body);
+}
+
+/* --- REVIEW CARD (Figma: 459:12303 — 8px radius, 12px padding, 16px gap) --- */
+.dk-rcard {
+  background: var(--surface-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
+  border-radius: var(--radius-xl); /* 8px */
+  padding: var(--space-md); /* 12px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg); /* 16px */
+}
+.dk-rcard__profile-bar {
+  background: var(--surface-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
+  border-radius: var(--radius-lg); /* 4px */
+  padding: var(--space-md); /* 12px */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.dk-rcard__body-box {
+  background: var(--surface-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
+  border-radius: var(--radius-md); /* 2px */
+  padding: var(--space-sm) var(--space-md); /* 8px 12px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
 }
 .dk-rcard__body {
-  font-size: 13px;
-  line-height: 20px;
+  font-family: var(--font-body);
+  font-size: var(--body-md-size); /* 16px */
+  line-height: var(--body-md-lh); /* 20px */
+  font-weight: 400;
   color: var(--text-body);
 }
 .dk-rcard__body.is-clamped {
@@ -381,63 +381,64 @@
 }
 .dk-rcard__thumbs {
   display: flex;
-  gap: 8px;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
 }
 .dk-rcard__thumb {
-  width: 96px;
-  height: 96px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-default);
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-md); /* 2px */
+  border: var(--border-width-sm) solid var(--border-default);
   background: var(--surface-default);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--caption-size);
   color: var(--text-caption);
 }
 .dk-rcard__replies {
   border-top: var(--border-width-md) solid var(--border-default);
-  padding-top: 10px;
+  padding-top: var(--space-md);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 .dk-reply-item {
   background: var(--surface-default);
   border: var(--border-width-md) solid var(--border-default);
   border-radius: var(--radius-lg);
-  padding: 8px 12px;
+  padding: var(--space-sm) var(--space-md);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
-/* --- COMPARE FLOAT (Strictly flat, 8px radius, 2px action border) --- */
+/* --- COMPARE FLOAT (Figma: 646:6430 — 8px radius, 2px default border, 12px padding, 24px gap) --- */
 .dk-compare-float {
   position: fixed;
-  bottom: 20px;
+  bottom: var(--space-xl);
   left: 50%;
   transform: translateX(-50%);
   z-index: 800;
-  background: var(--surface-page);
-  border: var(--border-width-md) solid var(--border-action);
-  border-radius: var(--radius-xl);
-  padding: 10px 14px;
+  background: var(--surface-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
+  border-radius: var(--radius-xl); /* 8px */
+  padding: var(--space-md); /* 12px */
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--layout-gap); /* 24px */
   max-width: calc(100vw - 32px);
   flex-wrap: wrap;
 }
 .dk-compare-float__tags {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-md); /* 12px */
   flex-wrap: wrap;
 }
 .dk-compare-float__actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-md); /* 12px */
   margin-left: auto;
 }
