@@ -1,0 +1,136 @@
+---
+name: docket-navigation-elements
+description: >-
+  Complete reference and usage guide exclusively for the Navigation Components
+  group in the Docket_Proto Figma design system (Button, Button Group, Icon
+  Button, Link, Breadcrumb, Tab Bar, Navbar, Pagination Bar, and Footer).
+  Teaches AI agents which navigation components exist, their exact variants,
+  configurable properties, and how nested sub-components relate.
+---
+
+# docket-navigation-elements (`Docket_Proto` — Navigation Components Only)
+
+> **Scope Boundary:** This skill covers **exclusively** the components inside the **`→ NAVIGATION COMPONENTS`** group of `Docket_Proto` (`fileKey: 6df8vFHs9fIKwtwpfhfjIG`). Do **not** assume or reference components from Form, Data Display, or Custom Components here.
+
+---
+
+## 1. Available Navigation Components (Public vs. Internal)
+
+Always instantiate **Public Components** on screens. Dot-prefixed components (`.`) are **internal building blocks**—never place them standalone; configure them *inside* their parent public component.
+
+| Public Component | Figma Type & ID | Internal Sub-Component(s) Used | Primary Purpose |
+|---|---|---|---|
+| **`Button`** | `COMPONENT_SET` (`311:1845`) | — | Main interactive CTA when a text label is needed (`Fill`, `Outline`, `Transparent`, `Secondary`). |
+| **`Button Group`** | `COMPONENT_SET` (`316:6105`) | `.button-group-item` (`316:5911`) | Groups related buttons/options in the same category (`Default` text+icon or `Icon`-only). Flexible item count. |
+| **`Icon Button`** | `COMPONENT_SET` (`311:2065`) | — | Interactive CTA when **no text label** is needed; the icon is the sole signifier. |
+| **`Link`** | `COMPONENT_SET` (`313:3875`) | — | Inline navigation link to other pages. Right icon should always remain visible to indicate a link. |
+| **`Breadcrumb`** | `COMPONENT` (`314:4532`) | `.breadcrumb-items` (`314:4327`) | Displays the hierarchical path of pages taken by the user. Item count is flexible. |
+| **`Tab Bar`** | `COMPONENT` (`315:5637`) | `.tab-items` (`315:5235`) | Horizontal tab switcher for sections/pages. Flexible item count, **max 8 items**. |
+| **`Navbar`** | `COMPONENT_SET` (`430:2048`) | `.navbar-search` (`432:2288`) | Top navigation bar across all screen types (`Default` vs. `Search` × `Guest`, `Logged In`, `Onboarding`). |
+| **`Pagination Bar`** | `COMPONENT` (`575:5190`) | — | Page-number navigation bar with optional results context text for search results or long lists. |
+| **`Footer`** | `COMPONENT` (`581:5309`) | — | Bottom page footer chrome across Docket screens. |
+
+---
+
+## 2. Composition & Relationship Map
+
+```text
+Button (311:1845)          ──▶ Standalone CTA (Fill | Outline | Transparent | Secondary)
+Icon Button (311:2065)     ──▶ Standalone icon-only CTA (Fill | Outline | Transparent)
+Link (313:3875)            ──▶ Standalone inline link (keep Icon Right=true)
+Pagination Bar (575:5190)  ──▶ Standalone pagination strip (9 visibility/text toggles)
+Footer (581:5309)          ──▶ Standalone page footer chrome
+
+Button Group (316:6105) [Type=Default | Icon]
+ └── .button-group-item (316:5911) × N [Status: Default | Hover | Disabled | Focus | Selected]
+
+Breadcrumb (314:4532)
+ └── .breadcrumb-items (314:4327) × N
+      ├── Leading items (1..N-1): Icon Right#313:42 = true (chevron-right)
+      └── Last / current item (N): Icon Right#313:42 = false (use Type=Active if highlighted)
+
+Tab Bar (315:5637)
+ └── .tab-items (315:5235) × 1..8 [Type=Selected for active tab, Type=Default for inactive]
+
+Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboarding]
+ └── .navbar-search (432:2288) [Type=Default (compact icon) | Expanded (search field)]
+```
+
+---
+
+## 3. Component-by-Component Specifications
+
+### 3.1 `Button` (`311:1845` — `COMPONENT_SET`)
+- **Usage:** Main interactive CTA when a text label is needed. Icons are optional.
+  - **Do:** Use at most **1 Primary (`Type=Fill`) CTA per section**; use `Secondary`, `Outline`, and `Transparent` for lower-priority actions. Use direct Verb + Noun labels.
+  - **Don't:** Place two Primary (`Type=Fill`) buttons side-by-side or add drop shadows.
+- **Variants (`Status` × `Type` — `16` total):**
+  - `Status`: `Default`, `Hover`, `Focus`, `Disabled`
+  - `Type`: `Fill` (primary CTA, default), `Outline` (secondary action), `Transparent` (tertiary action), **`Secondary`** (secondary surface CTA).
+- **Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`), `Icon Right#311:7` (`BOOLEAN`, `true`), `↪ Icon Right#311:9` (`INSTANCE_SWAP`).
+
+### 3.2 `Button Group` (`316:6105`) & `.button-group-item` (`316:5911`)
+- **Usage:** Displays multiple related buttons/choices in the same category (e.g., SKU variant selector, Grid/List mode toggle). Never use `.button-group-item` standalone.
+  - **Do:** Use for local display mode switches or in-place filters (**2–4 options**).
+  - **Don't:** Use for top-level view switching (use `Tab Bar`) or 5+ options (use `Dropdown`).
+- **`Button Group` Variants (`2`):** `Type=Default` (`316:6067`), `Type=Icon` (`316:6106`).
+- **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover`, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `border/active`, `text/active`, `icon/active`)*; `Type`: `Default`, `Icon`.
+- **`.button-group-item` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon#311:6` (`BOOLEAN`, `true`), `↪ Icon#311:8` (`INSTANCE_SWAP`).
+
+### 3.3 `Icon Button` (`311:2065` — `COMPONENT_SET`)
+- **Usage:** Interactive CTA when no text label is needed and the icon is the main signifier.
+- **Variants (`12`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Fill`, `Outline`, `Transparent`.
+- **Properties:** `Icon#311:8` (`INSTANCE_SWAP`).
+
+### 3.4 `Link` (`313:3875` — `COMPONENT_SET`)
+- **Usage:** Inline navigation links to other pages. Left icon is optional; **right icon should always remain enabled (`true`)** to indicate a link.
+- **Variants (`16`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default`, `Underlined`, `Action`, `Act-Underlined`.
+- **Properties:** `Label#313:41` (`TEXT`, `"Link"`), `Icon Left#313:44` (`BOOLEAN`, `true`), `↪ Icon Left#313:45` (`INSTANCE_SWAP`), `Icon Right#313:42` (`BOOLEAN`, `true`), `↪ Icon Right#313:43` (`INSTANCE_SWAP`).
+
+### 3.5 `Breadcrumb` (`314:4532`) & `.breadcrumb-items` (`314:4327`)
+- **Usage:** Displays the path of pages taken by the user. Flexible item count. Never use `.breadcrumb-items` standalone.
+- **`.breadcrumb-items` Variants (`16`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default`, `Underlined`, **`Active`**, `Act-Underlined`.
+- **`.breadcrumb-items` Properties:** `Label#313:41` (`TEXT`, `"Link"`), `Icon Right#313:42` (`BOOLEAN`, `true` — **set `false` on the last item**), `↪ Icon Right#313:43` (`INSTANCE_SWAP`).
+
+### 3.6 `Tab Bar` (`315:5637`) & `.tab-items` (`315:5235`)
+- **Usage:** Displays section/page tabs to switch views. Flexible item count (**2–5 tabs recommended**, max 8). Never use `.tab-items` standalone.
+  - **Do:** Use for top-level view/section switching.
+  - **Don't:** Use for local mode toggles (use `Button Group`) or form inputs (use `Dropdown`).
+- **`.tab-items` Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default` (inactive), `Selected` (active, uses `border/active`, `text/active`, `icon/active`).
+- **`.tab-items` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`).
+
+### 3.7 `Navbar` (`430:2048` — `COMPONENT_SET`) & `.navbar-search` (`432:2288`)
+- **Usage:** Top navigation bar for all screen types; pick the variant matching the screen and auth state. Never use `.navbar-search` standalone.
+  - **Do:** Always use the built-in `Navbar` variants as designed.
+  - **Don't:** Detach or invent ad-hoc navigation bars or custom icons.
+- **`Navbar` Variants (`5`):**
+  - `Type=Default, Status=Guest` (`430:2047`) — Home / public landing (no inline search icon).
+  - `Type=Default, Status=Logged In` (`430:2202`) — Authenticated default view.
+  - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding flow header.
+  - `Type=Search, Status=Guest` (`430:2049`) — Public Product / Search / Compare screens with search trigger.
+  - `Type=Search, Status=Logged In` (`430:2217`) — Authenticated Product / Search / Compare screens with search trigger.
+- **`.navbar-search` Variants (`2`):** `Type=Default` (`432:2287`, compact icon to conserve space), `Type=Expanded` (`432:2289`, open search field).
+
+### 3.8 `Pagination Bar` (`575:5190` — `COMPONENT`)
+- **Usage:** Displays page numbers and optional item range context on Search Results or long review lists.
+- **Properties:**
+  - `Context#575:7` (`BOOLEAN`, `true`) / `↪ Context#575:8` (`TEXT`, `"Showing 1–12 of 218 verified owner logs"`)
+  - `Prev Button#575:9` (`BOOLEAN`, `true`), `Next Button#575:10` (`BOOLEAN`, `true`)
+  - `Page 1#575:11`, `Page 2#575:12`, `Page 3#575:13`, `Dots#575:14`, `Last Page#575:15` (all `BOOLEAN`, default `true`)
+
+### 3.9 `Footer` (`581:5309` — `COMPONENT`)
+- **Usage:** Standard bottom page footer across Docket screens. No exposed outer properties (`{}`).
+
+---
+
+## 4. Quick Decision Guide for AI Agents
+
+- **Primary / Secondary / Tertiary CTA with text?** → **`Button`** (`Fill`, `Outline`, `Secondary`, `Transparent`).
+- **Grouped related choices (e.g., SKU variants)?** → **`Button Group`** (`.button-group-item` `Status=Selected` for active).
+- **Icon-only CTA?** → **`Icon Button`**.
+- **Inline text link?** → **`Link`** (keep `Icon Right=true`).
+- **Page hierarchy trail?** → **`Breadcrumb`** (`Icon Right=false` on the last `.breadcrumb-items` child; `Type=Active` if highlighted).
+- **Switching views/sections in place?** → **`Tab Bar`** (≤8 `.tab-items`; `Type=Selected` for active tab).
+- **Top page navigation?** → **`Navbar`** (match `Type=Default|Search` and `Status=Guest|Logged In|Onboarding`).
+- **Multi-page list navigation?** → **`Pagination Bar`**.
+- **Page bottom chrome?** → **`Footer`**.

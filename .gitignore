@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Keep root working/scratch files outside the clean 2-folder GitHub repo
+/*.html
+/src/
+/design-tokens/
+/package.json
+/package-lock.json
+/tsconfig.json
+/vite.config.ts
+/vercel.json
+/.agents/
+interviews.md
+research_case_study_*.md
+testing_environment.md
+design_system.md
+Component Testing/
