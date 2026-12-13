@@ -1,7 +1,7 @@
 import React from 'react';
 import { Bookmark } from 'lucide-react';
 import { Product } from '../../types/docket';
-import { Button, IconButton } from '../ui/DocketPrimitives';
+import { Button, IconButton } from '../ui';
 import './CustomComponents.css';
 
 interface ProductCardProps {

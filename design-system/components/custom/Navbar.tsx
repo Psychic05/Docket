@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, Plus, Search } from 'lucide-react';
-import { ScreenRoute, UserProfile } from '../../types/docket';
-import { TIER_META } from '../../data/mockData';
-import { Badge, Button, IconButton } from '../ui/DocketPrimitives';
+import { ScreenRoute, TIER_META, UserProfile } from '../../types/docket';
+import { Badge, Button, IconButton } from '../ui';
 import './CustomComponents.css';
 
 interface NavbarProps {

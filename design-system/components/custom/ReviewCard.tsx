@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Flag } from 'lucide-react';
-import { ProductReview, ReviewerTier } from '../../types/docket';
-import { TIER_META } from '../../data/mockData';
-import { Badge, Button } from '../ui/DocketPrimitives';
+import { ProductReview, ReviewerTier, TIER_META } from '../../types/docket';
+import { Badge, Button } from '../ui';
 import './CustomComponents.css';
 
 interface ReviewCardProps {

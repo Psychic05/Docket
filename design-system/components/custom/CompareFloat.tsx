@@ -1,7 +1,7 @@
 import React from 'react';
 import { Bookmark, X } from 'lucide-react';
 import { Product } from '../../types/docket';
-import { Button, IconButton, Tag } from '../ui/DocketPrimitives';
+import { Button, IconButton, Tag } from '../ui';
 import './CustomComponents.css';
 
 interface CompareFloatProps {
