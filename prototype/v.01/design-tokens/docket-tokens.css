@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Docket_Proto Design System Tokens
+   Primitive → Alias → Semantic → Responsive (Desktop / Mobile)
+   Strictly flat (zero drop shadows), 2px borders, 2px / 4px / 8px radii
+   ========================================================================== */
+
+:root {
+  /* --- PRIMITIVE COLORS --- */
+  --indigo-50: #E8EDFB;
+  --indigo-200: #A5B8EF;
+  --indigo-500: #1D4ED8;
+  --indigo-600: #173EAD;
+
+  --green-50: #E9F9E8;
+  --green-200: #A8E7A2;
+  --green-500: #25C417;
+  --green-600: #1E9D12;
+  --green-700: #16760E;
+
+  --red-50: #FCE7E7;
+  --red-500: #E11111;
+
+  --amber-50: #FBF1E6;
+  --amber-500: #D97706;
+
+  --grey-25: #F9F9F9;
+  --grey-100: #E5E5E5;
+  --grey-400: #979797;
+  --grey-500: #7D7D7D;
+  --grey-700: #4B4B4B;
+  --grey-900: #191919;
+  --white: #FFFFFF;
+
+  /* --- SEMANTIC: SURFACES --- */
+  --surface-page: var(--white);
+  --surface-default: var(--grey-25);
+  --surface-default-secondary: var(--white);
+  --surface-action: var(--indigo-500);
+  --surface-action-hover: var(--indigo-600);
+  --surface-action-hover-light: var(--indigo-200);
+  --surface-active: var(--indigo-50);
+  --surface-success: var(--green-50);
+  --surface-success-secondary: var(--green-600);
+  --surface-error: var(--red-50);
+  --surface-error-secondary: var(--red-500);
+  --surface-warning: var(--amber-50);
+  --surface-warning-secondary: var(--amber-500);
+  --surface-disabled: var(--grey-100);
+
+  /* --- SEMANTIC: BORDERS --- */
+  --border-default: var(--grey-100);
+  --border-action: var(--indigo-500);
+  --border-action-hover: var(--indigo-600);
+  --border-active: var(--indigo-200);
+  --border-active-fill: var(--indigo-50);
+  --border-success: var(--green-200);
+  --border-success-secondary: var(--green-600);
+  --border-error: var(--red-500);
+  --border-warning: var(--amber-500);
+  --border-disabled: var(--grey-500);
+  --border-focus: var(--indigo-500);
+
+  /* --- SEMANTIC: TEXT --- */
+  --text-heading: var(--grey-900);
+  --text-body: var(--grey-700);
+  --text-caption: var(--grey-500);
+  --text-placeholder: var(--grey-400);
+  --text-on-action: var(--white);
+  --text-action: var(--indigo-500);
+  --text-action-hover: var(--indigo-600);
+  --text-active: var(--indigo-600);
+  --text-success: var(--green-700);
+  --text-error: var(--red-500);
+  --text-warning: var(--amber-500);
+  --text-disabled: var(--grey-400);
+
+  /* --- SEMANTIC: ICONS --- */
+  --icon-default: var(--grey-700);
+  --icon-caption: var(--grey-500);
+  --icon-placeholder: var(--grey-400);
+  --icon-on-action: var(--white);
+  --icon-action: var(--indigo-500);
+  --icon-active: var(--indigo-600);
+  --icon-success: var(--green-500);
+  --icon-error: var(--red-500);
+  --icon-warning: var(--amber-500);
+
+  /* --- ALIAS: GEOMETRY (Strictly Flat) --- */
+  --border-width-md: 2px;
+  --radius-md: 2px;  /* Atomic: Button, Input, Field, Badge, Tag */
+  --radius-lg: 4px;  /* Composed: Product Card, Compact Empty State, Inner cards */
+  --radius-xl: 8px;  /* Large: Review Card, Dialog shells, Section containers */
+
+  /* --- ALIAS: SPACING --- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* --- ALIAS: TYPOGRAPHY --- */
+  --font-heading: 'Saira', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* --- RESPONSIVE: DESKTOP DEFAULTS --- */
+  --layout-gap: 24px;
+  --container-max: 1280px;
+  --rail-padding: 40px;
+
+  --h1-size: 76px; --h1-lh: 92px;
+  --h2-size: 60px; --h2-lh: 72px;
+  --h3-size: 48px; --h3-lh: 56px;
+  --h4-size: 40px; --h4-lh: 48px;
+  --h5-size: 32px; --h5-lh: 40px;
+  --h6-size: 24px; --h6-lh: 28px;
+  --body-lg-size: 20px; --body-lg-lh: 24px;
+  --body-md-size: 16px; --body-md-lh: 20px;
+  --body-sm-size: 12px; --body-sm-lh: 16px;
+  --caption-size: 12px; --caption-lh: 16px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --layout-gap: 16px;
+    --rail-padding: 16px;
+
+    --h1-size: 56px; --h1-lh: 68px;
+    --h2-size: 44px; --h2-lh: 52px;
+    --h3-size: 36px; --h3-lh: 44px;
+    --h4-size: 28px; --h4-lh: 32px;
+    --h5-size: 24px; --h5-lh: 28px;
+    --h6-size: 20px; --h6-lh: 24px;
+    --body-lg-size: 16px; --body-lg-lh: 20px;
+    --body-md-size: 12px; --body-md-lh: 16px;
+  }
+}
