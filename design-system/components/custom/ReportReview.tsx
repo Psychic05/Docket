@@ -14,7 +14,7 @@ export const ReportReview: React.FC<ReportReviewProps> = ({ review, onClose, onS
   const [note, setNote] = useState('');
 
   return (
-    <DialogShell size="sm" onClose={onClose}>
+    <DialogShell flow="report-review" onClose={onClose}>
       {step === 'reason' && (
         <>
           <div>

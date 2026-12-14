@@ -19,7 +19,7 @@ export const Reply: React.FC<ReplyProps> = ({ review, onClose, onPostReply }) =>
   };
 
   return (
-    <DialogShell size="md" onClose={onClose}>
+    <DialogShell flow="reply" onClose={onClose}>
       {!posted ? (
         <>
           <div>

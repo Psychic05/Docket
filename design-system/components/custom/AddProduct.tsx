@@ -89,7 +89,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
   };
 
   return (
-    <DialogShell size="lg" onClose={onClose}>
+    <DialogShell flow="add-product" onClose={onClose}>
       <ProgressBar
         label={
           step === 'name'

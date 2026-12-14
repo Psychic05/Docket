@@ -3,9 +3,9 @@ name: docket-custom-components
 description: >-
   Complete reference and usage guide exclusively for the Custom Components group
   in the Docket_Proto Figma design system (Compare Float, Metric Box / Metrics,
-  Product Card, Review Card, SignUp/LogIn, Onboarding, Add Product, Review,
-  Add Variant, Report Product, Report Review, and Reply — including Skeleton
-  loading variants and nested inner flow item sets).
+  Product Card, Review Card, Profile Bar, SignUp/LogIn, Onboarding, Add Product,
+  Review, Add Variant, Report Product, Report Review, and Reply — including
+  Skeleton loading variants and nested inner flow item sets).
 ---
 
 # docket-custom-components (`Docket_Proto` — Custom Components Only)
@@ -22,8 +22,9 @@ Always instantiate **Public Components** on screens. Dot-prefixed components (`.
 |---|---|---|---|
 | **`Compare Float`** | `COMPONENT` (`646:6430`, `468×60`) | `Tag` (`Selected`/`Default`), `Button`, `Icon Button` | Floating session tracker showing products selected for comparison; lets users remove items, add via search, save comparison to Profile, or dismiss. |
 | **`Metrics`** | `COMPONENT` (`410:385`) | `.metric-item` (`459:12341`) | Displays product durability/longevity metric scores at a glance on product pages. |
-| **`Product Card`** | `COMPONENT_SET` (`459:11816`) | `Thumbnail`, `Button`, `Icon Button` | Concise tiled (`Format=Grid`) or horizontal (`Format=List`) product summary (`Status=Default \| Skeleton`) with price, pros/cons, score, bookmark, and compare action. |
-| **`Review Card`** | `COMPONENT_SET` (`459:12302`) | `.profile-bar` (`559:3674`), `Thumbnail`, `Button` | Owner review card (`Type=Default \| Skeleton`) used exclusively on product pages, showing reviewer tier context, pros/cons, review body, optional photos, and reply CTA. |
+| **`Product Card`** | `COMPONENT_SET` (`459:11816`) | `Thumbnail`, `Pros/Cons`, `Button`, `Icon Button` | Concise tiled (`Format=Grid`), horizontal (`Format=List`), or compact (`Compact`/`Compact 2`) product summary (`Status=Default \| Skeleton`) with price, pros/cons, bookmark, and compare action. |
+| **`Review Card`** | `COMPONENT_SET` (`459:12302`) | `Profile-bar` (`559:3674`), `Pros/Cons`, `Thumbnail`, `Button` | Owner review card (`Type=Default \| Skeleton`) used exclusively on product pages, showing reviewer tier context, pros/cons, review body, optional photos, and reply CTA. |
+| **`Profile-bar`** | `COMPONENT_SET` (`559:3674`, Page `746:8236`) | `Avatar Label`, `Badge` (`Type=Pill`) | Standalone reviewer identity & tier-comparison bar (`Tier=Same \| ! Tier Difference \| 2 Tier Difference \| Skeleton`) used inside `Review Card` and reusable wherever reviewer tier context is shown. |
 | **`Signup-Login`** | `COMPONENT_SET` (`622:10644`, `360×572`) | `.signup-login-item` (`664:8154`, `320px`) | Onsite authentication dialog (`Type=Default`, `623:10645`) with close button; hosts multi-step Sign Up / Log In flows. *(Do not use the legacy `520×900` Onboarding Page variants.)* |
 | **`Onboarding`** | `COMPONENT` (`675:14334`, `432×464`) | `.onboarding-item` (`675:14309`, `392×424`) | Reviewer Tier calibration quiz dialog (Q1–Q3B + Tier 1–3 results), triggered optionally after Sign Up or from Profile. |
 | **`Add product`** | `COMPONENT` (`701:8195`, `520×564`) | `.add-product items` (`701:8128`, `480×524`) | Dialog for adding a new product from Search empty state or Navbar `+ Add Product`. |
@@ -57,10 +58,12 @@ Product Card (459:11816) [Format=Grid | List × Status=Default | Skeleton]
  └── Nested Thumbnail + Bookmark Icon Button + Compare Button
 
 Review Card (459:12302) [Type=Default | Skeleton]
- ├── .profile-bar (559:3674) [Tier: Same | ! Tier Difference | 2 Tier Difference | Skeleton]
- ├── Pros#459:23 / ↪ Pros#459:24, Cons#459:25 / ↪ Cons#459:26
- ├── Review body text + Thumbnails#459:29 (BOOLEAN)
- └── Nested Reply Button
+ ├── Profile-bar (559:3674) [Tier: Same | ! Tier Difference | 2 Tier Difference | Skeleton]
+ │    ├── Avatar Label (318:2163)
+ │    └── Badge (315:4915, Type=Pill: Success / Warning / Error / Skeleton)
+ ├── Pros/Cons (561:3953, Padding=Lg Padding)
+ ├── Review body text + Thumbnail (346:1379, 1:1, optional)
+ └── Button (311:1845, Type=Outline — Reply)
 
 Signup-Login (622:10644) [Type=Default (623:10645)]
  └── .signup-login-item (664:8154) [Type: SignUp | LogIn | Verify-Number | Verify-Email | Password | Username | Success]
@@ -116,8 +119,8 @@ Flow Inner Sets (bare 0-padding variants for outer dialog shells):
   - `Cons#459:18` (`BOOLEAN`, `true`) / `↪ Cons#459:19` (`TEXT`, `"Cons"`) — Top con line.
   - `↪ Content#508:34` (`TEXT`, `"99"`) — Score badge value.
 
-### 3.3 `Review Card` (`459:12302` — `COMPONENT_SET`) & `.profile-bar` (`559:3674` — `COMPONENT_SET`)
-- **Usage:** Used **only on product pages** to display verified owner reviews. Never use `.profile-bar` standalone. Clamp body excerpts to **3 lines** with an expand affordance when longer.
+### 3.3 `Review Card` (`459:12302` — `COMPONENT_SET`) & Standalone `Profile-bar` (`559:3674` — `COMPONENT_SET`, Page `746:8236`)
+- **Usage:** `Review Card` is used **only on product pages** to display verified owner reviews. Clamp body excerpts to **3 lines** with an expand affordance when longer. **`Profile-bar`** is now a **public standalone custom component** composed of `Avatar Label` + `Badge` (`Type=Pill`), used inside `Review Card` and anywhere reviewer identity + tier-difference context is needed. All corner radii, gaps, and padding are bound to `Alias` variables.
 - **`Review Card` Variants (`Type` — `2` total):**
   - `Type=Default` (`459:12303`, default)
   - `Type=Skeleton` (`603:6450`) — Loading placeholder matching `Review Card`.
@@ -125,10 +128,10 @@ Flow Inner Sets (bare 0-padding variants for outer dialog shells):
   - `Pros#459:23` (`BOOLEAN`, `true`) / `↪ Pros#459:24` (`TEXT`, `"Pros"`)
   - `Cons#459:25` (`BOOLEAN`, `true`) / `↪ Cons#459:26` (`TEXT`, `"Cons"`)
   - `Thumbnails#459:29` (`BOOLEAN`, `true`) — Show/hide attached owner photo thumbnails.
-- **`.profile-bar` Variants (`Tier` — `4` total):**
-  - `Tier=Same` (`559:3604`, default) — Reviewer is in the same account tier as the viewer.
-  - `Tier=! Tier Difference` (`559:3675`) — Reviewer differs by 1 tier *(exact Figma spelling with `!`)*.
-  - `Tier=2 Tier Difference` (`559:3682`) — Reviewer differs by 2 tiers.
+- **`Profile-bar` Variants (`Tier` — `4` total):**
+  - `Tier=Same` (`559:3604`, default) — Reviewer is in the same account tier as the viewer (`Success` pill).
+  - `Tier=! Tier Difference` (`559:3675`) — Reviewer differs by 1 tier (`Warning` pill) *(exact Figma spelling with `!`)*.
+  - `Tier=2 Tier Difference` (`559:3682`) — Reviewer differs by 2 tiers (`Error` pill).
   - `Tier=Skeleton` (`603:6530`) — Loading placeholder for reviewer profile bar.
 
 ### 3.4 `Compare Float` (`646:6430` — `COMPONENT`, `468×60`)

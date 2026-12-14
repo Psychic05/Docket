@@ -3,7 +3,7 @@
    Strictly Flat (zero drop shadows), 2px borders, exact Figma geometry
    ========================================================================== */
 
-/* --- NAVBAR (Figma: 430:2049 — 80px height, 20px padding, 2px bottom border) --- */
+/* --- NAVBAR (Figma: 430:2048 — 80px height, 20px padding, 2px bottom border) --- */
 .dk-nav {
   position: sticky;
   top: 0;
@@ -21,10 +21,20 @@
   align-items: center;
   gap: var(--space-lg);
 }
+.dk-nav__inner--onboarding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .dk-nav__left {
   display: flex;
   align-items: center;
   gap: var(--space-sm); /* 8px */
+}
+.dk-nav__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .dk-nav__brand {
   display: inline-flex;
@@ -43,25 +53,32 @@
 .dk-nav__search {
   display: flex;
   align-items: center;
-  gap: var(--space-md); /* 12px */
+  gap: var(--space-sm); /* 8px */
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-md); /* 2px */
-  padding: var(--space-sm) var(--space-md); /* 8px 12px */
-  height: 40px;
-  min-width: 140px;
-  width: 240px;
+  border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner = 4px outer */
+  padding: 6px var(--space-md); /* 6px 12px */
+  height: 36px;
+  width: 120px;
   background: var(--surface-default-secondary);
   transition: width 0.15s ease, border-color 0.15s ease;
 }
+.dk-nav__search:hover {
+  border-color: var(--border-action-hover);
+}
 .dk-nav__search:focus-within {
-  width: 340px;
-  border-color: var(--border-action);
+  width: 280px;
+  border-color: var(--border-focus);
+}
+.dk-nav__search-icon {
+  color: var(--icon-default);
+  flex-shrink: 0;
 }
 .dk-nav__search input {
   border: none;
   outline: none;
   background: transparent;
   width: 100%;
+  min-width: 0;
   font-family: var(--font-body);
   font-size: var(--body-md-size); /* 16px */
   line-height: var(--body-md-lh); /* 20px */
@@ -74,7 +91,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-md); /* 12px */
+  gap: var(--space-lg); /* 16px — exact Figma Navbar actions gap */
 }
 .dk-avatar-btn {
   display: inline-flex;
@@ -349,7 +366,7 @@
 .dk-rcard__profile-bar {
   background: var(--surface-default-secondary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg); /* 4px */
+  border-radius: calc(var(--radius-lg) + var(--border-width-md)); /* 4px inner + 2px border = 6px outer */
   padding: var(--space-md); /* 12px */
   display: flex;
   align-items: center;
@@ -441,4 +458,33 @@
   align-items: center;
   gap: var(--space-md); /* 12px */
   margin-left: auto;
+}
+
+
+/* --- PROFILE BAR SKELETON (Figma: 603:6530) --- */
+.dk-profile-bar--skeleton {
+  min-height: 56px;
+}
+.dk-profile-bar__skel-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.dk-profile-bar__skel-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--surface-disabled);
+}
+.dk-profile-bar__skel-name {
+  width: 88px;
+  height: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-disabled);
+}
+.dk-profile-bar__skel-badge {
+  width: 140px;
+  height: 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface-disabled);
 }

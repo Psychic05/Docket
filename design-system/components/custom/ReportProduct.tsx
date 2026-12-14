@@ -16,7 +16,7 @@ export const ReportProduct: React.FC<ReportProductProps> = ({ product, onClose, 
   const [sourceUrl, setSourceUrl] = useState('');
 
   return (
-    <DialogShell size="sm" onClose={onClose}>
+    <DialogShell flow="report-product" onClose={onClose}>
       {step === 'issue' && (
         <>
           <div>

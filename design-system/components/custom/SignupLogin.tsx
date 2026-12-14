@@ -82,7 +82,7 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
   };
 
   return (
-    <DialogShell size="sm" onClose={onClose}>
+    <DialogShell flow="signup" onClose={onClose}>
       {step === 'entry' && (
         <>
           <div>

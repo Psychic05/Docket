@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Docket Live Design System — Editorial Specimen Shell (taste-skill layout)
+   Only styles the documentation shell; NEVER overrides Docket component CSS.
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: #191919;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.spec-shell {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #FFFFFF;
+}
+
+/* --- LEFT EDITORIAL RAIL (Exact Figma Sidebar Order) --- */
+.spec-rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid #EAEAEA;
+  background: #FCFCFC;
+  padding: 28px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.spec-brand {
+  padding: 0 10px 18px;
+  border-bottom: 1px solid #EAEAEA;
+}
+.spec-brand__name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #191919;
+}
+.spec-brand__meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #7D7D7D;
+}
+
+.spec-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.spec-nav-group__title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A8A8A;
+  padding: 8px 10px 6px;
+}
+.spec-nav-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: #4B4B4B;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+.spec-nav-btn:hover {
+  background: #F1F1F1;
+  color: #191919;
+}
+.spec-nav-btn.is-active {
+  background: #191919;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* --- MAIN CONTENT CANVAS (Equal Left & Right Edges) --- */
+.spec-main {
+  min-width: 0;
+  padding: 48px 64px 120px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.spec-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #EAEAEA;
+}
+.spec-hero__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1D4ED8;
+}
+.spec-hero__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #191919;
+}
+.spec-hero__sub {
+  margin: 0;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #5A5A5A;
+}
+
+/* --- COMPONENT SECTION (Hairline rhythm, zero card clutter) --- */
+.spec-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid #EFEFEF;
+  scroll-margin-top: 32px;
+}
+.spec-section:last-child {
+  border-bottom: none;
+}
+
+.spec-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.spec-section__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #191919;
+}
+.spec-section__id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #8A8A8A;
+}
+.spec-section__desc {
+  margin: -10px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: #6B6B6B;
+}
+
+/* --- SPECIMEN STAGE (Quiet neutral ground so white components read cleanly) --- */
+.spec-stage {
+  background: #F8F8F8;
+  border: 1px solid #EAEAEA;
+  border-radius: 6px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.spec-matrix-head {
+  display: grid;
+  grid-template-columns: 140px repeat(5, minmax(0, auto));
+  align-items: center;
+  justify-items: start;
+  gap: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8A8A8A;
+}
+.spec-matrix-row {
+  display: grid;
+  grid-template-columns: 140px repeat(5, minmax(0, auto));
+  align-items: center;
+  justify-items: start;
+  gap: 20px;
+}
+.spec-matrix-label {
+  font-size: 13px;
+  color: #6B6B6B;
+}
+
+@media (max-width: 960px) {
+  .spec-shell {
+    grid-template-columns: 1fr;
+  }
+  .spec-rail {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #EAEAEA;
+  }
+  .spec-main {
+    padding: 32px 24px 80px;
+  }
+}

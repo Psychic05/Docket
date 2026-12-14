@@ -6,6 +6,7 @@ export * from './Metrics';
 export * from './Navbar';
 export * from './Onboarding';
 export * from './ProductCard';
+export * from './ProfileBar';
 export * from './Reply';
 export * from './ReportProduct';
 export * from './ReportReview';

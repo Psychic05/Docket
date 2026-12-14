@@ -1,9 +1,17 @@
 import React from 'react';
 import { Bookmark } from 'lucide-react';
 import { Product } from '../../types/docket';
-import { Button, IconButton, ProsCons } from '../ui';
+import { Button, IconButton, ProsCons, Thumbnail } from '../ui';
 import './CustomComponents.css';
 
+/**
+ * Docket `Product Card` (Figma: 459:11816 — COMPONENT_SET)
+ *
+ * Usage:
+ * - Concise product summary in grids (`format="grid"`) or horizontal lists (`format="list"`).
+ * - Composes atomic `Thumbnail` (`4:3` / `1:1`), `IconButton` (Bookmark), `ProsCons` (`padding="none"`),
+ *   and `Button` (`variant="outline"` / `"fill"`).
+ */
 export interface ProductCardProps {
   product: Product;
   format?: 'grid' | 'list';
@@ -27,18 +35,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   return (
     <article className={`dk-pcard ${format === 'list' ? 'dk-pcard--list' : ''}`}>
-      <div
-        className="dk-pcard__thumb"
-        style={{ background: product.imageTint }}
+      <Thumbnail
+        aspectRatio={format === 'list' ? '1:1' : '4:3'}
+        alt={product.name}
+        glyph={product.imageGlyph}
+        tint={product.imageTint}
         onClick={onOpen}
-        role="button"
-        tabIndex={0}
-        onKeyDown={e => { if (e.key === 'Enter') onOpen(); }}
-        aria-label={`Open ${product.name}`}
-      >
-        <span className="dk-pcard__glyph">{product.imageGlyph}</span>
-        <span className="t-caption" style={{ fontSize: 11 }}>{product.brand} · {product.releaseYear}</span>
-      </div>
+      />
 
       <div className="dk-pcard__body">
         <div className="dk-pcard__header">
@@ -55,7 +58,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             active={isBookmarked}
             aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark product'}
             onClick={onToggleBookmark}
-            style={{ color: 'var(--icon-action)' }}
           >
             <Bookmark size={22} fill={isBookmarked ? 'currentColor' : 'none'} />
           </IconButton>

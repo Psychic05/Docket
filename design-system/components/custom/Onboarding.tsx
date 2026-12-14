@@ -74,7 +74,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
   };
 
   return (
-    <DialogShell size="md" onClose={onClose}>
+    <DialogShell flow="onboarding" onClose={onClose}>
       <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
 
       {step === 'q1' && (

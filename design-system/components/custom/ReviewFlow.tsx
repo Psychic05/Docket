@@ -83,7 +83,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
   const avg = ((scores.buildQuality + scores.failureRate + scores.repairability + scores.valueOverTime) / 4).toFixed(1);
 
   return (
-    <DialogShell size="lg" onClose={onClose}>
+    <DialogShell flow="review" onClose={onClose}>
       <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
 
       {step === 'variant' && (

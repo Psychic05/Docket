@@ -27,7 +27,7 @@ export const AddVariant: React.FC<AddVariantProps> = ({ product, onClose, onAddV
   };
 
   return (
-    <DialogShell size="md" onClose={onClose}>
+    <DialogShell flow="add-variant" onClose={onClose}>
       <ProgressBar
         label={step === 'sku' ? 'Step 1 of 2 · 50%' : step === 'specs' ? 'Step 2 of 2 · 90%' : 'Complete · 100%'}
         percent={step === 'sku' ? 50 : 100}

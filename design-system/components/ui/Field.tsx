@@ -1,10 +1,20 @@
 import React from 'react';
 import './DocketPrimitives.css';
 
+/**
+ * Docket `Field` (Figma: 312:2216 — COMPONENT_SET)
+ *
+ * Variants:
+ * - `error`: white surface + red 2px border (soft red fill on hover, concentric red ring on focus)
+ * - `status`: `'default' | 'hover' | 'focus' | 'disabled' | 'skeleton'`
+ */
+export type FieldStatus = 'default' | 'hover' | 'focus' | 'disabled' | 'skeleton';
+
 export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   value: string;
   onChange: (val: string) => void;
   error?: boolean;
+  status?: FieldStatus;
   leadingIcon?: React.ReactNode;
   trailingIcon?: React.ReactNode;
 }
@@ -13,21 +23,33 @@ export const Field: React.FC<FieldProps> = ({
   value,
   onChange,
   error = false,
+  status = 'default',
   leadingIcon,
   trailingIcon,
   className = '',
   disabled = false,
   ...rest
-}) => (
-  <div className={`dk-field-box ${error ? 'is-error' : ''} ${disabled ? 'is-disabled' : ''} ${className}`}>
-    {leadingIcon && <span className="dk-field-box__icon">{leadingIcon}</span>}
-    <input
-      className="dk-field-box__input"
-      value={value}
-      disabled={disabled}
-      onChange={e => onChange(e.target.value)}
-      {...rest}
-    />
-    {trailingIcon && <span className="dk-field-box__icon">{trailingIcon}</span>}
-  </div>
-);
+}) => {
+  if (status === 'skeleton') {
+    return <div className={`dk-field-box dk-field-box--skeleton ${className}`.trim()} aria-hidden="true" />;
+  }
+
+  const isDisabled = disabled || status === 'disabled';
+  const statusClass = status !== 'default' ? `is-${status}` : '';
+
+  return (
+    <div
+      className={`dk-field-box ${error ? 'is-error' : ''} ${statusClass} ${isDisabled ? 'is-disabled' : ''} ${className}`.trim()}
+    >
+      {leadingIcon && <span className="dk-field-box__icon">{leadingIcon}</span>}
+      <input
+        className="dk-field-box__input"
+        value={value}
+        disabled={isDisabled}
+        onChange={e => onChange(e.target.value)}
+        {...rest}
+      />
+      {trailingIcon && <span className="dk-field-box__icon">{trailingIcon}</span>}
+    </div>
+  );
+};

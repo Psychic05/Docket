@@ -1,9 +1,18 @@
 import React, { useState } from 'react';
 import { Flag } from 'lucide-react';
 import { ProductReview, ReviewerTier, TIER_META } from '../../types/docket';
-import { AvatarLabel, Badge, Button, ProsCons } from '../ui';
+import { Button, ProsCons, Thumbnail } from '../ui';
+import { ProfileBar, ProfileBarTier } from './ProfileBar';
 import './CustomComponents.css';
 
+/**
+ * Docket `Review Card` (Figma: 459:12302 — COMPONENT_SET)
+ *
+ * Usage:
+ * - Used exclusively on Product Pages to display firsthand verified owner reviews.
+ * - Composes `ProfileBar`, `ProsCons` (`padding="lg"`), optional `Thumbnail` (`1:1`),
+ *   and `Button` (`variant="outline"`).
+ */
 export interface ReviewCardProps {
   review: ProductReview;
   viewerTier: ReviewerTier | null;
@@ -15,7 +24,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, viewerTier, onRe
   const [expanded, setExpanded] = useState(false);
 
   const tierDiff = viewerTier ? Math.abs(viewerTier - review.tier) : 0;
-  const tierTone = tierDiff === 0 ? 'success' : tierDiff === 1 ? 'warning' : 'error';
+  const barTier: ProfileBarTier = tierDiff === 0 ? 'same' : tierDiff === 1 ? 'one-diff' : 'two-diff';
   const tierLabel =
     viewerTier === null
       ? TIER_META[review.tier].short
@@ -33,20 +42,16 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, viewerTier, onRe
 
   return (
     <article className="dk-rcard">
-      {/* Figma .profile-bar (559:3604) */}
-      <div className="dk-rcard__profile-bar">
-        <AvatarLabel
-          name={review.handle}
-          subtitle={`${review.variantName} · ${review.ownershipDuration}`}
-          initials={initials}
-        />
-        <Badge tone={tierTone}>{tierLabel}</Badge>
-      </div>
+      <ProfileBar
+        handle={review.handle}
+        initials={initials}
+        subtitle={`${review.variantName} · ${review.ownershipDuration}`}
+        tier={barTier}
+        tierLabel={tierLabel}
+      />
 
-      {/* Figma ProsCons with Lg Padding (561:3810) */}
       <ProsCons pro={review.pro} con={review.con} padding="lg" />
 
-      {/* Figma Review Body Box */}
       <div className="dk-rcard__body-box">
         <p className={`dk-rcard__body ${expanded ? '' : 'is-clamped'}`}>{review.body}</p>
         {review.body.length > 160 && (
@@ -64,9 +69,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, viewerTier, onRe
       {review.photosCount > 0 && (
         <div className="dk-rcard__thumbs">
           {Array.from({ length: Math.min(review.photosCount, 3) }).map((_, i) => (
-            <div key={i} className="dk-rcard__thumb">
-              Photo {i + 1}
-            </div>
+            <Thumbnail key={i} aspectRatio="1:1" alt={`Owner photo ${i + 1}`} glyph={`Photo ${i + 1}`} />
           ))}
         </div>
       )}

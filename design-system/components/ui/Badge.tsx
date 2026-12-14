@@ -1,13 +1,42 @@
 import React from 'react';
 import './DocketPrimitives.css';
 
-export type BadgeTone = 'default' | 'neutral' | 'success' | 'warning' | 'error';
+/**
+ * Docket `Badge` (Figma: 315:4915 — COMPONENT_SET)
+ *
+ * Usage:
+ * - Strictly read-only glanceable indicator (no `onClick` — use `Tag` for clickable filters).
+ * - `type="number"`: 32×32 solid circle for ≤2 digits (with or without `-`).
+ * - `type="dot"`: 24×24 solid circle for ≥3 digits or standard status dot.
+ * - `type="dot-small"`: 12×12 compact status dot to conserve space.
+ * - `type="pill"` (default): soft-tinted borderless 2px-radius pill for short status text
+ *   (e.g., `Verified`, `Best`, `Mixed`, `Overstated`).
+ *
+ * Variants:
+ * - `tone`: `'default' | 'neutral' | 'success' | 'warning' | 'error' | 'skeleton'`
+ * - `type`: `'pill' | 'number' | 'dot' | 'dot-small'`
+ */
+export type BadgeTone = 'default' | 'neutral' | 'success' | 'warning' | 'error' | 'skeleton';
+export type BadgeType = 'pill' | 'number' | 'dot' | 'dot-small';
 
 export interface BadgeProps {
   tone?: BadgeTone;
-  children: React.ReactNode;
+  type?: BadgeType;
+  children?: React.ReactNode;
 }
 
-export const Badge: React.FC<BadgeProps> = ({ tone = 'default', children }) => (
-  <span className={`dk-badge ${tone !== 'default' ? `dk-badge--${tone}` : ''}`}>{children}</span>
-);
+export const Badge: React.FC<BadgeProps> = ({
+  tone = 'default',
+  type = 'pill',
+  children,
+}) => {
+  const isDot = type === 'dot' || type === 'dot-small';
+  return (
+    <span
+      className={`dk-badge dk-badge--${type} dk-badge--${tone}`}
+      aria-hidden={tone === 'skeleton' || isDot ? true : undefined}
+    >
+      {!isDot && tone !== 'skeleton' ? children : null}
+    </span>
+  );
+};
