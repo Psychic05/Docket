@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ReviewerTier, TIER_META } from '../../types/docket';
-import { Button, DialogShell, ProgressBar } from '../ui';
+import { Button, CheckboxLabel, DialogShell, ProgressBar, RadioButtonLabel } from '../ui';
 
 type OnbStep = 'q1' | 'q2a' | 'q2b' | 'q3b' | 'result';
 
@@ -86,14 +86,18 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <label className="dk-choice">
-              <input type="radio" name="q1" checked={q1 === 'replace'} onChange={() => setQ1('replace')} />
-              <span>Use a workaround, claim warranty, take it to a shop, or replace it</span>
-            </label>
-            <label className="dk-choice">
-              <input type="radio" name="q1" checked={q1 === 'fix'} onChange={() => setQ1('fix')} />
-              <span>Look up a fix (YouTube / Reddit) and try fixing it myself</span>
-            </label>
+            <RadioButtonLabel
+              name="q1"
+              checked={q1 === 'replace'}
+              onChange={() => setQ1('replace')}
+              label="Use a workaround, claim warranty, take it to a shop, or replace it"
+            />
+            <RadioButtonLabel
+              name="q1"
+              checked={q1 === 'fix'}
+              onChange={() => setQ1('fix')}
+              label="Look up a fix (YouTube / Reddit) and try fixing it myself"
+            />
           </div>
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={() => setStep(q1 === 'replace' ? 'q2a' : 'q2b')}>
@@ -112,14 +116,18 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <label className="dk-choice">
-              <input type="radio" name="q2a" checked={q2a === 'never'} onChange={() => setQ2a('never')} />
-              <span>No, never — I prefer a shop, warranty, or replacement</span>
-            </label>
-            <label className="dk-choice">
-              <input type="radio" name="q2a" checked={q2a === 'quick'} onChange={() => setQ2a('quick')} />
-              <span>Yes, simple swaps under an hour when risk is low</span>
-            </label>
+            <RadioButtonLabel
+              name="q2a"
+              checked={q2a === 'never'}
+              onChange={() => setQ2a('never')}
+              label="No, never — I prefer a shop, warranty, or replacement"
+            />
+            <RadioButtonLabel
+              name="q2a"
+              checked={q2a === 'quick'}
+              onChange={() => setQ2a('quick')}
+              label="Yes, simple swaps under an hour when risk is low"
+            />
           </div>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Back</Button>
@@ -144,10 +152,12 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
               ['mech', 'Car jack, torque wrench, or mechanical tools'],
               ['none', 'None of these'],
             ].map(([id, label]) => (
-              <label key={id} className="dk-choice">
-                <input type="checkbox" checked={tools.includes(id)} onChange={() => toggleItem(tools, setTools, id)} />
-                <span>{label}</span>
-              </label>
+              <CheckboxLabel
+                key={id}
+                checked={tools.includes(id)}
+                onChange={() => toggleItem(tools, setTools, id)}
+                label={label}
+              />
             ))}
           </div>
           <div className="dk-dialog__actions">
@@ -170,10 +180,12 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
               ['sealed', 'Opening glued/sealed devices or swapping internal screens'],
               ['solder', 'Multi-part diagnostics or soldering components'],
             ].map(([id, label]) => (
-              <label key={id} className="dk-choice">
-                <input type="checkbox" checked={repairs.includes(id)} onChange={() => toggleItem(repairs, setRepairs, id)} />
-                <span>{label}</span>
-              </label>
+              <CheckboxLabel
+                key={id}
+                checked={repairs.includes(id)}
+                onChange={() => toggleItem(repairs, setRepairs, id)}
+                label={label}
+              />
             ))}
           </div>
           <div className="dk-dialog__actions">

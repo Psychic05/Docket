@@ -188,24 +188,28 @@ body {
   gap: 20px;
 }
 
-.spec-matrix-head {
+.spec-matrix-head,
+.spec-matrix-row {
   display: grid;
-  grid-template-columns: 140px repeat(5, minmax(0, auto));
+  grid-template-columns: 140px repeat(5, minmax(0, 1fr));
   align-items: center;
   justify-items: start;
-  gap: 20px;
+  column-gap: 20px;
+  row-gap: 16px;
+  width: 100%;
+}
+.spec-matrix-head--4,
+.spec-matrix-row--4 {
+  grid-template-columns: 140px repeat(4, minmax(0, 1fr));
+}
+.spec-matrix-head {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #8A8A8A;
-}
-.spec-matrix-row {
-  display: grid;
-  grid-template-columns: 140px repeat(5, minmax(0, auto));
-  align-items: center;
-  justify-items: start;
-  gap: 20px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #EAEAEA;
 }
 .spec-matrix-label {
   font-size: 13px;

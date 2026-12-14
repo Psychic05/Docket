@@ -3,15 +3,15 @@
    Strictly Flat (zero drop shadows), 2px borders, exact Figma spacing & type
    ========================================================================== */
 
-/* --- BUTTON (Figma: 311:1845 — Fill / Outline / Transparent / Secondary / Skeleton × Default / Hover / Focus / Disabled) --- */
+/* --- BUTTON (Figma: 311:1845 — Canonical single size: 36px height, 6px 12px inner + 2px border, body-md 16px/20px) --- */
 .dk-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-md); /* 12px */
-  min-height: 36px;
-  padding: var(--space-sm) var(--space-md); /* 8px 12px */
+  height: 36px;
+  padding: 6px var(--space-md); /* 6px + 2px border = 8px visual vertical padding, 12px horizontal */
   border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner + 2px border = 4px outer */
   border: var(--border-width-md) solid transparent;
   font-family: var(--font-body);
@@ -28,14 +28,6 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.dk-btn--sm {
-  min-height: 32px;
-  padding: var(--space-xs) var(--space-sm);
-  font-size: var(--body-sm-size);
-  line-height: var(--body-sm-lh);
-  gap: var(--space-sm);
 }
 
 /* Fill */
@@ -295,7 +287,7 @@
 }
 
 .dk-icon-btn--secondary-outline {
-  background: var(--surface-default-secondary);
+  background: transparent;
   border-color: var(--border-default);
   color: var(--icon-default);
 }
@@ -308,6 +300,7 @@
 .dk-icon-btn--secondary-outline:focus-visible,
 .dk-icon-btn--secondary-outline.is-focus {
   outline: none;
+  background: transparent;
   border-color: var(--border-focus);
 }
 .dk-icon-btn--secondary-outline:disabled,
@@ -330,11 +323,13 @@
   color: var(--icon-active);
 }
 
-/* --- BUTTON GROUP (Figma: 316:6105 — Default & Icon) --- */
+/* --- BUTTON GROUP (Figma: 316:6105 — Exact 36px height matching Button, Field, IconButton, Tag) --- */
 .dk-btn-group {
   display: inline-flex;
+  align-items: stretch;
+  height: 36px;
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-md);
+  border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner + 2px border = 4px outer */
   overflow: hidden;
   background: var(--surface-default-secondary);
 }
@@ -344,14 +339,15 @@
 }
 .dk-btn-group__item {
   flex: 1;
-  min-height: 36px;
-  padding: var(--space-sm) var(--space-md);
+  height: 100%;
+  padding: 0 var(--space-md); /* 12px horizontal; height locked by 36px parent (32px inner) */
   border: none;
   background: var(--surface-default-secondary);
   color: var(--text-body);
   font-family: var(--font-body);
-  font-size: var(--body-md-size);
-  line-height: var(--body-md-lh);
+  font-size: var(--body-md-size); /* 16px */
+  line-height: var(--body-md-lh); /* 20px */
+  font-weight: 400;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -360,9 +356,9 @@
   white-space: nowrap;
 }
 .dk-btn-group--icon .dk-btn-group__item {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 100%;
   padding: 0;
 }
 .dk-btn-group__icon {
@@ -1630,8 +1626,8 @@
   background: var(--surface-action-hover-light);
   border-color: var(--border-action-hover);
 }
-.dk-control-label:hover .dk-switch:not(.is-disabled) .dk-switch__thumb,
-.dk-switch.is-hover:not(.is-disabled) .dk-switch__thumb {
+.dk-control-label:hover .dk-switch:not(.is-disabled):not(.is-checked) .dk-switch__thumb,
+.dk-switch.is-hover:not(.is-disabled):not(.is-checked) .dk-switch__thumb {
   background: var(--surface-action-hover);
 }
 .dk-switch.is-checked {
@@ -1646,6 +1642,10 @@
 .dk-switch.is-checked.is-hover:not(.is-disabled) {
   background: var(--surface-action-hover);
   border-color: var(--border-action-hover);
+}
+.dk-control-label:hover .dk-switch.is-checked:not(.is-disabled) .dk-switch__thumb,
+.dk-switch.is-checked.is-hover:not(.is-disabled) .dk-switch__thumb {
+  background: var(--surface-default-secondary);
 }
 .dk-sr-input:focus-visible + .dk-switch::after,
 .dk-switch.is-focus::after {

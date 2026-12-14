@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product } from '../../types/docket';
-import { Badge, Button, DialogShell, Dropdown, Input } from '../ui';
+import { Badge, Button, DialogShell, Dropdown, Input, RadioButtonLabel } from '../ui';
 
 export interface ReportProductProps {
   product: Product;
@@ -33,10 +33,13 @@ export const ReportProduct: React.FC<ReportProductProps> = ({ product, onClose, 
           />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {['Wrong manufacturer spec', 'Outdated / revised hardware SKU', 'Duplicate product listing', 'Other listing error'].map(r => (
-              <label key={r} className="dk-choice">
-                <input type="radio" name="spec-reason" checked={reason === r} onChange={() => setReason(r)} />
-                <span>{r}</span>
-              </label>
+              <RadioButtonLabel
+                key={r}
+                name="spec-reason"
+                checked={reason === r}
+                onChange={() => setReason(r)}
+                label={r}
+              />
             ))}
           </div>
           <div className="dk-dialog__actions">

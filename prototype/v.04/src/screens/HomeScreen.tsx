@@ -76,7 +76,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <section style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h2 className="t-h4" style={{ fontWeight: 500 }}>Trending Products</h2>
-          <Button variant="transparent" size="sm" onClick={() => onNavigate({ name: 'search', query: '' })}>
+          <Button variant="transparent" onClick={() => onNavigate({ name: 'search', query: '' })}>
             Browse all <ExternalLink size={14} />
           </Button>
         </div>

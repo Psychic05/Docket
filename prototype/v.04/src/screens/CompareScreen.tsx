@@ -99,7 +99,7 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
 
                       <div className="t-h5" style={{ fontWeight: 500 }}>${p.price.toLocaleString()}</div>
                       <span style={{ fontSize: 11, color: 'var(--text-success)' }}>n = {120 + p.docketScore} verified owners</span>
-                      <Button variant="transparent" size="sm" onClick={() => onNavigate({ name: 'product', productId: p.id })}>
+                      <Button variant="transparent" onClick={() => onNavigate({ name: 'product', productId: p.id })}>
                         Details <ExternalLink size={12} />
                       </Button>
                     </div>
@@ -189,7 +189,7 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                       <div className="dk-avatar-group">
                         {['M', 'H', 'D', 'P', '+'].map((c, i) => <span key={i} className="dk-avatar-group__item">{c}</span>)}
                       </div>
-                      <Button variant="transparent" size="sm" onClick={() => onNavigate({ name: 'product', productId: p.id })}>
+                      <Button variant="transparent" onClick={() => onNavigate({ name: 'product', productId: p.id })}>
                         Read logs <ExternalLink size={12} />
                       </Button>
                     </div>

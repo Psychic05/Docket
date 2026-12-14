@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Minus, Plus, Upload } from 'lucide-react';
 import { Product, ProductReview, SpecVerdict, UserProfile } from '../../types/docket';
-import { Badge, Button, ButtonGroup, DialogShell, Dropdown, Input, ProgressBar, TextArea } from '../ui';
+import { Badge, Button, ButtonGroup, CheckboxLabel, DialogShell, Dropdown, Field, Input, ProgressBar, TextArea } from '../ui';
 
 type RevStep = 'variant' | 'metrics' | 'claimed' | 'written' | 'photos' | 'preview' | 'submit';
 
@@ -222,11 +222,9 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                       { value: 'Exceeds', label: 'Exceeds' },
                     ]}
                   />
-                  <input
-                    className="dk-input"
-                    style={{ height: 36 }}
+                  <Field
                     value={cur.note}
-                    onChange={e => setVerdicts(prev => ({ ...prev, [sp.id]: { ...cur, note: e.target.value } }))}
+                    onChange={val => setVerdicts(prev => ({ ...prev, [sp.id]: { ...cur, note: val } }))}
                     placeholder={`Optional context — e.g. ${sp.reality}`}
                   />
                 </div>
@@ -284,7 +282,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
             }}
           >
             <span className="t-body-sm">Add firsthand photos of wear, ports, or internals</span>
-            <Button variant="outline" size="sm" onClick={() => setPhotosCount(c => Math.min(6, c + 1))}>
+            <Button variant="outline" onClick={() => setPhotosCount(c => Math.min(6, c + 1))}>
               <Upload size={14} />
               Add Sample Photo ({photosCount}/6)
             </Button>
@@ -333,10 +331,11 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
             {pro && <span className="t-body-sm">+ {pro}</span>}
             {con && <span className="t-body-sm">− {con}</span>}
           </div>
-          <label className="dk-choice">
-            <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />
-            <span>I confirm this review is based on my own firsthand ownership.</span>
-          </label>
+          <CheckboxLabel
+            checked={confirmed}
+            onChange={setConfirmed}
+            label="I confirm this review is based on my own firsthand ownership."
+          />
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('photos')}>Back</Button>
             <Button variant="fill" disabled={!confirmed} onClick={handlePublish}>Submit Review</Button>

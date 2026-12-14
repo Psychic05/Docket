@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ProductReview } from '../../types/docket';
-import { Button, DialogShell, TextArea } from '../ui';
+import { Button, DialogShell, RadioButtonLabel, TextArea } from '../ui';
 
 export interface ReportReviewProps {
   review: ProductReview;
@@ -25,10 +25,13 @@ export const ReportReview: React.FC<ReportReviewProps> = ({ review, onClose, onS
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {['Not firsthand ownership', 'Spam or promotional content', 'Harassment or abusive language', 'Wrong product / off-topic'].map(r => (
-              <label key={r} className="dk-choice">
-                <input type="radio" name="rev-reason" checked={reason === r} onChange={() => setReason(r)} />
-                <span>{r}</span>
-              </label>
+              <RadioButtonLabel
+                key={r}
+                name="rev-reason"
+                checked={reason === r}
+                onChange={() => setReason(r)}
+                label={r}
+              />
             ))}
           </div>
           <TextArea label="Additional context (optional)" value={note} onChange={setNote} placeholder="Why does this violate Docket guidelines?" rows={3} />

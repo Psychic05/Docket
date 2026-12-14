@@ -97,16 +97,16 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
             onChange={setSelectedVariantId}
             options={product.variants.slice(0, 3).map(v => ({ value: v.id, label: v.name }))}
           />
-          <Button variant="secondary" size="sm" onClick={onAddVariant}>
+          <Button variant="secondary" onClick={onAddVariant}>
             <Plus size={13} /> Add Variant
           </Button>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Button variant={isCompared ? 'fill' : 'outline'} size="sm" onClick={onToggleCompare}>
+          <Button variant={isCompared ? 'fill' : 'outline'} onClick={onToggleCompare}>
             {isCompared ? 'In Compare' : 'Compare'}
           </Button>
-          <Button variant="fill" size="sm" onClick={() => onWriteReview(activeVariant?.name || '')}>
+          <Button variant="fill" onClick={() => onWriteReview(activeVariant?.name || '')}>
             <PenLine size={13} /> Write a Review
           </Button>
         </div>
@@ -119,7 +119,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
             <h2 className="t-h6">Specs: Claimed vs. Reality</h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span className="t-caption">n = {ownerCount}</span>
-              <Button variant="transparent" size="sm" onClick={onReportSpec} style={{ color: 'var(--text-caption)', padding: '0 4px' }}>
+              <Button variant="transparent" onClick={onReportSpec} style={{ color: 'var(--text-caption)' }}>
                 <Flag size={12} /> Report
               </Button>
             </div>
@@ -181,7 +181,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         {filteredReviews.length === 0 ? (
           <div className="dk-empty dk-empty--compact">
             <span className="t-body-md" style={{ fontWeight: 500 }}>No owner logs for this filter yet</span>
-            <Button variant="outline" size="sm" onClick={() => onWriteReview(activeVariant?.name || '')}>
+            <Button variant="outline" onClick={() => onWriteReview(activeVariant?.name || '')}>
               Write the first review
             </Button>
           </div>

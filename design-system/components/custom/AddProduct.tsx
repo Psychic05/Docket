@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product } from '../../types/docket';
-import { Badge, Button, DialogShell, Dropdown, Input, ProgressBar, TextArea } from '../ui';
+import { Badge, Button, CheckboxLabel, DialogShell, Dropdown, Input, ProgressBar, TextArea } from '../ui';
 
 type AddStep = 'name' | 'specs' | 'preview' | 'success';
 
@@ -139,7 +139,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
               </div>
               <span className="t-body-sm">Open the existing listing instead of creating a duplicate.</span>
               <div>
-                <Button variant="fill" size="sm" onClick={() => onOpenProduct(duplicate.id)}>
+                <Button variant="fill" onClick={() => onOpenProduct(duplicate.id)}>
                   Open Product Page
                 </Button>
               </div>
@@ -223,10 +223,11 @@ export const AddProduct: React.FC<AddProductProps> = ({
             <span className="t-body-sm">Specs: {claimedSpecs || 'Standard factory specification'}</span>
           </div>
 
-          <label className="dk-choice">
-            <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />
-            <span>I confirm these specs match the manufacturer's listing.</span>
-          </label>
+          <CheckboxLabel
+            checked={confirmed}
+            onChange={setConfirmed}
+            label="I confirm these specs match the manufacturer's listing."
+          />
 
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('specs')}>Back</Button>

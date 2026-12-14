@@ -95,7 +95,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <div style={{ marginTop: 4 }}>
             <ProgressBar label={user.tier ? `Tier ${user.tier} Calibrated · 72%` : 'Onboarding · 0%'} percent={user.tier ? 72 : 10} />
           </div>
-          <Button variant="transparent" size="sm" onClick={onStartOnboarding} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}>
+          <Button variant="transparent" onClick={onStartOnboarding} style={{ alignSelf: 'flex-start' }}>
             {user.tier ? 'Retake Onboarding Quiz' : 'Start Onboarding Quiz'}
           </Button>
         </div>
@@ -108,7 +108,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <Tag key={cat} label={cat} selected={catFilter === cat} onClick={() => setCatFilter(catFilter === cat ? null : cat)} />
             ))}
           </div>
-          <Button variant="transparent" size="sm" onClick={onLogOut} style={{ alignSelf: 'flex-start', paddingLeft: 0, color: 'var(--text-error)' }}>
+          <Button variant="transparent" onClick={onLogOut} style={{ alignSelf: 'flex-start', color: 'var(--text-error)' }}>
             Log Out
           </Button>
         </div>
@@ -170,7 +170,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>No drafts</div>
                   <div className="t-caption">Start a review!</div>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => onNavigate({ name: 'product', productId: products[0].id })}>
+                <Button variant="outline" onClick={() => onNavigate({ name: 'product', productId: products[0].id })}>
                   New draft
                 </Button>
               </div>
@@ -182,7 +182,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           bookmarkedProducts.length === 0 ? (
             <div className="dk-empty">
               <h2 className="t-h6">No bookmarked products yet</h2>
-              <Button variant="outline" size="sm" onClick={() => onNavigate({ name: 'home' })}>Browse Products</Button>
+              <Button variant="outline" onClick={() => onNavigate({ name: 'home' })}>Browse Products</Button>
             </div>
           ) : (
             <div className="dk-grid-3">
@@ -219,7 +219,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{sc.title}</div>
                     <div className="t-caption">{sc.productIds.length} products · Saved {sc.savedAt}</div>
                   </div>
-                  <Button variant="outline" size="sm" onClick={() => onLoadComparison(sc.productIds)}>Open Compare</Button>
+                  <Button variant="outline" onClick={() => onLoadComparison(sc.productIds)}>Open Compare</Button>
                 </div>
               ))}
             </div>

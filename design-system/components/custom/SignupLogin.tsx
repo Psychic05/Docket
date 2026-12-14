@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, DialogShell, Input } from '../ui';
+import { Button, CheckboxLabel, DialogShell, Input, TabBar } from '../ui';
 
 type AuthStep = 'entry' | 'verify' | 'password' | 'username' | 'success';
 
@@ -87,31 +87,15 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
         <>
           <div>
             <h2 className="t-h4">{mode === 'signup' ? 'Join Docket' : 'Welcome back'}</h2>
-            <div style={{ display: 'flex', gap: 16, marginTop: 12, borderBottom: '2px solid var(--border-default)' }}>
-              <button
-                type="button"
-                onClick={() => { setMode('signup'); setError(''); }}
-                style={{
-                  background: 'none', border: 'none', padding: '8px 0', cursor: 'pointer', fontSize: 14,
-                  color: mode === 'signup' ? 'var(--text-action)' : 'var(--text-caption)',
-                  borderBottom: mode === 'signup' ? '2px solid var(--border-action)' : '2px solid transparent',
-                  marginBottom: -2, fontWeight: mode === 'signup' ? 500 : 400,
-                }}
-              >
-                Create Account
-              </button>
-              <button
-                type="button"
-                onClick={() => { setMode('login'); setError(''); }}
-                style={{
-                  background: 'none', border: 'none', padding: '8px 0', cursor: 'pointer', fontSize: 14,
-                  color: mode === 'login' ? 'var(--text-action)' : 'var(--text-caption)',
-                  borderBottom: mode === 'login' ? '2px solid var(--border-action)' : '2px solid transparent',
-                  marginBottom: -2, fontWeight: mode === 'login' ? 500 : 400,
-                }}
-              >
-                Log In
-              </button>
+            <div style={{ marginTop: 12 }}>
+              <TabBar
+                value={mode}
+                onChange={v => { setMode(v as 'signup' | 'login'); setError(''); }}
+                tabs={[
+                  { value: 'signup', label: 'Create Account' },
+                  { value: 'login', label: 'Log In' },
+                ]}
+              />
             </div>
           </div>
 
@@ -148,10 +132,11 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
               />
             )}
             {mode === 'signup' && (
-              <label className="dk-choice" style={{ fontSize: 12 }}>
-                <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} />
-                <span>I agree to post honest, firsthand reviews.</span>
-              </label>
+              <CheckboxLabel
+                checked={agreed}
+                onChange={setAgreed}
+                label="I agree to post honest, firsthand reviews."
+              />
             )}
           </div>
 
@@ -172,7 +157,7 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
             </p>
           </div>
           <Input label="Verification code" value={code} onChange={setCode} placeholder="6-digit code" />
-          <Button variant="transparent" size="sm" style={{ alignSelf: 'flex-start', paddingLeft: 0 }} onClick={() => setCode('482910')}>
+          <Button variant="transparent" style={{ alignSelf: 'flex-start' }} onClick={() => setCode('482910')}>
             Resend Code
           </Button>
           <div className="dk-dialog__actions">

@@ -72,7 +72,6 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
             <h2 className="t-h6">Filters</h2>
             <Button
               variant="transparent"
-              size="sm"
               onClick={() => {
                 setVerifiedOnly(false);
                 setSelectedCats([]);
@@ -196,7 +195,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
                   <div style={{ fontWeight: 500, color: 'var(--text-heading)', fontSize: 14 }}>Don't see your exact model?</div>
                   <div className="t-caption">Add it to Docket in under a minute.</div>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => onAddProduct(query)}>
+                <Button variant="outline" onClick={() => onAddProduct(query)}>
                   <Plus size={14} /> Add this item
                 </Button>
               </div>

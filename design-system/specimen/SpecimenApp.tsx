@@ -619,8 +619,11 @@ export const SpecimenApp: React.FC = () => {
                 <span className="spec-section__id">313:3875</span>
               </div>
               <div className="spec-stage">
+                <div className="spec-matrix-head spec-matrix-head--4">
+                  <span /><span>Default</span><span>Hover</span><span>Focus</span><span>Disabled</span>
+                </div>
                 {(['default', 'action', 'underlined', 'act-underlined'] as const).map(variant => (
-                  <div key={variant} className="spec-matrix-row" style={{ gridTemplateColumns: '140px repeat(4, auto)' }}>
+                  <div key={variant} className="spec-matrix-row spec-matrix-row--4">
                     <span className="spec-matrix-label">{variant}</span>
                     <Link variant={variant} iconLeft={<Home size={16} />} href="#l1">Link</Link>
                     <Link variant={variant} status="hover" iconLeft={<Home size={16} />} href="#l2">Link</Link>
@@ -720,11 +723,11 @@ export const SpecimenApp: React.FC = () => {
                 <span className="spec-section__id">315:4915</span>
               </div>
               <div className="spec-stage">
-                <div className="spec-matrix-head" style={{ gridTemplateColumns: '120px repeat(4, 90px)' }}>
+                <div className="spec-matrix-head spec-matrix-head--4">
                   <span /><span>Number</span><span>Dot</span><span>Dot-small</span><span>Pill</span>
                 </div>
                 {(['default', 'error', 'success', 'warning', 'skeleton'] as const).map(tone => (
-                  <div key={tone} className="spec-matrix-row" style={{ gridTemplateColumns: '120px repeat(4, 90px)' }}>
+                  <div key={tone} className="spec-matrix-row spec-matrix-row--4">
                     <span className="spec-matrix-label" style={{ textTransform: 'capitalize' }}>{tone}</span>
                     <Badge type="number" tone={tone}>99</Badge>
                     <Badge type="dot" tone={tone} />
