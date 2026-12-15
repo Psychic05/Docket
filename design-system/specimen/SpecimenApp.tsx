@@ -1089,12 +1089,19 @@ export const SpecimenApp: React.FC = () => {
                 <h2 className="spec-section__title">Profile Bar</h2>
                 <span className="spec-section__id">559:3674 · Standalone</span>
               </div>
-              <div className="spec-stage">
+              <div className="spec-stage" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 582 }}>
-                  <ProfileBar handle="@alex_builds" initials="AB" tier="same" tierLabel="Tier 1 · Everyday DIYer" />
-                  <ProfileBar handle="@alex_builds" initials="AB" tier="one-diff" tierLabel="Tier 2 · Everyday DIYer" />
-                  <ProfileBar handle="@alex_builds" initials="AB" tier="two-diff" tierLabel="Tier 3 · Everyday DIYer" />
-                  <ProfileBar handle="" tier="skeleton" />
+                  <span className="spec-matrix-label">Type=Fill</span>
+                  <ProfileBar handle="@alex_builds" initials="AB" tier="same" type="fill" tierLabel="Tier 1 · Everyday DIYer" />
+                  <ProfileBar handle="@alex_builds" initials="AB" tier="one-diff" type="fill" tierLabel="Tier 2 · Everyday DIYer" />
+                  <ProfileBar handle="@alex_builds" initials="AB" tier="two-diff" type="fill" tierLabel="Tier 3 · Everyday DIYer" />
+                  <ProfileBar handle="" tier="skeleton" type="fill" />
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 582 }}>
+                  <span className="spec-matrix-label">Type=Transparent</span>
+                  <ProfileBar handle="@alex_builds" initials="AB" tier="same" type="transparent" tierLabel="Tier 1 · Everyday DIYer" />
+                  <ProfileBar handle="@alex_builds" initials="AB" tier="one-diff" type="transparent" tierLabel="Tier 2 · Everyday DIYer" />
+                  <ProfileBar handle="@alex_builds" initials="AB" tier="two-diff" type="transparent" tierLabel="Tier 3 · Everyday DIYer" />
                 </div>
               </div>
             </section>

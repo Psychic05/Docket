@@ -12,14 +12,17 @@ import './CustomComponents.css';
  *
  * Variants:
  * - `tier`: `'same'` (Success pill) | `'one-diff'` (Warning pill) | `'two-diff'` (Error pill) | `'skeleton'`
+ * - `type`: `'fill'` (white surface + 2px border) | `'transparent'` (borderless, transparent background)
  */
 export type ProfileBarTier = 'same' | 'one-diff' | 'two-diff' | 'skeleton';
+export type ProfileBarType = 'fill' | 'transparent';
 
 export interface ProfileBarProps {
   handle: string;
   initials?: string;
   subtitle?: string;
   tier?: ProfileBarTier;
+  type?: ProfileBarType;
   tierLabel?: string;
 }
 
@@ -34,11 +37,14 @@ export const ProfileBar: React.FC<ProfileBarProps> = ({
   initials,
   subtitle,
   tier = 'same',
+  type = 'fill',
   tierLabel = 'Tier 1 · Everyday DIYer',
 }) => {
+  const typeClass = type === 'transparent' ? 'dk-rcard__profile-bar--transparent' : '';
+
   if (tier === 'skeleton') {
     return (
-      <div className="dk-rcard__profile-bar dk-profile-bar--skeleton" aria-hidden="true">
+      <div className={`dk-rcard__profile-bar ${typeClass} dk-profile-bar--skeleton`} aria-hidden="true">
         <div className="dk-profile-bar__skel-left">
           <span className="dk-profile-bar__skel-avatar" />
           <span className="dk-profile-bar__skel-name" />
@@ -49,7 +55,7 @@ export const ProfileBar: React.FC<ProfileBarProps> = ({
   }
 
   return (
-    <div className="dk-rcard__profile-bar">
+    <div className={`dk-rcard__profile-bar ${typeClass}`}>
       <AvatarLabel name={handle} subtitle={subtitle} initials={initials} />
       <Badge type="pill" tone={TIER_TO_TONE[tier]}>
         {tierLabel}

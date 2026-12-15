@@ -10,7 +10,7 @@ import './CustomComponents.css';
  *
  * Usage:
  * - Used exclusively on Product Pages to display firsthand verified owner reviews.
- * - Composes `ProfileBar`, `ProsCons` (`padding="lg"`), optional `Thumbnail` (`1:1`),
+ * - Composes `ProfileBar` (`type="transparent"`), `ProsCons` (`padding="none"`), optional `Thumbnail` (`1:1`),
  *   and `Button` (`variant="outline"`).
  */
 export interface ReviewCardProps {
@@ -47,10 +47,11 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, viewerTier, onRe
         initials={initials}
         subtitle={`${review.variantName} · ${review.ownershipDuration}`}
         tier={barTier}
+        type="transparent"
         tierLabel={tierLabel}
       />
 
-      <ProsCons pro={review.pro} con={review.con} padding="lg" />
+      <ProsCons pro={review.pro} con={review.con} padding="none" />
 
       <div className="dk-rcard__body-box">
         <p className={`dk-rcard__body ${expanded ? '' : 'is-clamped'}`}>{review.body}</p>

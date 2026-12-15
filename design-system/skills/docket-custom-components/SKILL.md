@@ -59,11 +59,11 @@ Product Card (459:11816) [Format=Grid | List × Status=Default | Skeleton]
  └── Nested Thumbnail + Bookmark Icon Button + Compare Button
 
 Review Card (459:12302) [Type=Default | Skeleton]
- ├── Profile-bar (559:3674) [Tier: Same | ! Tier Difference | 2 Tier Difference | Skeleton]
+ ├── Profile-bar (559:3674) [Tier: Same | 1 Tier Difference | 2 Tier Difference | Skeleton × Type: Fill | Transparent] (uses Type=Transparent)
  │    ├── Avatar Label (318:2163)
  │    └── Badge (315:4915, Type=Pill: Success / Warning / Error / Skeleton)
- ├── Pros/Cons (561:3953, Padding=Lg Padding)
- ├── Review body text + Thumbnail (346:1379, 1:1, optional)
+ ├── Pros/Cons (561:3953, Padding=None)
+ ├── Review body plain text + Thumbnail (346:1379, 1:1, optional)
  └── Button (311:1845, Type=Outline — Reply)
 
 Signup-Login (622:10644) [Type=Default (623:10645)]
@@ -129,10 +129,11 @@ Flow Inner Sets (bare 0-padding variants for outer dialog shells):
   - `Pros#459:23` (`BOOLEAN`, `true`) / `↪ Pros#459:24` (`TEXT`, `"Pros"`)
   - `Cons#459:25` (`BOOLEAN`, `true`) / `↪ Cons#459:26` (`TEXT`, `"Cons"`)
   - `Thumbnails#459:29` (`BOOLEAN`, `true`) — Show/hide attached owner photo thumbnails.
-- **`Profile-bar` Variants (`Tier` — `4` total):**
-  - `Tier=Same` (`559:3604`, default) — Reviewer is in the same account tier as the viewer (`Success` pill).
-  - `Tier=! Tier Difference` (`559:3675`) — Reviewer differs by 1 tier (`Warning` pill) *(exact Figma spelling with `!`)*.
-  - `Tier=2 Tier Difference` (`559:3682`) — Reviewer differs by 2 tiers (`Error` pill).
+- **`Profile-bar` Variants (`Tier` × `Type`):**
+  - `Type=Fill` (white surface + `2px` border) | `Type=Transparent` (borderless, transparent background — used inside `Review Card`).
+  - `Tier=Same` (`559:3604` / `800:11047`, default) — Reviewer is in the same account tier as the viewer (`Success` pill).
+  - `Tier=1 Tier Difference` (`559:3675` / `800:11050`) — Reviewer differs by 1 tier (`Warning` pill).
+  - `Tier=2 Tier Difference` (`559:3682` / `800:11053`) — Reviewer differs by 2 tiers (`Error` pill).
   - `Tier=Skeleton` (`603:6530`) — Loading placeholder for reviewer profile bar.
 
 ### 3.4 `Compare Float` (`646:6430` — `COMPONENT`, `468×60`)
