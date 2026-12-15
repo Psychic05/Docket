@@ -105,7 +105,7 @@ Flow Inner Sets (bare 0-padding variants for outer dialog shells):
   - `↪ Quick Summary#459:33` (`TEXT`, default `"Quick summary"`) — One-line owner takeaway.
 
 ### 3.2 `Product Card` (`459:11816` — `COMPONENT_SET`)
-- **Usage:** Displays concise product summaries in grids or lists; choose the `Format` variant matching the layout context. Both variants are natively responsive to width and height changes (`Grid`: `minWidth: 240`, `maxWidth: 420`, `minHeight: 280`; `List`: `minWidth: 420`, `minHeight: 160`). Uses `16px` (`Spacing/lg`) outer padding and `20px` (`Spacing/xl`) section gaps (`12px` `Spacing/md` title-meta gap in Grid; `4px` `Spacing/xs` in List).
+- **Usage:** Displays concise product summaries in grids or lists; choose the `Format` variant matching the layout context. Both variants are natively responsive to width and height changes (`Grid`: `minWidth: 240`, `maxWidth: 420`, `minHeight: 280`; `List`: `minWidth: 420`, `minHeight: 160`). Uses `16px` (`Spacing/lg`) outer padding, `16px` (`Spacing/lg`) thumbnail-to-header gap in Grid, `20px` (`Spacing/xl`) section gaps, and `12px` (`Spacing/md`) title-meta gap in Grid & List (`4px` `Spacing/xs` in Compact).
   - **Do:** Always use `Product Card` as built; clamp product titles to **2 lines**. Max **4 tiles per row** at Desktop breakpoint (`1440px`).
   - **Don't:** Detach, add ad-hoc extra slots, override its `8px` (`Border Radius/Xl`) radius, or add drop shadows.
 - **Variants (`Format` × `Status` — `4` total):**

@@ -122,7 +122,7 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 - **Variants (`Aspect Ratio` — `3`):** `16:9` (default), `1:1`, `4:3`.
 
 ### 3.9 `Pros/Cons` (`561:3953` — `COMPONENT_SET`)
-- **Usage:** Displays product pros and cons inside other components (like `Product Card` / `Review Card`) or standalone. Uses `16px` (`Spacing/lg`) vertical gap between the Pro and Con rows across all padding variants.
+- **Usage:** Displays product pros and cons inside other components (like `Product Card` / `Review Card`) or standalone. Uses `12px` (`Spacing/md`) vertical gap between the Pro and Con rows across all padding variants.
 - **Variants (`Padding` × `Type` — `6`):** `Padding=Lg Padding` (`12px` pad + `2px` border), `Padding=Sm` (`8px` pad + `2px` border), `Padding=None` (`0px` pad, borderless) × `Type=Default | Skeleton`.
 
 ### 3.10 `Empty State` (`591:1547` — `COMPONENT_SET`, Page `591:1524`)
