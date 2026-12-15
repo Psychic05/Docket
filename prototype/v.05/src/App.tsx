@@ -431,14 +431,16 @@ export const App: React.FC = () => {
         );
       })()}
 
-      <InfoCard
-        type="snackbar"
-        tone="info"
-        title="Docket"
-        message={snackbar}
-        progressPercent={75}
-        onDismiss={() => setSnackbar(null)}
-      />
+      {snackbar && (
+        <InfoCard
+          type="snackbar"
+          tone="info"
+          title="Docket"
+          message={snackbar}
+          progressPercent={75}
+          onDismiss={() => setSnackbar(null)}
+        />
+      )}
     </div>
   );
 };

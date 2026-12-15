@@ -874,14 +874,16 @@ export const SpecimenApp: React.FC = () => {
                     Preview Live Fixed Snackbar
                   </Button>
                 </div>
-                <InfoCard
-                  type="snackbar"
-                  tone="info"
-                  title="Saved to Profile"
-                  message={popupMsg}
-                  progressPercent={80}
-                  onDismiss={() => setPopupMsg(null)}
-                />
+                {popupMsg && (
+                  <InfoCard
+                    type="snackbar"
+                    tone="info"
+                    title="Saved to Profile"
+                    message={popupMsg}
+                    progressPercent={80}
+                    onDismiss={() => setPopupMsg(null)}
+                  />
+                )}
               </div>
             </section>
 
