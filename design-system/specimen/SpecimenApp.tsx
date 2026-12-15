@@ -13,6 +13,7 @@ import {
   EmptyState,
   Field,
   IconButton,
+  InfoCard,
   Input,
   Label,
   Link,
@@ -32,6 +33,8 @@ import {
 import {
   AddProduct,
   AddVariant,
+  FilterMetricValues,
+  Filters,
   Footer,
   Metrics,
   Navbar,
@@ -74,7 +77,7 @@ const PAGE_META: Record<ActivePage, { eyebrow: string; title: string; subtitle: 
   'data-display': {
     eyebrow: 'Components · 03',
     title: 'Data Display Components',
-    subtitle: 'All 10 data display primitives — Badges, Tags, Carousel, Progress Bar, Popup, Table, Avatars, Thumbnails, Pros/Cons, and Empty State.',
+    subtitle: 'All 10 data display primitives — Badges, Tags, Carousel, Progress Bar, Info Card, Table, Avatars, Thumbnails, Pros/Cons, and Empty State.',
   },
   custom: {
     eyebrow: 'Components · 04',
@@ -201,7 +204,7 @@ const SIDEBAR_GROUPS: Array<{
       { id: 'dd-tag', label: 'Tag' },
       { id: 'dd-carousel', label: 'Carousel' },
       { id: 'dd-progress', label: 'Progress Bar' },
-      { id: 'dd-popup', label: 'Popup' },
+      { id: 'dd-info-card', label: 'Info Card' },
       { id: 'dd-table', label: 'Table' },
       { id: 'dd-avatar', label: 'Avatar' },
       { id: 'dd-thumbnail', label: 'Thumbnail' },
@@ -218,7 +221,8 @@ const SIDEBAR_GROUPS: Array<{
       { id: 'custom-product-card', label: 'Product Card' },
       { id: 'custom-review-card', label: 'Review Card' },
       { id: 'custom-profile-bar', label: 'Profile Bar' },
-      { id: 'custom-flows', label: 'Flow Dialogs (7)' },
+      { id: 'custom-filter', label: 'Filter' },
+      { id: 'custom-flows', label: 'Flows (7)' },
     ],
   },
 ];
@@ -242,6 +246,14 @@ export const SpecimenApp: React.FC = () => {
   const [compared, setCompared] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
   const [openFlow, setOpenFlow] = useState<string | null>(null);
+  const [filterCat, setFilterCat] = useState('');
+  const [filterPrice, setFilterPrice] = useState<[number, number]>([400, 1800]);
+  const [filterMetrics, setFilterMetrics] = useState<FilterMetricValues>({
+    monetaryRepairValue: 'any',
+    fixSpeed: '6',
+    repairSafety: '8',
+    repairSimplicity: 'any',
+  });
   const searchRef = useRef<HTMLInputElement>(null);
 
   const jumpTo = (page: ActivePage, anchorId: string) => {
@@ -311,10 +323,10 @@ export const SpecimenApp: React.FC = () => {
                 <span className="spec-section__id">312:2216 · 36px height</span>
               </div>
               <div className="spec-stage">
-                <div className="spec-matrix-head" style={{ gridTemplateColumns: '96px repeat(5, minmax(136px, 1fr))' }}>
+                <div className="spec-matrix-head" style={{ gridTemplateColumns: '116px repeat(5, minmax(136px, 1fr))' }}>
                   <span /><span>Default</span><span>Hover</span><span>Focus</span><span>Disabled</span><span>Skeleton</span>
                 </div>
-                <div className="spec-matrix-row" style={{ gridTemplateColumns: '96px repeat(5, minmax(136px, 1fr))' }}>
+                <div className="spec-matrix-row" style={{ gridTemplateColumns: '116px repeat(5, minmax(136px, 1fr))' }}>
                   <span className="spec-matrix-label">Default</span>
                   <Field value={fieldVal} onChange={setFieldVal} placeholder="Text" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
                   <Field value="" onChange={() => {}} placeholder="Text" status="hover" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
@@ -322,7 +334,15 @@ export const SpecimenApp: React.FC = () => {
                   <Field value="" onChange={() => {}} placeholder="Text" status="disabled" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
                   <Field value="" onChange={() => {}} status="skeleton" />
                 </div>
-                <div className="spec-matrix-row" style={{ gridTemplateColumns: '96px repeat(5, minmax(136px, 1fr))' }}>
+                <div className="spec-matrix-row" style={{ gridTemplateColumns: '116px repeat(5, minmax(136px, 1fr))' }}>
+                  <span className="spec-matrix-label">Default-Active</span>
+                  <Field value="" active onChange={() => {}} placeholder="Text" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <Field value="" active onChange={() => {}} placeholder="Text" status="hover" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <Field value="" active onChange={() => {}} placeholder="Text" status="focus" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <Field value="" active onChange={() => {}} placeholder="Text" status="disabled" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <span />
+                </div>
+                <div className="spec-matrix-row" style={{ gridTemplateColumns: '116px repeat(5, minmax(136px, 1fr))' }}>
                   <span className="spec-matrix-label">Filled</span>
                   <Field value="Text" onChange={() => {}} leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
                   <Field value="Text" onChange={() => {}} status="hover" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
@@ -330,7 +350,15 @@ export const SpecimenApp: React.FC = () => {
                   <Field value="Text" onChange={() => {}} status="disabled" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
                   <span />
                 </div>
-                <div className="spec-matrix-row" style={{ gridTemplateColumns: '96px repeat(5, minmax(136px, 1fr))' }}>
+                <div className="spec-matrix-row" style={{ gridTemplateColumns: '116px repeat(5, minmax(136px, 1fr))' }}>
+                  <span className="spec-matrix-label">Filled-Active</span>
+                  <Field value="Text" active onChange={() => {}} leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <Field value="Text" active onChange={() => {}} status="hover" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <Field value="Text" active onChange={() => {}} status="focus" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <Field value="Text" active onChange={() => {}} status="disabled" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
+                  <span />
+                </div>
+                <div className="spec-matrix-row" style={{ gridTemplateColumns: '116px repeat(5, minmax(136px, 1fr))' }}>
                   <span className="spec-matrix-label">Error</span>
                   <Field value="Text" onChange={() => {}} error leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
                   <Field value="Text" onChange={() => {}} error status="hover" leadingIcon={<Folder size={20} />} trailingIcon={<HelpCircle size={20} />} />
@@ -797,38 +825,48 @@ export const SpecimenApp: React.FC = () => {
               </div>
             </section>
 
-            <section id="dd-popup" className="spec-section">
+            <section id="dd-info-card" className="spec-section">
               <div className="spec-section__head">
-                <h2 className="spec-section__title">Popup</h2>
-                <span className="spec-section__id">573:4795</span>
+                <h2 className="spec-section__title">Info Card</h2>
+                <span className="spec-section__id">573:4795 · 10 variants (Snackbar &amp; Info × 5 tones)</span>
               </div>
-              <div className="spec-stage" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-                <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <span className="spec-matrix-label">Type=Snackbar</span>
-                    <Popup
-                      inline
-                      type="snackbar"
-                      title="Title"
-                      message="This is a snackbar notification with an optional action link and countdown bar."
-                      linkLabel="Link"
-                      onLinkClick={() => {}}
-                      secondaryActionLabel="Button"
-                      onSecondaryAction={() => {}}
-                      primaryActionLabel="Button"
-                      onPrimaryAction={() => {}}
-                      progressPercent={65}
-                      onDismiss={() => {}}
-                    />
+              <div className="spec-stage" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <span className="spec-matrix-label">Type=Snackbar (Default · Info · Error · Success · Warning)</span>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+                    {(['default', 'info', 'error', 'success', 'warning'] as const).map(tone => (
+                      <InfoCard
+                        key={`sb-${tone}`}
+                        inline
+                        type="snackbar"
+                        tone={tone}
+                        title={`Title (${tone})`}
+                        message="Lorem Ipsum"
+                        linkLabel="Link"
+                        onLinkClick={() => {}}
+                        secondaryActionLabel="Button"
+                        onSecondaryAction={() => {}}
+                        primaryActionLabel="Button"
+                        onPrimaryAction={() => {}}
+                        progressPercent={35}
+                        onDismiss={() => {}}
+                      />
+                    ))}
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <span className="spec-matrix-label">Type=Info</span>
-                    <Popup
-                      inline
-                      type="info"
-                      title="Snackbar title"
-                      message="Lorem Ipsum"
-                    />
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <span className="spec-matrix-label">Type=Info (Default · Info · Error · Success · Warning)</span>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+                    {(['default', 'info', 'error', 'success', 'warning'] as const).map(tone => (
+                      <InfoCard
+                        key={`in-${tone}`}
+                        inline
+                        type="info"
+                        tone={tone}
+                        title={`Snackbar title (${tone})`}
+                        message="Lorem Ipsum"
+                      />
+                    ))}
                   </div>
                 </div>
                 <div>
@@ -836,8 +874,9 @@ export const SpecimenApp: React.FC = () => {
                     Preview Live Fixed Snackbar
                   </Button>
                 </div>
-                <Popup
+                <InfoCard
                   type="snackbar"
+                  tone="info"
                   title="Saved to Profile"
                   message={popupMsg}
                   progressPercent={80}
@@ -1057,9 +1096,37 @@ export const SpecimenApp: React.FC = () => {
               </div>
             </section>
 
+            <section id="custom-filter" className="spec-section">
+              <div className="spec-section__head">
+                <h2 className="spec-section__title">Filter</h2>
+                <span className="spec-section__id">773:8866 · Filters + .price-slider + .filter-metric</span>
+              </div>
+              <div className="spec-stage">
+                <Filters
+                  category={filterCat}
+                  onCategoryChange={setFilterCat}
+                  minPrice={filterPrice[0]}
+                  maxPrice={filterPrice[1]}
+                  onPriceChange={(min, max) => setFilterPrice([min, max])}
+                  metrics={filterMetrics}
+                  onMetricChange={(key, val) => setFilterMetrics(prev => ({ ...prev, [key]: val }))}
+                  onReset={() => {
+                    setFilterCat('');
+                    setFilterPrice([0, 3000]);
+                    setFilterMetrics({
+                      monetaryRepairValue: 'any',
+                      fixSpeed: 'any',
+                      repairSafety: 'any',
+                      repairSimplicity: 'any',
+                    });
+                  }}
+                />
+              </div>
+            </section>
+
             <section id="custom-flows" className="spec-section">
               <div className="spec-section__head">
-                <h2 className="spec-section__title">Flow Dialogs</h2>
+                <h2 className="spec-section__title">Flows</h2>
                 <span className="spec-section__id">7 interactive flows</span>
               </div>
               <div className="spec-stage">
@@ -1067,7 +1134,7 @@ export const SpecimenApp: React.FC = () => {
                   <Button variant="outline" onClick={() => setOpenFlow('auth')}>SignUp / LogIn</Button>
                   <Button variant="outline" onClick={() => setOpenFlow('onboarding')}>Onboarding</Button>
                   <Button variant="outline" onClick={() => setOpenFlow('add-product')}>Add Product</Button>
-                  <Button variant="outline" onClick={() => setOpenFlow('review')}>Review</Button>
+                  <Button variant="outline" onClick={() => setOpenFlow('review')}>Write Review</Button>
                   <Button variant="outline" onClick={() => setOpenFlow('add-variant')}>Add Variant</Button>
                   <Button variant="outline" onClick={() => setOpenFlow('report-product')}>Report Product</Button>
                   <Button variant="outline" onClick={() => setOpenFlow('report-review')}>Report Review</Button>

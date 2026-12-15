@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { ExternalLink, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Product, ProductReview, ScreenRoute } from '@docket/types/docket';
-import { Button, ProductCard, Tag } from '@docket/components';
+import { Button, Field, Link, ProductCard, Tag } from '@docket/components';
 import './Screens.css';
 
 interface HomeScreenProps {
@@ -47,15 +47,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </p>
 
         <form className="dk-hero__search" onSubmit={handleSearch}>
-          <div style={{ position: 'relative', flex: 1 }}>
-            <Search size={15} color="var(--icon-caption)" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }} />
-            <input
-              className="dk-input"
-              style={{ paddingLeft: 36 }}
+          <div style={{ flex: 1 }}>
+            <Field
               value={query}
-              onChange={e => setQuery(e.target.value)}
+              onChange={setQuery}
               placeholder="Search laptops, headphones, espresso machines..."
-              aria-label="Search products"
+              leadingIcon={<Search size={16} />}
             />
           </div>
           <Button type="submit" variant="fill">Search</Button>
@@ -76,9 +73,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <section style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h2 className="t-h4" style={{ fontWeight: 500 }}>Trending Products</h2>
-          <Button variant="transparent" onClick={() => onNavigate({ name: 'search', query: '' })}>
-            Browse all <ExternalLink size={14} />
-          </Button>
+          <Link
+            variant="action"
+            href="#browse"
+            onClick={e => {
+              e.preventDefault();
+              onNavigate({ name: 'search', query: '' });
+            }}
+          >
+            Browse all
+          </Link>
         </div>
 
         <div className="dk-grid-5">

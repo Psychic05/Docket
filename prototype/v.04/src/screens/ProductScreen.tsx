@@ -1,7 +1,18 @@
 import React, { useState } from 'react';
 import { Flag, PenLine, Plus } from 'lucide-react';
 import { Product, ProductReview, ReviewerTier, ScreenRoute } from '@docket/types/docket';
-import { Button, ButtonGroup, Metrics, ReviewCard, Tag } from '@docket/components';
+import {
+  AvatarGroup,
+  Breadcrumb,
+  Button,
+  ButtonGroup,
+  EmptyState,
+  Metrics,
+  ReviewCard,
+  Table,
+  Tag,
+  Thumbnail,
+} from '@docket/components';
 import './Screens.css';
 
 interface ProductScreenProps {
@@ -45,28 +56,19 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
 
   return (
     <div className="page-container dk-product-top">
-      <nav className="dk-breadcrumb" aria-label="Breadcrumb">
-        <button type="button" onClick={() => onNavigate({ name: 'home' })}>Home</button>
-        <span>›</span>
-        <button type="button" onClick={() => onNavigate({ name: 'search', query: '', category: product.category })}>
-          {product.category}
-        </button>
-        <span>›</span>
-        <span style={{ color: 'var(--text-heading)' }}>{product.name}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: 'Home', onClick: () => onNavigate({ name: 'home' }) },
+          { label: product.category, onClick: () => onNavigate({ name: 'search', query: '', category: product.category }) },
+          { label: product.name, active: true },
+        ]}
+      />
 
       {/* Product Header matching v5 Figma */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-          <div
-            style={{
-              width: 64, height: 64, borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-default)', background: product.imageTint,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: 'var(--font-heading)', fontWeight: 500, fontSize: 16,
-            }}
-          >
-            {product.imageGlyph}
+          <div style={{ width: 64 }}>
+            <Thumbnail aspectRatio="1:1" alt={product.name} glyph={product.imageGlyph} tint={product.imageTint} />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, flexWrap: 'wrap' }}>
             <h1 className="t-h3">{product.name}</h1>
@@ -80,11 +82,26 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
           <span style={{ fontSize: 12, color: 'var(--text-success)', fontWeight: 500 }}>
             {ownerCount} verified owners
           </span>
-          <div className="dk-avatar-group">
-            {['MK', 'HL', 'MV', 'PN', 'DB', 'TZ', '+9'].map((ini, idx) => (
-              <span key={idx} className="dk-avatar-group__item">{ini}</span>
-            ))}
-          </div>
+          <AvatarGroup
+            maxVisible={6}
+            items={[
+              { name: 'Maya K', initials: 'MK' },
+              { name: 'Hannah L', initials: 'HL' },
+              { name: 'Marco V', initials: 'MV' },
+              { name: 'Priya N', initials: 'PN' },
+              { name: 'Daniel B', initials: 'DB' },
+              { name: 'Tariq Z', initials: 'TZ' },
+              { name: 'Alex C', initials: 'AC' },
+              { name: 'Sam R', initials: 'SR' },
+              { name: 'Jordan P', initials: 'JP' },
+              { name: 'Elena W', initials: 'EW' },
+              { name: 'Chris M', initials: 'CM' },
+              { name: 'Nora T', initials: 'NT' },
+              { name: 'Leo G', initials: 'LG' },
+              { name: 'Aisha H', initials: 'AH' },
+              { name: 'Ben S', initials: 'BS' },
+            ]}
+          />
         </div>
       </div>
 
@@ -125,32 +142,35 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
             </div>
           </div>
 
-          <table className="dk-spec-table">
-            <thead>
-              <tr>
-                <th>CATEGORY</th>
-                <th>CLAIMED</th>
-                <th>FOUND</th>
-              </tr>
-            </thead>
-            <tbody>
-              {product.specs.map(s => {
-                const catColor =
-                  s.verdict === 'Overstated'
-                    ? 'var(--text-error)'
-                    : s.verdict === 'Matches'
-                    ? 'var(--text-success)'
-                    : 'var(--text-warning)';
-                return (
-                  <tr key={s.id}>
-                    <td style={{ fontWeight: 500, color: catColor }}>{s.label}</td>
-                    <td style={{ color: 'var(--text-caption)' }}>{s.claimed}</td>
-                    <td style={{ color: 'var(--text-heading)' }}>{s.reality}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <Table
+            rowKey={s => s.id}
+            rows={product.specs}
+            columns={[
+              {
+                key: 'category',
+                header: 'CATEGORY',
+                render: s => {
+                  const catColor =
+                    s.verdict === 'Overstated'
+                      ? 'var(--text-error)'
+                      : s.verdict === 'Matches'
+                        ? 'var(--text-success)'
+                        : 'var(--text-warning)';
+                  return <span style={{ fontWeight: 500, color: catColor }}>{s.label}</span>;
+                },
+              },
+              {
+                key: 'claimed',
+                header: 'CLAIMED',
+                render: s => <span style={{ color: 'var(--text-caption)' }}>{s.claimed}</span>,
+              },
+              {
+                key: 'found',
+                header: 'FOUND',
+                render: s => <span style={{ color: 'var(--text-heading)' }}>{s.reality}</span>,
+              },
+            ]}
+          />
         </section>
 
         <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -179,12 +199,16 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         </div>
 
         {filteredReviews.length === 0 ? (
-          <div className="dk-empty dk-empty--compact">
-            <span className="t-body-md" style={{ fontWeight: 500 }}>No owner logs for this filter yet</span>
-            <Button variant="outline" onClick={() => onWriteReview(activeVariant?.name || '')}>
-              Write the first review
-            </Button>
-          </div>
+          <EmptyState
+            type="compact"
+            title="No owner logs for this filter yet"
+            description="Be the first verified owner to log durability metrics."
+            action={
+              <Button variant="outline" onClick={() => onWriteReview(activeVariant?.name || '')}>
+                Write the first review
+              </Button>
+            }
+          />
         ) : (
           <div className="dk-grid-2">
             {filteredReviews.map(rev => (

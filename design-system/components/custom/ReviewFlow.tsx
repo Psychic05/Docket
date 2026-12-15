@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Minus, Plus, Upload } from 'lucide-react';
 import { Product, ProductReview, SpecVerdict, UserProfile } from '../../types/docket';
-import { Badge, Button, ButtonGroup, CheckboxLabel, DialogShell, Dropdown, Field, Input, ProgressBar, TextArea } from '../ui';
+import { Badge, Button, ButtonGroup, CheckboxLabel, DialogShell, Dropdown, Field, InfoCard, Input, ProgressBar, TextArea } from '../ui';
 
 type RevStep = 'variant' | 'metrics' | 'claimed' | 'written' | 'photos' | 'preview' | 'submit';
 
@@ -94,20 +94,12 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
               Confirm the variant you own and how long you have used it.
             </p>
           </div>
-          <div
-            style={{
-              background: 'var(--surface-default)',
-              border: '2px solid var(--border-default)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 12,
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name}</span>
-            <Badge>{product.category}</Badge>
-          </div>
+          <InfoCard inline type="info" tone="default">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name}</span>
+              <Badge>{product.category}</Badge>
+            </div>
+          </InfoCard>
           <Dropdown
             label="Variant / SKU"
             value={variantName}
@@ -199,7 +191,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                 <div
                   key={sp.id}
                   style={{
-                    background: 'var(--surface-default)',
+                    background: 'var(--surface-default-secondary)',
                     border: '2px solid var(--border-default)',
                     borderRadius: 'var(--radius-lg)',
                     padding: 12,
@@ -271,7 +263,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
           </div>
           <div
             style={{
-              background: 'var(--surface-default)',
+              background: 'var(--surface-default-secondary)',
               border: '2px solid var(--border-default)',
               borderRadius: 'var(--radius-lg)',
               padding: 24,
@@ -309,17 +301,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
               Check your scores and notes before publishing to the product page.
             </p>
           </div>
-          <div
-            style={{
-              background: 'var(--surface-default)',
-              border: '2px solid var(--border-default)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 14,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 6,
-            }}
-          >
+          <InfoCard inline type="info" tone="default">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name} · {variantName}</span>
               <Badge>{avg} avg</Badge>
@@ -330,7 +312,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
             <span className="t-body-sm">Ownership: {duration} · {photosCount} photos attached</span>
             {pro && <span className="t-body-sm">+ {pro}</span>}
             {con && <span className="t-body-sm">− {con}</span>}
-          </div>
+          </InfoCard>
           <CheckboxLabel
             checked={confirmed}
             onChange={setConfirmed}
@@ -351,20 +333,12 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
               Your firsthand review is live and now factored into Docket's product scores.
             </p>
           </div>
-          <div
-            style={{
-              background: 'var(--surface-success)',
-              border: '2px solid var(--border-success)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 16,
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name}</span>
-            <Badge tone="success">Published</Badge>
-          </div>
+          <InfoCard inline type="info" tone="success">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name}</span>
+              <Badge tone="success">Published</Badge>
+            </div>
+          </InfoCard>
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={onClose}>View on Product Page</Button>
           </div>

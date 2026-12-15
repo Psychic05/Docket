@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product } from '../../types/docket';
-import { Badge, Button, DialogShell, Dropdown, Input, RadioButtonLabel } from '../ui';
+import { Badge, Button, DialogShell, Dropdown, InfoCard, Input, RadioButtonLabel } from '../ui';
 
 export interface ReportProductProps {
   product: Product;
@@ -61,10 +61,12 @@ export const ReportProduct: React.FC<ReportProductProps> = ({ product, onClose, 
       {step === 'done' && (
         <>
           <h2 className="t-h5">Report submitted</h2>
-          <div style={{ background: 'var(--surface-warning)', border: '2px solid var(--border-warning)', borderRadius: 'var(--radius-lg)', padding: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="t-body-sm" style={{ fontWeight: 500 }}>{spec}</span>
-            <Badge tone="warning">Under Review</Badge>
-          </div>
+          <InfoCard inline type="info" tone="warning">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span className="t-body-sm" style={{ fontWeight: 500 }}>{spec}</span>
+              <Badge tone="warning">Under Review</Badge>
+            </div>
+          </InfoCard>
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={onClose}>Done</Button>
           </div>

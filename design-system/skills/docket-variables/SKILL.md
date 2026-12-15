@@ -63,18 +63,18 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | Token | Alias | Resolved | When & Where to Use |
 |---|---|---|---|
 | `surface/page` | `Foundation/White` | `#FFFFFF` | Base page background color. |
-| `surface/default` | `Neutral/25` | `#F9F9F9` | Surfaces of components, cards, panels, etc. |
-| `surface/default-secondary` | `Foundation/White` | `#FFFFFF` | Secondary option for surfaces of components or cards. |
+| `surface/default-primary` | `Foundation/White` | `#FFFFFF` | Primary white surfaces of components, cards, inputs, and panels. |
+| `surface/default-secondary` | `Neutral/25` | `#F9F9F9` | Secondary subtle grey surfaces for nested containers or table headers. |
 | `surface/action` | `Primary/500` | `#1D4ED8` | Actionable surfaces or primary CTAs. |
 | `surface/action-hover` | `Primary/600` | `#173EAD` | Hover state for actionable surfaces or CTAs. |
-| `surface/action-hover-light` | `Primary/200` | `#A5B8EF` | Secondary/light hover state for actionable surfaces or CTAs. |
+| `surface/action-hover-light` | `Primary/100` | `#D2DCF7` | Secondary/light hover state for actionable surfaces or CTAs. |
 | `surface/active` | `Primary/50` | `#E8EDFB` | Used on the active element in a group of elements. |
 | `surface/success` | `Success/50` | `#E9F9E8` | Soft background to inform success / positive action. |
 | `surface/success-secondary` | `Success/600` | `#1E9D12` | High-emphasis secondary option to inform success. |
 | `surface/error` | `Error/50` | `#FCE7E7` | Soft background to inform failure / negative action. |
 | `surface/error-secondary` | `Error/500` | `#E11111` | High-emphasis secondary option to inform failure / negative action. |
 | `surface/warning` | `Warning/50` | `#FBF1E6` | Soft background to inform warning / incomplete action. |
-| `surface/warning-secondary` | `Warning/500` | `#D97706` | High-emphasis secondary option to inform warning / incomplete action. |
+| `surface/warning-secondary` | `Warning/400` | `#E19238` | High-emphasis secondary option to inform warning / incomplete action. |
 | `surface/disabled` | `Neutral/100` | `#E5E5E5` | Background when an element cannot be interacted with. |
 
 ### 3.2 `border/*` — Used **only** as border / stroke colors (`11` tokens)
@@ -89,7 +89,7 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | `border/success` | `Success/200` | `#A8E7A2` | Border of elements displaying success or correctness. |
 | `border/success-secondary` | `Success/600` | `#1E9D12` | Border of secondary elements displaying success or correctness when extra contrast is needed. |
 | `border/error` | `Error/500` | `#E11111` | Border of elements displaying failure or incorrectness. |
-| `border/warning` | `Warning/500` | `#D97706` | Border of elements displaying warning or incompleteness. |
+| `border/warning` | `Warning/400` | `#E19238` | Border of elements displaying warning or incompleteness. |
 | `border/disabled` | `Neutral/500` | `#7D7D7D` | Border of elements in an inactive / disabled state. |
 | `border/focus` | `Primary/500` | `#1D4ED8` | Accessibility focus ring border when tabbing to an element. |
 
@@ -105,10 +105,10 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | `text/on-action-hover` | `Foundation/White` | `#FFFFFF` | Text on filled actionable elements or CTAs when hovered. |
 | `text/action` | `Primary/500` | `#1D4ED8` | Text on actionable elements or CTAs with a light or transparent background. |
 | `text/action-hover` | `Primary/600` | `#173EAD` | Hover text on actionable elements or CTAs with a light or transparent background. |
-| `text/active` | `Primary/600` | `#173EAD` | Text of the active element in a group of elements. |
-| `text/success` | `Success/700` | `#16760E` | Text displaying a message conveying success or correctness. |
-| `text/error` | `Error/500` | `#E11111` | Text displaying a message conveying failure or incorrectness. |
-| `text/warning` | `Warning/500` | `#D97706` | Text displaying a message conveying warning or incompleteness. |
+| `text/active` | `Primary/500` | `#1D4ED8` | Text of the active element in a group of elements. |
+| `text/success` | `Success/800` | `#0F4E09` | Text displaying a message conveying success or correctness. |
+| `text/error` | `Error/600` | `#B40E0E` | Text displaying a message conveying failure or incorrectness. |
+| `text/warning` | `Warning/600` | `#AE5F05` | Text displaying a message conveying warning or incompleteness. |
 | `text/disabled` | `Neutral/400` | `#979797` | Text within inactive / disabled elements. |
 
 ### 3.4 `icon/*` — Used **only** for icon fills/strokes (`12` tokens)
@@ -122,7 +122,7 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | `icon/on-action-hover` | `Foundation/White` | `#FFFFFF` | Icons on filled actionable elements or CTAs when hovered. |
 | `icon/action` | `Primary/500` | `#1D4ED8` | Icons on actionable elements or CTAs with a light or transparent background. |
 | `icon/action-hover` | `Primary/600` | `#173EAD` | Hover icons on actionable elements or CTAs with a light or transparent background. |
-| `icon/active` | `Primary/600` | `#173EAD` | Icon of the active element in a group of elements. |
+| `icon/active` | `Primary/500` | `#1D4ED8` | Icon of the active element in a group of elements. |
 | `icon/success` | `Success/500` | `#25C417` | Icons conveying success or correctness. |
 | `icon/error` | `Error/500` | `#E11111` | Icons conveying failure or incorrectness. |
 | `icon/warning` | `Warning/500` | `#D97706` | Icons conveying warning or incompleteness. |

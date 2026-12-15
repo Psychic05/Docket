@@ -65,11 +65,11 @@ Text area (315:4789)       ──▶ wraps Label (312:2209) + .text-area-item (3
 - **Properties:** `Content#315:60` (`TEXT`, `"Label"`), `Icon#374:4` (`BOOLEAN`, `true`).
 
 ### 3.2 `Field` (`312:2381` — `COMPONENT_SET`)
-- **Usage:** Base single-line text input box. Use standalone only when no label is needed; otherwise use **`Input`**.
-- **Variants (`Status` × `Type` — 12 total):**
+- **Usage:** Base single-line text input box (`36px` height). Use standalone only when no label is needed; otherwise use **`Input`**. When clicked/selected in live UI, transitions to `Active` (`border/active` `#A5B8EF`) without an outer focus ring; outer ring (`border/focus`) is reserved for keyboard focus.
+- **Variants (`Status` × `Type` — 21 total):**
   - `Status`: `Default`, `Hover`, `Focus`, `Disabled`
-  - `Type`: `Default` (placeholder), `Filled` (entered text), `Error`
-  - Key IDs: `Default/Default` (`312:2380`), `Default/Filled` (`312:2459`), `Default/Error` (`312:2588`).
+  - `Type`: `Default` (placeholder), **`Default-Active`** (`border/active`), `Filled` (entered text), **`Filled-Active`** (`border/active`), `Error`, `Skeleton`
+  - Key IDs: `Default/Default` (`312:2380`), `Default/Default-Active` (`781:10441`), `Default/Filled` (`312:2459`), `Default/Filled-Active` (`781:10471`), `Default/Error` (`312:2588`), `Default/Skeleton` (`603:6604`).
 - **Properties:** `Label#312:10` (`TEXT`, `"Text"`), `Icon Left#312:13` (`BOOLEAN`, `true`), `↪ Icon Left#312:16` (`INSTANCE_SWAP`), `Icon Right#312:19` (`BOOLEAN`, `true`), `↪ Icon Right#312:22` (`INSTANCE_SWAP`).
 
 ### 3.3 `Input` (`312:2748` — `COMPONENT_SET`)

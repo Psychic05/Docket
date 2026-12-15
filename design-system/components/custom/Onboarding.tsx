@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ReviewerTier, TIER_META } from '../../types/docket';
-import { Button, CheckboxLabel, DialogShell, ProgressBar, RadioButtonLabel } from '../ui';
+import { Button, CheckboxLabel, DialogShell, InfoCard, ProgressBar, RadioButtonLabel } from '../ui';
 
 type OnbStep = 'q1' | 'q2a' | 'q2b' | 'q3b' | 'result';
 
@@ -203,22 +203,11 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
               {TIER_META[tier].desc}
             </p>
           </div>
-          <div
-            style={{
-              background: 'var(--surface-default)',
-              border: '2px solid var(--border-default)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 14,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 8,
-            }}
-          >
-            <span style={{ fontWeight: 500, color: 'var(--text-heading)', fontSize: 14 }}>What this unlocks on Docket</span>
+          <InfoCard inline type="info" tone="info" title="What this unlocks on Docket">
             {UNLOCKS[tier].map(line => (
               <span key={line} className="t-body-sm">• {line}</span>
             ))}
-          </div>
+          </InfoCard>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Retake Quiz</Button>
             <Button variant="fill" onClick={() => onSaveTier(tier)}>Save Tier & Continue</Button>

@@ -8,7 +8,7 @@
   position: sticky;
   top: 0;
   z-index: 500;
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   border-bottom: var(--border-width-md) solid var(--border-default);
 }
 .dk-nav__inner {
@@ -59,7 +59,7 @@
   padding: 6px var(--space-md); /* 6px 12px */
   height: 36px;
   width: 120px;
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   transition: width 0.15s ease, border-color 0.15s ease;
 }
 .dk-nav__search:hover {
@@ -101,7 +101,7 @@
   padding: 0 var(--space-md) 0 var(--space-xs);
   border-radius: var(--radius-md);
   border: var(--border-width-md) solid var(--border-default);
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   color: var(--text-heading);
   font-size: var(--body-sm-size);
   cursor: pointer;
@@ -114,7 +114,7 @@
   height: 32px;
   border-radius: 999px;
   border: var(--border-width-md) solid var(--border-default);
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   color: var(--text-body);
   font-weight: 400;
   font-size: var(--body-sm-size);
@@ -127,7 +127,7 @@
 /* --- FOOTER (Figma: 581:5309 — 48px 80px 32px, 40px gap, H5 brand, 2 link cols) --- */
 .dk-footer {
   border-top: var(--border-width-md) solid var(--border-default);
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   margin-top: 72px;
   padding: 48px 0 32px;
 }
@@ -200,9 +200,9 @@
 
 /* --- PRODUCT CARD (Figma: 433:2791 Grid / 459:11817 List / Compact) --- */
 .dk-pcard {
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg); /* 4px */
+  border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner + 2px border */
   padding: var(--space-sm); /* 8px */
   display: flex;
   flex-direction: column;
@@ -230,7 +230,7 @@
   min-height: 100px;
   width: 100%;
   border-radius: var(--radius-md); /* 2px */
-  background: var(--surface-default);
+  background: var(--surface-default-secondary);
   border: var(--border-width-sm) solid var(--border-default);
   display: flex;
   flex-direction: column;
@@ -312,9 +312,9 @@
   gap: var(--space-md); /* 12px */
 }
 .dk-metric {
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-md); /* 2px */
+  border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner + 2px border */
   padding: var(--space-md); /* 12px */
   display: flex;
   align-items: flex-start;
@@ -355,16 +355,16 @@
 
 /* --- REVIEW CARD (Figma: 459:12303 — 8px radius, 12px padding, 16px gap) --- */
 .dk-rcard {
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-xl); /* 8px */
+  border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner + 2px border */
   padding: var(--space-md); /* 12px */
   display: flex;
   flex-direction: column;
   gap: var(--space-lg); /* 16px */
 }
 .dk-rcard__profile-bar {
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
   border-radius: calc(var(--radius-lg) + var(--border-width-md)); /* 4px inner + 2px border = 6px outer */
   padding: var(--space-md); /* 12px */
@@ -375,9 +375,9 @@
   flex-wrap: wrap;
 }
 .dk-rcard__body-box {
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-md); /* 2px */
+  border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner */
   padding: var(--space-sm) var(--space-md); /* 8px 12px */
   display: flex;
   flex-direction: column;
@@ -406,7 +406,7 @@
   height: 120px;
   border-radius: var(--radius-md); /* 2px */
   border: var(--border-width-sm) solid var(--border-default);
-  background: var(--surface-default);
+  background: var(--surface-default-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -421,9 +421,9 @@
   gap: var(--space-sm);
 }
 .dk-reply-item {
-  background: var(--surface-default);
+  background: var(--surface-default-secondary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: calc(var(--radius-lg) + var(--border-width-md)); /* 4px inner */
   padding: var(--space-sm) var(--space-md);
   display: flex;
   flex-direction: column;
@@ -437,9 +437,9 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 800;
-  background: var(--surface-default-secondary);
+  background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: var(--radius-xl); /* 8px */
+  border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner */
   padding: var(--space-md); /* 12px */
   display: flex;
   align-items: center;
@@ -487,4 +487,96 @@
   height: 24px;
   border-radius: var(--radius-md);
   background: var(--surface-disabled);
+}
+
+
+/* --- FILTERS SIDEBAR (Figma: 773:8866 — 283px, 20px pad, 8px inner radius, 2px border, dual-thumb .price-slider) --- */
+.dk-filters {
+  width: 100%;
+  max-width: 283px;
+  background: var(--surface-default-primary);
+  border: var(--border-width-md) solid var(--border-default);
+  border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner + 2px border */
+  padding: var(--space-xl); /* 20px */
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.dk-filters__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.dk-filters__price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md); /* 12px */
+}
+.dk-filters__price-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md); /* 12px */
+  width: 100%;
+}
+.dk-price-slider {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+.dk-price-slider__track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-action-hover-light); /* #D2DCF7 */
+}
+.dk-price-slider__range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--surface-action); /* #1D4ED8 */
+  border-radius: var(--radius-full);
+}
+.dk-price-slider__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dk-price-slider__input::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--surface-action);
+  border: none;
+  cursor: pointer;
+}
+.dk-price-slider__input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--surface-action);
+  border: none;
+  cursor: pointer;
+}
+.dk-filters__metrics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg); /* 16px */
+}
+.dk-filter-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm); /* 8px */
 }

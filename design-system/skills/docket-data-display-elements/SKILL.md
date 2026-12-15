@@ -24,7 +24,7 @@ Always instantiate **Public Components** on screens. Dot-prefixed components (`.
 | **`Tag`** | `COMPONENT_SET` (`315:5003`) | — | Interactive toggleable filter/item pill (`Default` = inactive with `+`, `Selected` = active with `×`). |
 | **`Carousel`** | `COMPONENT` (`315:5800`) | `.carousel-item` (`315:5717`), `.carousel-bar` (`315:5790`) | Media/content carousel arrow controls + slide progress bar. |
 | **`Progress Bar`** | `COMPONENT` (`316:5829`) | `.progress-bar` (`315:5822`) | Displays completion progress visually with an optional text label. |
-| **`Popup`** | `COMPONENT_SET` (`573:4795`) | — | Floating feedback/info surface: `Type=Snackbar` (feedback banner with CTAs & countdown bar) or `Type=Info` (compact tip/info popup). |
+| **`Info Card`** *(formerly `Popup`)* | `COMPONENT_SET` (`573:4795`) | — | Unified notification & inline status surface (`Type=Snackbar \| Info` × `Tone=Default \| Info \| Error \| Success \| Warning`). Used both for floating Snackbars and inline flow status/preview cards. |
 | **`Table`** | `COMPONENT_SET` (`434:7347`) | `.row` (`434:6571`), `.column` (`434:6416`), `.Cells` (`318:30`), `.cell-item` (`318:25`) | Structured tabular data in `Row-Table` or `Column-Table` orientation. |
 | **`Avatar Label`** | `COMPONENT` (`318:2163`) | `.avatar-item` (`318:2133`) | Displays a single profile avatar (photo or 1–2 char initials) paired with an optional username. |
 | **`Avatar Group`** | `COMPONENT` (`318:2158`) | `.avatar-item` (`318:2133`) | Displays a connected group of user profiles. **Max 8 items**; use a 9th overflow item with dots (`...`) when >8. |
@@ -39,7 +39,7 @@ Always instantiate **Public Components** on screens. Dot-prefixed components (`.
 ```text
 Badge (315:4915)       ──▶ Standalone indicator (Status × Type: Number | Dot | Dot-small | Pill)
 Tag (315:5003)         ──▶ Standalone interactive filter pill (Status × Type: Default | Selected)
-Popup (573:4795)       ──▶ Standalone floating popup (Type: Snackbar | Info + 5 boolean toggles)
+Info Card (573:4795)   ──▶ Type=Snackbar | Info × Tone=Default | Info | Error | Success | Warning (10 variants)
 Thumbnail (346:1379)   ──▶ Standalone aspect-ratio image container (Aspect Ratio: 16:9 | 1:1 | 4:3)
 Pros/Cons (561:3953)   ──▶ Standalone or nested pros/cons block (Padding: Lg Padding | Sm Pdding | None)
 Empty State (591:1547) ──▶ Type=Page (8px radius, centered) | Type=Compact (4px radius, inline) + Button (Outline)
@@ -73,7 +73,7 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
   - `Number`: `≤2` digits (with or without `-`).
   - `Dot`: `≥3` digits or standard dot indicator.
   - `Dot-small`: compact `12×12` dot to conserve space.
-  - `Pill`: short read-only status text (e.g., `Best`, `Verified`, `Mixed`, `Overstated`, `Low`).
+  - `Pill`: short read-only status text (`2px` radius `Border Radius/Md`, `24px` height — e.g., `Best`, `Verified`, `Mixed`, `Overstated`, `Low`).
 - **Variants (`Status` × `Type` — `16` total):**
   - `Status`: `Default` (default), `Error`, `Success`, `Warning`
   - `Type`: `Number` (default), `Dot`, `Dot-small`, `Pill`
@@ -94,13 +94,13 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 - **Usage:** Displays completion progress visually; label is optional.
 - **Properties:** `↪ Content#316:67` (`TEXT`, `"Completion: 10%"`), `Label#316:68` (`BOOLEAN`, `true`).
 
-### 3.5 `Popup` (`573:4795` — `COMPONENT_SET`)
-- **Usage:** Floating feedback/info container. **Purely flat** (`2px` border, zero drop shadow).
-  - **Do:** Show at most **1 `Type=Snackbar`** at a time, with **max 8 items** inside. Use `Type=Info` for contextual hover/focus tips.
-  - **Don't:** Stack multiple Snackbars or add drop shadows.
-- **Variants (`Type` — `2`):**
-  - `Type=Snackbar` (`316:6191`, default) — Temporary top/bottom feedback banner with optional CTAs and auto-dismiss progress bar.
-  - `Type=Info` (`573:4796`) — Compact informational tip / callout popup.
+### 3.5 `Info Card` (`573:4795` — `COMPONENT_SET`, formerly `Popup`)
+- **Usage:** Unified notification banner (`Type=Snackbar`) and inline status/summary callout (`Type=Info`). **Purely flat** (`2px` border, `4px` inner radius, zero drop shadow).
+  - **Do:** Show at most **1 `Type=Snackbar`** at a time. Use `Type=Info` inline inside flows for duplicate alerts (`Info`), preview summaries (`Default`), confirmations (`Success`), and moderation status (`Warning`).
+  - **Don't:** Stack multiple Snackbars, add drop shadows, or use for author attribution (use `Profile-bar`).
+- **Variants (`Type` × `Tone` — `10` total):**
+  - `Type=Snackbar` × `Tone=Default | Info | Error | Success | Warning` (`775:10293`, `316:6191`, `774:10093`, `775:10178`, `775:10217`)
+  - `Type=Info` × `Tone=Default | Info | Error | Success | Warning` (`775:10308`, `573:4796`, `774:10108`, `775:10193`, `775:10232`)
 - **Properties:** `Info Icon#573:2`, `Close Icon#573:3`, `Primary CTA#573:4`, `Secondary CTA#573:5`, `Progress Bar#573:6` (all `BOOLEAN`, default `true`).
 
 ### 3.6 `Table` (`434:7347` — `COMPONENT_SET`) & Sub-Components

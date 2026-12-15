@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product } from '../../types/docket';
-import { Badge, Button, CheckboxLabel, DialogShell, Dropdown, Input, ProgressBar, TextArea } from '../ui';
+import { Badge, Button, CheckboxLabel, DialogShell, Dropdown, InfoCard, Input, ProgressBar, TextArea } from '../ui';
 
 type AddStep = 'name' | 'specs' | 'preview' | 'success';
 
@@ -122,28 +122,18 @@ export const AddProduct: React.FC<AddProductProps> = ({
           />
 
           {duplicate && (
-            <div
-              style={{
-                background: 'var(--surface-active)',
-                border: '2px solid var(--border-active)',
-                borderRadius: 'var(--radius-lg)',
-                padding: 14,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 8,
-              }}
-            >
+            <InfoCard inline type="info" tone="info">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                 <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>Already on Docket: {duplicate.name}</span>
                 <Badge>{duplicate.category}</Badge>
               </div>
               <span className="t-body-sm">Open the existing listing instead of creating a duplicate.</span>
-              <div>
+              <div style={{ marginTop: 4 }}>
                 <Button variant="fill" onClick={() => onOpenProduct(duplicate.id)}>
                   Open Product Page
                 </Button>
               </div>
-            </div>
+            </InfoCard>
           )}
 
           <Dropdown
@@ -204,24 +194,14 @@ export const AddProduct: React.FC<AddProductProps> = ({
             </p>
           </div>
 
-          <div
-            style={{
-              background: 'var(--surface-default)',
-              border: '2px solid var(--border-default)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 16,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 6,
-            }}
-          >
+          <InfoCard inline type="info" tone="default">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span className="t-body-lg" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</span>
               <Badge>{category}</Badge>
             </div>
             <span className="t-body-sm">Brand: {brand} · Launch MSRP: ${price} · SKU: {sku || 'STD-2026'}</span>
             <span className="t-body-sm">Specs: {claimedSpecs || 'Standard factory specification'}</span>
-          </div>
+          </InfoCard>
 
           <CheckboxLabel
             checked={confirmed}
@@ -244,23 +224,15 @@ export const AddProduct: React.FC<AddProductProps> = ({
               Your listing is live. Open the product page or post the first firsthand review.
             </p>
           </div>
-          <div
-            style={{
-              background: 'var(--surface-success)',
-              border: '2px solid var(--border-success)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 16,
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <div>
-              <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</div>
-              <div className="t-body-sm">{category} · Ready for owner reviews</div>
+          <InfoCard inline type="info" tone="success">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <div>
+                <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</div>
+                <div className="t-body-sm">{category} · Ready for owner reviews</div>
+              </div>
+              <Badge tone="success">Published</Badge>
             </div>
-            <Badge tone="success">Published</Badge>
-          </div>
+          </InfoCard>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => onOpenProduct(createdId)}>Open Product Page</Button>
             <Button variant="fill" onClick={() => onStartReview(createdId)}>Write First Review</Button>

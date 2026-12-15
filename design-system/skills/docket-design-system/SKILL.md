@@ -20,8 +20,8 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 | Headings, body, caption typography | `docket-type-styles` | `H1`–`H6` (`Saira`), `body-lg` / `body-md` / `body-md-underlined` / `body-sm` / `caption` (`Inter`). |
 | Inputs, selects, menus, toggles | `docket-form-elements` | `Label`, `Field`, `Input`, `Menu`, `Dropdown`, `Checkbox`, `Radio Button`, `Switch`, `Text Area`. |
 | CTAs, links, tabs, navbars, pagination, footer | `docket-navigation-elements` | `Button`, `Button Group`, `Icon Button`, `Link`, `Breadcrumb`, `Tab Bar`, `Navbar`, `Pagination Bar`, `Footer`. |
-| Status pills, chips, tables, popups, media, empty states | `docket-data-display-elements` | `Badge`, `Tag`, `Carousel`, `Progress Bar`, `Popup`, `Table`, `Avatar`, `Thumbnail`, `Pros/Cons`, `Empty State`. |
-| Domain cards, metrics, dialogs & flows | `docket-custom-components` | `Compare Float`, `Metrics`, `Product Card`, `Review Card` (incl. Skeletons), `Signup-Login`, `Onboarding`, `Add product`, `Review`, and inner flow sets (`Add Variant`, `Report Product`, `Report Review`, `Reply`). |
+| Status pills, chips, tables, info cards, media, empty states | `docket-data-display-elements` | `Badge`, `Tag`, `Carousel`, `Progress Bar`, `Info Card` *(formerly `Popup`, 10 variants)*, `Table`, `Avatar`, `Thumbnail`, `Pros/Cons`, `Empty State`. |
+| Domain cards, metrics, filters, dialogs & flows | `docket-custom-components` | `Compare Float`, `Metrics`, `Product Card`, `Review Card`, `Profile-bar`, `Filters` (`→ CUSTOM COMPONENTS`), plus fixed-size `→ FLOWS` (`Signup-Login`, `Onboarding`, `Add product`, `Write Review`, `Add Variant`, `Report Product`, `Report Review`, `Reply`). |
 
 ---
 
@@ -35,14 +35,14 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 ### 2.2 Depth, Borders & Surfaces (Purely Flat)
 - **Zero drop shadows anywhere** — Docket is strictly flat.
 - **All borders are `2px` (`Border Width/Md`, `VariableID:308:1673`) positioned `OUTSIDE` (`strokeAlign = "OUTSIDE"`)** and bound to semantic border tokens (`border/default`, `border/active`, `border/focus`, etc.). Never use `1px` (`Border Width/Sm`) or `INSIDE`/`CENTER` strokes on cards, containers, or components, and keep `clipsContent = false` on parent auto-layout wrappers so outside strokes are never clipped.
-- Create hierarchy using **`2px` borders** and **surface contrast** (`surface/page`, `surface/default`, `surface/default-secondary`).
-- Floating overlays (`Menu`, `Dropdown`, `Popup`) also remain flat — never add drop shadows to them.
+- Create hierarchy using **`2px` borders** and **surface contrast** (`surface/page`, `surface/default-primary` `#FFFFFF`, `surface/default-secondary` `#F9F9F9`).
+- Floating overlays (`Menu`, `Dropdown`, `Info Card`) also remain flat — never add drop shadows to them.
 
 ### 2.3 Corner Radius Hierarchy (`2px → 4px → 8px`)
 Docket uses three strict structural radius tiers (note exact Alias token names):
-- **`2px` (`Border Radius/Md`, `VariableID:308:1677`):** Atomic components (`Button`, `Input`, `Field`, `Badge`, `Tag`, skeleton text lines).
-- **`4px` (`Border Radius/Lg`, `VariableID:308:1678`):** Custom components composed of atomic components & bordered containers (`Product Card`, `Empty State` Compact, skeleton blocks).
-- **`8px` (`Border Radius/Xl`, `VariableID:308:1679`):** Larger cards and any custom/ad-hoc page or section cards without a pre-set component radius (`Review Card`, `Empty State` Page, custom profile/section cards).
+- **`2px` (`Border Radius/Md`, `VariableID:308:1677`):** Atomic components (`Button`, `Input`, `Field`, `Badge` Pill, `Tag`, `Metric Box`, skeleton text lines).
+- **`4px` (`Border Radius/Lg`, `VariableID:308:1678`):** Composed inner containers (`Profile-bar`, `Info Card`, `Menu`, `Pagination Bar`, `Empty State` Compact, skeleton blocks).
+- **`8px` (`Border Radius/Xl`, `VariableID:308:1679`):** Top-level cards, modals, and section panels (`Product Card`, `Review Card`, `Filters`, `Compare Float`, `Empty State` Page, flow dialog shells, custom section cards).
 - **Strict rule:** Never override the built-in radius of an existing Figma component. Whenever generating a custom card or container where no component exists, always apply **`8px` (`Border Radius/Xl`)** and **`2px` border (`Border Width/Md`)**.
 
 ### 2.4 Icons & Component Fidelity
@@ -69,8 +69,8 @@ Docket uses three strict structural radius tiers (note exact Alias token names):
 - **`Dropdown`:** **5+ choices** or any form selection input.
 
 ### 3.4 Feedback, Loading & Empty States
-- **`Popup` (`Type=Snackbar`):** Max **1 Snackbar** visible at a time, containing **max 8 items** inside.
-- **`Popup` (`Type=Info`):** Contextual hover/focus tips and metric explanations.
+- **`Info Card` (`Type=Snackbar`):** Max **1 Snackbar** visible at a time across 5 semantic tones (`Default`, `Info`, `Error`, `Success`, `Warning`).
+- **`Info Card` (`Type=Info`):** Inline flow status, duplicate alerts, preview summaries, and contextual tips across all 5 tones.
 - **`Empty State`:** Use `Type=Page` for full-page/section fallbacks (`8px` radius) and `Type=Compact` for inline tables, search results, or empty review lists (`4px` radius).
 - **Loading Skeletons:** Use the built-in skeleton variants directly on each custom component — `.metric-item` (`Score=Skeleton`), `Product Card` (`Status=Skeleton`, matching `Format=Grid | List`), and `Review Card` (`Type=Skeleton`) — while data loads. Never mix skeletons with spinners.
 

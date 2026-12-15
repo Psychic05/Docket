@@ -1,7 +1,17 @@
 import React from 'react';
-import { Bookmark, ExternalLink, Plus, X } from 'lucide-react';
+import { Bookmark, Plus, X } from 'lucide-react';
 import { Product, ScreenRoute } from '@docket/types/docket';
-import { Badge, Button, IconButton } from '@docket/components';
+import {
+  AvatarGroup,
+  Badge,
+  Breadcrumb,
+  Button,
+  Dropdown,
+  EmptyState,
+  IconButton,
+  Link,
+  Thumbnail,
+} from '@docket/components';
 import './Screens.css';
 
 interface CompareScreenProps {
@@ -25,11 +35,12 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
 
   return (
     <div className="page-container" style={{ paddingTop: 20, display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <nav className="dk-breadcrumb" aria-label="Breadcrumb">
-        <button type="button" onClick={() => onNavigate({ name: 'home' })}>Home</button>
-        <span>›</span>
-        <span style={{ color: 'var(--text-heading)' }}>Compare Dossiers</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: 'Home', onClick: () => onNavigate({ name: 'home' }) },
+          { label: 'Compare Dossiers', active: true },
+        ]}
+      />
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <h1 className="t-h4">Compare Models</h1>
@@ -37,18 +48,14 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           {comparedProducts.length > 3 && <Badge>Scroll right for 4th+ →</Badge>}
           {availableToAdd.length > 0 && (
-            <select
-              className="dk-select"
-              style={{ width: 210, height: 36, borderColor: 'var(--border-action)', color: 'var(--text-action)' }}
-              value=""
-              onChange={e => { if (e.target.value) onAddProductToCompare(e.target.value); }}
-              aria-label="Add Product"
-            >
-              <option value="">+ Add Product</option>
-              {availableToAdd.map(p => (
-                <option key={p.id} value={p.id}>{p.name}</option>
-              ))}
-            </select>
+            <div style={{ width: 220 }}>
+              <Dropdown
+                value=""
+                placeholder="+ Add Product"
+                onChange={val => { if (val) onAddProductToCompare(val); }}
+                options={availableToAdd.map(p => ({ value: p.id, label: p.name }))}
+              />
+            </div>
           )}
           {comparedProducts.length >= 2 && (
             <Button variant="fill" onClick={onSaveComparison}>
@@ -59,15 +66,16 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
       </div>
 
       {comparedProducts.length === 0 ? (
-        <div className="dk-empty">
-          <h2 className="t-h6">No products selected for comparison</h2>
-          <p className="t-body-sm" style={{ color: 'var(--text-caption)' }}>
-            Pick 2 or more products from Home or Search (or use "+ Add Product" above) to compare them side-by-side.
-          </p>
-          <Button variant="fill" onClick={() => onNavigate({ name: 'search', query: '' })}>
-            <Plus size={14} /> Browse Products
-          </Button>
-        </div>
+        <EmptyState
+          type="page"
+          title="No products selected for comparison"
+          description='Pick 2 or more products from Home or Search (or use "+ Add Product" above) to compare them side-by-side.'
+          action={
+            <Button variant="fill" iconLeft={<Plus size={16} />} onClick={() => onNavigate({ name: 'search', query: '' })}>
+              Browse Products
+            </Button>
+          }
+        />
       ) : (
         <div className="dk-compare-scroll">
           <table className="dk-compare-table">
@@ -86,22 +94,20 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                         </IconButton>
                       </div>
 
-                      <div
-                        style={{
-                          width: '100%', height: 84, borderRadius: 'var(--radius-md)',
-                          background: p.imageTint, border: '1px solid var(--border-default)',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          fontFamily: 'var(--font-heading)', fontWeight: 500, fontSize: 18,
-                        }}
-                      >
-                        {p.imageGlyph}
-                      </div>
+                      <Thumbnail aspectRatio="16:9" alt={p.name} glyph={p.imageGlyph} tint={p.imageTint} />
 
                       <div className="t-h5" style={{ fontWeight: 500 }}>${p.price.toLocaleString()}</div>
                       <span style={{ fontSize: 11, color: 'var(--text-success)' }}>n = {120 + p.docketScore} verified owners</span>
-                      <Button variant="transparent" onClick={() => onNavigate({ name: 'product', productId: p.id })}>
-                        Details <ExternalLink size={12} />
-                      </Button>
+                      <Link
+                        variant="action"
+                        href={`#product-${p.id}`}
+                        onClick={e => {
+                          e.preventDefault();
+                          onNavigate({ name: 'product', productId: p.id });
+                        }}
+                      >
+                        Details
+                      </Link>
                     </div>
                   </th>
                 ))}
@@ -186,12 +192,26 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                 {comparedProducts.map(p => (
                   <td key={p.id}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-                      <div className="dk-avatar-group">
-                        {['M', 'H', 'D', 'P', '+'].map((c, i) => <span key={i} className="dk-avatar-group__item">{c}</span>)}
-                      </div>
-                      <Button variant="transparent" onClick={() => onNavigate({ name: 'product', productId: p.id })}>
-                        Read logs <ExternalLink size={12} />
-                      </Button>
+                      <AvatarGroup
+                        maxVisible={4}
+                        items={[
+                          { name: 'Maya', initials: 'M' },
+                          { name: 'Hannah', initials: 'H' },
+                          { name: 'Daniel', initials: 'D' },
+                          { name: 'Priya', initials: 'P' },
+                          { name: 'Alex', initials: 'A' },
+                        ]}
+                      />
+                      <Link
+                        variant="action"
+                        href={`#logs-${p.id}`}
+                        onClick={e => {
+                          e.preventDefault();
+                          onNavigate({ name: 'product', productId: p.id });
+                        }}
+                      >
+                        Read logs
+                      </Link>
                     </div>
                   </td>
                 ))}

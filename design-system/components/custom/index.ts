@@ -1,6 +1,7 @@
 export * from './AddProduct';
 export * from './AddVariant';
 export * from './CompareFloat';
+export * from './Filters';
 export * from './Footer';
 export * from './Metrics';
 export * from './Navbar';

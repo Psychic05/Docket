@@ -11,6 +11,7 @@ export * from './Dropdown';
 export * from './EmptyState';
 export * from './Field';
 export * from './IconButton';
+export * from './InfoCard';
 export * from './Input';
 export * from './Label';
 export * from './Link';

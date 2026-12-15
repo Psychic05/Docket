@@ -1,6 +1,17 @@
 import React, { useState } from 'react';
 import { Product, ProductReview, ScreenRoute, TIER_META, UserProfile } from '@docket/types/docket';
-import { Badge, Button, ButtonGroup, Input, ProductCard, ProgressBar, Tag } from '@docket/components';
+import {
+  AvatarLabel,
+  Badge,
+  Button,
+  ButtonGroup,
+  EmptyState,
+  Input,
+  ProductCard,
+  ProgressBar,
+  TabBar,
+  Tag,
+} from '@docket/components';
 import './Screens.css';
 
 interface ProfileScreenProps {
@@ -49,15 +60,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       <aside style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         {/* Card 1: Profile Summary */}
         <div className="dk-section" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className="dk-avatar-circle" style={{ width: 36, height: 36, fontSize: 13 }}>
-              {user.name.slice(0, 2).toUpperCase()}
-            </span>
-            <div>
-              <div style={{ fontWeight: 500, color: 'var(--text-heading)', fontSize: 15 }}>{user.name}</div>
-              <div className="t-caption">{user.handle} · San Jose, CA</div>
-            </div>
-          </div>
+          <AvatarLabel
+            name={user.name}
+            subtitle={`${user.handle} · San Jose, CA`}
+            initials={user.name.slice(0, 2).toUpperCase()}
+          />
 
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <Badge tone="success">Verified Owner</Badge>
@@ -117,20 +124,16 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* Right Main Area */}
       <section style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-          <div className="dk-tabs">
-            <button type="button" className={`dk-tab ${tab === 'reviews' ? 'is-active' : ''}`} onClick={() => setTab('reviews')}>
-              Your Reviews ({Math.max(myReviews.length, reviewedProducts.length)})
-            </button>
-            <button type="button" className={`dk-tab ${tab === 'saved' ? 'is-active' : ''}`} onClick={() => setTab('saved')}>
-              Saved ({bookmarkedProducts.length})
-            </button>
-            <button type="button" className={`dk-tab ${tab === 'comparisons' ? 'is-active' : ''}`} onClick={() => setTab('comparisons')}>
-              Comparisons ({user.savedComparisons.length})
-            </button>
-            <button type="button" className={`dk-tab ${tab === 'settings' ? 'is-active' : ''}`} onClick={() => setTab('settings')}>
-              Edit Profile
-            </button>
-          </div>
+          <TabBar
+            value={tab}
+            onChange={v => setTab(v as 'reviews' | 'saved' | 'comparisons' | 'settings')}
+            tabs={[
+              { value: 'reviews', label: `Your Reviews (${Math.max(myReviews.length, reviewedProducts.length)})` },
+              { value: 'saved', label: `Saved (${bookmarkedProducts.length})` },
+              { value: 'comparisons', label: `Comparisons (${user.savedComparisons.length})` },
+              { value: 'settings', label: 'Edit Profile' },
+            ]}
+          />
 
           {tab === 'reviews' && (
             <ButtonGroup
@@ -165,25 +168,28 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 12 }}>
               <h2 className="t-h5">Drafts</h2>
-              <div className="dk-section" style={{ padding: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>No drafts</div>
-                  <div className="t-caption">Start a review!</div>
-                </div>
-                <Button variant="outline" onClick={() => onNavigate({ name: 'product', productId: products[0].id })}>
-                  New draft
-                </Button>
-              </div>
+              <EmptyState
+                type="compact"
+                title="No drafts"
+                description="Start a review!"
+                action={
+                  <Button variant="outline" onClick={() => onNavigate({ name: 'product', productId: products[0].id })}>
+                    New draft
+                  </Button>
+                }
+              />
             </div>
           </>
         )}
 
         {tab === 'saved' && (
           bookmarkedProducts.length === 0 ? (
-            <div className="dk-empty">
-              <h2 className="t-h6">No bookmarked products yet</h2>
-              <Button variant="outline" onClick={() => onNavigate({ name: 'home' })}>Browse Products</Button>
-            </div>
+            <EmptyState
+              type="page"
+              title="No bookmarked products yet"
+              description="Bookmark products while browsing to track long-term reliability updates."
+              action={<Button variant="outline" onClick={() => onNavigate({ name: 'home' })}>Browse Products</Button>}
+            />
           ) : (
             <div className="dk-grid-3">
               {bookmarkedProducts.map(p => (
@@ -205,12 +211,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         {tab === 'comparisons' && (
           user.savedComparisons.length === 0 ? (
-            <div className="dk-empty">
-              <h2 className="t-h6">No saved comparisons yet</h2>
-              <p className="t-body-sm" style={{ color: 'var(--text-caption)' }}>
-                Click Save on the Compare Float or Compare page to keep comparisons here.
-              </p>
-            </div>
+            <EmptyState
+              type="page"
+              title="No saved comparisons yet"
+              description="Click Save on the Compare Float or Compare page to keep comparisons here."
+            />
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {user.savedComparisons.map(sc => (

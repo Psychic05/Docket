@@ -8,45 +8,83 @@
 :root {
   /* --- PRIMITIVE COLORS --- */
   --indigo-50: #E8EDFB;
+  --indigo-100: #D2DCF7;
   --indigo-200: #A5B8EF;
+  --indigo-300: #7795E8;
+  --indigo-400: #4A71E0;
   --indigo-500: #1D4ED8;
   --indigo-600: #173EAD;
+  --indigo-700: #112F82;
+  --indigo-800: #0C1F56;
+  --indigo-900: #06102B;
+  --indigo-950: #030816;
 
   --green-50: #E9F9E8;
+  --green-100: #D3F3D1;
   --green-200: #A8E7A2;
+  --green-300: #7CDC74;
+  --green-400: #51D045;
   --green-500: #25C417;
   --green-600: #1E9D12;
   --green-700: #16760E;
+  --green-800: #0F4E09;
+  --green-900: #072705;
+  --green-950: #041402;
 
   --red-50: #FCE7E7;
+  --red-100: #F9CFCF;
+  --red-200: #F3A0A0;
+  --red-300: #ED7070;
+  --red-400: #E74141;
   --red-500: #E11111;
+  --red-600: #B40E0E;
+  --red-700: #870A0A;
+  --red-800: #5A0707;
+  --red-900: #2D0303;
+  --red-950: #170202;
 
   --amber-50: #FBF1E6;
+  --amber-100: #F7E4CD;
+  --amber-200: #F0C99B;
+  --amber-300: #E8AD6A;
+  --amber-400: #E19238;
   --amber-500: #D97706;
+  --amber-600: #AE5F05;
+  --amber-700: #824704;
+  --amber-800: #573002;
+  --amber-900: #2B1801;
+  --amber-950: #160C01;
 
   --grey-25: #F9F9F9;
+  --grey-50: #F2F2F2;
   --grey-100: #E5E5E5;
+  --grey-200: #CBCBCB;
+  --grey-300: #B1B1B1;
   --grey-400: #979797;
   --grey-500: #7D7D7D;
+  --grey-600: #646464;
   --grey-700: #4B4B4B;
+  --grey-800: #323232;
   --grey-900: #191919;
+  --grey-950: #0D0D0D;
   --white: #FFFFFF;
   --black: #000000;
 
   /* --- SEMANTIC: SURFACES (14 tokens) --- */
   --surface-page: var(--white);
-  --surface-default: var(--grey-25);
-  --surface-default-secondary: var(--white);
+  --surface-default-primary: var(--white);
+  --surface-default-secondary: var(--grey-25);
+  --surface-default: var(--grey-25); /* backward-compat alias for default-secondary */
   --surface-action: var(--indigo-500);
   --surface-action-hover: var(--indigo-600);
-  --surface-action-hover-light: var(--indigo-200);
+  --surface-action-hover-light: var(--indigo-100);
   --surface-active: var(--indigo-50);
   --surface-success: var(--green-50);
   --surface-success-secondary: var(--green-600);
   --surface-error: var(--red-50);
   --surface-error-secondary: var(--red-500);
   --surface-warning: var(--amber-50);
-  --surface-warning-secondary: var(--amber-500);
+  --surface-warning-secondary: var(--amber-400);
   --surface-disabled: var(--grey-100);
 
   /* --- SEMANTIC: BORDERS (11 tokens) --- */
@@ -58,7 +96,7 @@
   --border-success: var(--green-200);
   --border-success-secondary: var(--green-600);
   --border-error: var(--red-500);
-  --border-warning: var(--amber-500);
+  --border-warning: var(--amber-400);
   --border-disabled: var(--grey-500);
   --border-focus: var(--indigo-500);
 
@@ -71,10 +109,10 @@
   --text-on-action-hover: var(--white);
   --text-action: var(--indigo-500);
   --text-action-hover: var(--indigo-600);
-  --text-active: var(--indigo-600);
-  --text-success: var(--green-700);
-  --text-error: var(--red-500);
-  --text-warning: var(--amber-500);
+  --text-active: var(--indigo-500);
+  --text-success: var(--green-800);
+  --text-error: var(--red-600);
+  --text-warning: var(--amber-600);
   --text-disabled: var(--grey-400);
 
   /* --- SEMANTIC: ICONS (12 tokens) --- */
@@ -85,7 +123,7 @@
   --icon-on-action-hover: var(--white);
   --icon-action: var(--indigo-500);
   --icon-action-hover: var(--indigo-600);
-  --icon-active: var(--indigo-600);
+  --icon-active: var(--indigo-500);
   --icon-success: var(--green-500);
   --icon-error: var(--red-500);
   --icon-warning: var(--amber-500);
@@ -100,12 +138,15 @@
   /* --- ALIAS: BORDER RADIUS --- */
   --radius-none: 0px;
   --radius-sm: 1px;
-  --radius-md: 2px;  /* Atomic: Button, Input, Field, Badge, Tag */
-  --radius-lg: 4px;  /* Composed: Product Card, Compact Empty State, Inner cards */
-  --radius-xl: 8px;  /* Large: Review Card, Dialog shells, Section containers */
+  --radius-md: 2px;  /* Atomic: Button, Input, Field, Badge Pill, Tag */
+  --radius-lg: 4px;  /* Composed: Profile Bar, Compact Empty State, Inner cards */
+  --radius-xl: 8px;  /* Large: Product Card, Review Card, Dialog shells, Section containers */
   --radius-xxl: 12px;
+  --radius-full: 999px;
 
   /* --- ALIAS: SPACING (Exact Figma Alias/Spacing/* scale) --- */
+  --space-none: 0px;
+  --space-xxs: 2px;
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 12px;

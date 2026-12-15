@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { Product, ProductReview, ScreenRoute } from '@docket/types/docket';
-import { Button, ProductCard, Tag } from '@docket/components';
+import {
+  Breadcrumb,
+  Button,
+  Dropdown,
+  EmptyState,
+  FilterMetricValues,
+  Filters,
+  ProductCard,
+  Tag,
+} from '@docket/components';
 import './Screens.css';
 
 interface SearchScreenProps {
@@ -17,6 +26,20 @@ interface SearchScreenProps {
   onAddProduct: (initialName?: string) => void;
 }
 
+const DEFAULT_METRICS: FilterMetricValues = {
+  monetaryRepairValue: 'any',
+  fixSpeed: 'any',
+  repairSafety: 'any',
+  repairSimplicity: 'any',
+};
+
+const METRIC_TO_PRODUCT_LABEL: Record<keyof FilterMetricValues, { productLabel: string; displayLabel: string }> = {
+  monetaryRepairValue: { productLabel: 'Value Over Time', displayLabel: 'Monetary Repair Value' },
+  fixSpeed: { productLabel: 'Failure Rate', displayLabel: 'Fix Speed' },
+  repairSafety: { productLabel: 'Build Quality', displayLabel: 'Repair Safety' },
+  repairSimplicity: { productLabel: 'Repairability', displayLabel: 'Repair Simplicity' },
+};
+
 export const SearchScreen: React.FC<SearchScreenProps> = ({
   query,
   initialCategory,
@@ -29,13 +52,18 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
   onToggleBookmark,
   onAddProduct,
 }) => {
-  const [verifiedOnly, setVerifiedOnly] = useState(false);
-  const [selectedCats, setSelectedCats] = useState<string[]>(initialCategory ? [initialCategory] : []);
-  const [priceRange, setPriceRange] = useState<'any' | 'under1200' | '1200to1800'>('any');
+  const [category, setCategory] = useState<string>(initialCategory || '');
+  const [minPrice, setMinPrice] = useState<number>(0);
+  const [maxPrice, setMaxPrice] = useState<number>(3000);
+  const [metrics, setMetrics] = useState<FilterMetricValues>(DEFAULT_METRICS);
   const [sortBy, setSortBy] = useState<'verified' | 'score' | 'price'>('verified');
 
-  const toggleCat = (cat: string) => {
-    setSelectedCats(prev => (prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]));
+  const handleReset = () => {
+    setCategory('');
+    setMinPrice(0);
+    setMaxPrice(3000);
+    setMetrics(DEFAULT_METRICS);
+    onNavigate({ name: 'search', query: '' });
   };
 
   const q = query.trim().toLowerCase();
@@ -47,85 +75,49 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
         p.brand.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.variants.some(v => v.sku.toLowerCase().includes(q) || v.name.toLowerCase().includes(q));
-      const matchesCat = selectedCats.length === 0 || selectedCats.includes(p.category);
-      const matchesPrice =
-        priceRange === 'any' ||
-        (priceRange === 'under1200' && p.price <= 1200) ||
-        (priceRange === '1200to1800' && p.price > 1200 && p.price <= 1800);
-      const matchesVerified = !verifiedOnly || p.docketScore >= 80;
-      return matchesQ && matchesCat && matchesPrice && matchesVerified;
+      const matchesCat = !category || category === 'All' || p.category === category;
+      const matchesPrice = p.price >= minPrice && p.price <= maxPrice;
+      const matchesMetrics = (Object.keys(metrics) as Array<keyof FilterMetricValues>).every(key => {
+        const threshold = metrics[key];
+        if (threshold === 'any') return true;
+        const minScore = Number(threshold);
+        const mapped = p.metrics.find(m => m.label === METRIC_TO_PRODUCT_LABEL[key].productLabel);
+        return mapped ? mapped.score >= minScore : true;
+      });
+      return matchesQ && matchesCat && matchesPrice && matchesMetrics;
     })
     .sort((a, b) => (sortBy === 'price' ? a.price - b.price : b.docketScore - a.docketScore));
 
+  const activeMetricChips = (Object.keys(metrics) as Array<keyof FilterMetricValues>).filter(
+    k => metrics[k] !== 'any'
+  );
+  const hasPriceFilter = minPrice > 0 || maxPrice < 3000;
+  const hasActiveFilters = (!!category && category !== 'All') || hasPriceFilter || activeMetricChips.length > 0;
+
   return (
     <div className="page-container" style={{ paddingTop: 20 }}>
-      <nav className="dk-breadcrumb" aria-label="Breadcrumb">
-        <button type="button" onClick={() => onNavigate({ name: 'home' })}>Home</button>
-        <span>›</span>
-        <span style={{ color: 'var(--text-heading)' }}>Search Results</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: 'Home', onClick: () => onNavigate({ name: 'home' }) },
+          { label: 'Search Results', active: true },
+        ]}
+      />
 
       <div className="dk-search-layout">
-        {/* Left white bordered Filters card matching v5 Figma */}
-        <aside className="dk-sidebar">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h2 className="t-h6">Filters</h2>
-            <Button
-              variant="transparent"
-              onClick={() => {
-                setVerifiedOnly(false);
-                setSelectedCats([]);
-                setPriceRange('any');
-                onNavigate({ name: 'search', query: '' });
-              }}
-            >
-              Reset
-            </Button>
-          </div>
-
-          <div
-            className="dk-switch"
-            role="switch"
-            aria-checked={verifiedOnly}
-            tabIndex={0}
-            onClick={() => setVerifiedOnly(v => !v)}
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setVerifiedOnly(v => !v); }}
-          >
-            <span className={`dk-switch__track ${verifiedOnly ? 'is-on' : ''}`}>
-              <span className="dk-switch__thumb" />
-            </span>
-            <span>12+ month verified only</span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <span className="t-caption" style={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>Category</span>
-            {['Laptops', 'Audio', 'Kitchen', 'Home'].map(cat => (
-              <label key={cat} className="dk-choice">
-                <input type="checkbox" checked={selectedCats.includes(cat)} onChange={() => toggleCat(cat)} />
-                <span>{cat}</span>
-              </label>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <span className="t-caption" style={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>Price Range</span>
-            {[
-              ['under1200', 'Under $1,200'],
-              ['1200to1800', '$1,200 – $1,800'],
-              ['any', 'Any price'],
-            ].map(([val, label]) => (
-              <label key={val} className="dk-choice">
-                <input
-                  type="radio"
-                  name="price-range"
-                  checked={priceRange === val}
-                  onChange={() => setPriceRange(val as 'any' | 'under1200' | '1200to1800')}
-                />
-                <span>{label}</span>
-              </label>
-            ))}
-          </div>
-        </aside>
+        <Filters
+          category={category}
+          onCategoryChange={setCategory}
+          minPrice={minPrice}
+          maxPrice={maxPrice}
+          priceBounds={[0, 3000]}
+          onPriceChange={(min, max) => {
+            setMinPrice(min);
+            setMaxPrice(max);
+          }}
+          metrics={metrics}
+          onMetricChange={(key, val) => setMetrics(prev => ({ ...prev, [key]: val }))}
+          onReset={handleReset}
+        />
 
         {/* Right Results Column */}
         <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -134,44 +126,59 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
               <h1 className="t-h4">{query ? `Results for "${query}"` : 'Browse All Dossiers'}</h1>
               <span className="t-caption">Showing {filtered.length} verified dossiers matching your filters</span>
             </div>
-            <select
-              className="dk-select"
-              style={{ width: 196, height: 36 }}
-              value={sortBy}
-              onChange={e => setSortBy(e.target.value as 'verified' | 'score' | 'price')}
-              aria-label="Sort results"
-            >
-              <option value="verified">Sort: Most Verified</option>
-              <option value="score">Sort: Highest Score</option>
-              <option value="price">Sort: Lowest Price</option>
-            </select>
+            <div style={{ width: 220 }}>
+              <Dropdown
+                value={sortBy}
+                onChange={v => setSortBy(v as 'verified' | 'score' | 'price')}
+                options={[
+                  { value: 'verified', label: 'Sort: Most Verified' },
+                  { value: 'score', label: 'Sort: Highest Score' },
+                  { value: 'price', label: 'Sort: Lowest Price' },
+                ]}
+              />
+            </div>
           </div>
 
           {/* Active filter chips */}
-          {(selectedCats.length > 0 || priceRange !== 'any' || verifiedOnly) && (
+          {hasActiveFilters && (
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {selectedCats.map(c => (
-                <Tag key={c} label={c} selected onClick={() => toggleCat(c)} />
+              {category && category !== 'All' && (
+                <Tag label={category} selected onClick={() => setCategory('')} />
+              )}
+              {hasPriceFilter && (
+                <Tag
+                  label={`$${minPrice.toLocaleString()} – $${maxPrice.toLocaleString()}`}
+                  selected
+                  onClick={() => { setMinPrice(0); setMaxPrice(3000); }}
+                />
+              )}
+              {activeMetricChips.map(key => (
+                <Tag
+                  key={key}
+                  label={`${METRIC_TO_PRODUCT_LABEL[key].displayLabel} ${metrics[key]}+`}
+                  selected
+                  onClick={() => setMetrics(prev => ({ ...prev, [key]: 'any' }))}
+                />
               ))}
-              {priceRange !== 'any' && (
-                <Tag label={priceRange === 'under1200' ? 'Under $1,200' : '$1,200 – $1,800'} selected onClick={() => setPriceRange('any')} />
-              )}
-              {verifiedOnly && (
-                <Tag label="12+ mo verified" selected onClick={() => setVerifiedOnly(false)} />
-              )}
             </div>
           )}
 
           {filtered.length === 0 ? (
-            <div className="dk-empty">
-              <h2 className="t-h6">No matching products on Docket</h2>
-              <p className="t-body-sm" style={{ color: 'var(--text-caption)', maxWidth: 400 }}>
-                Couldn't find "{query || 'this item'}"? Add it to Docket so owners can start verifying specs.
-              </p>
-              <Button variant="fill" onClick={() => onAddProduct(query)}>
-                <Plus size={14} /> Add "{query || 'this product'}"
-              </Button>
-            </div>
+            <EmptyState
+              type="page"
+              title="No matching products on Docket"
+              description={`Couldn't find "${query || 'this item'}"? Add it to Docket so owners can start verifying specs.`}
+              secondaryAction={
+                <Button variant="outline" onClick={handleReset}>
+                  Clear Search
+                </Button>
+              }
+              action={
+                <Button variant="fill" iconLeft={<Plus size={16} />} onClick={() => onAddProduct(query)}>
+                  Add "{query || 'this product'}"
+                </Button>
+              }
+            />
           ) : (
             <>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -190,15 +197,16 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
                 ))}
               </div>
 
-              <div className="dk-empty dk-empty--compact" style={{ flexDirection: 'row', justifyContent: 'space-between', textAlign: 'left' }}>
-                <div>
-                  <div style={{ fontWeight: 500, color: 'var(--text-heading)', fontSize: 14 }}>Don't see your exact model?</div>
-                  <div className="t-caption">Add it to Docket in under a minute.</div>
-                </div>
-                <Button variant="outline" onClick={() => onAddProduct(query)}>
-                  <Plus size={14} /> Add this item
-                </Button>
-              </div>
+              <EmptyState
+                type="compact"
+                title="Don't see your exact model?"
+                description="Add it to Docket in under a minute."
+                action={
+                  <Button variant="outline" iconLeft={<Plus size={16} />} onClick={() => onAddProduct(query)}>
+                    Add this item
+                  </Button>
+                }
+              />
             </>
           )}
         </section>

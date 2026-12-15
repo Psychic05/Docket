@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ProductReview } from '../../types/docket';
-import { Button, DialogShell, TextArea } from '../ui';
+import { Button, DialogShell, InfoCard, TextArea } from '../ui';
 
 export interface ReplyProps {
   review: ProductReview;
@@ -28,9 +28,7 @@ export const Reply: React.FC<ReplyProps> = ({ review, onClose, onPostReply }) =>
               Ask a follow-up question or share a related ownership tip.
             </p>
           </div>
-          <div style={{ background: 'var(--surface-default)', border: '2px solid var(--border-default)', borderRadius: 'var(--radius-lg)', padding: 10 }}>
-            <span className="t-body-sm" style={{ color: 'var(--text-caption)' }}>"{review.pro}"</span>
-          </div>
+          <InfoCard inline type="info" tone="default" message={`"${review.pro}"`} />
           <TextArea label="Your reply" value={body} onChange={setBody} placeholder="Write a helpful follow-up or question..." />
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={onClose}>Cancel</Button>

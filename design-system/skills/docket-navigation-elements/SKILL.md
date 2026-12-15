@@ -61,7 +61,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 ## 3. Component-by-Component Specifications
 
 ### 3.1 `Button` (`311:1845` — `COMPONENT_SET`)
-- **Usage:** Main interactive CTA when a text label is needed. Icons are optional.
+- **Usage:** Main interactive CTA when a text label is needed (`36px` single canonical height; `Outline` default fill is transparent). Icons are optional.
   - **Do:** Use at most **1 Primary (`Type=Fill`) CTA per section**; use `Secondary`, `Outline`, and `Transparent` for lower-priority actions. Use direct Verb + Noun labels.
   - **Don't:** Place two Primary (`Type=Fill`) buttons side-by-side or add drop shadows.
 - **Variants (`Status` × `Type` — `16` total):**
@@ -74,7 +74,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - **Do:** Use for local display mode switches or in-place filters (**2–4 options**).
   - **Don't:** Use for top-level view switching (use `Tab Bar`) or 5+ options (use `Dropdown`).
 - **`Button Group` Variants (`2`):** `Type=Default` (`316:6067`), `Type=Icon` (`316:6106`).
-- **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover`, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `border/active`, `text/active`, `icon/active`)*; `Type`: `Default`, `Icon`.
+- **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover` *(uses `surface/action-hover`, `border/action-hover`, `text/on-action-hover` — applies on both inactive and selected items)*, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `text/active`, `icon/active`, no extra inner border)*; `Type`: `Default`, `Icon`. Canonical height: `36px`.
 - **`.button-group-item` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon#311:6` (`BOOLEAN`, `true`), `↪ Icon#311:8` (`INSTANCE_SWAP`).
 
 ### 3.3 `Icon Button` (`311:2065` — `COMPONENT_SET`)
@@ -100,15 +100,15 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **`.tab-items` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`).
 
 ### 3.7 `Navbar` (`430:2048` — `COMPONENT_SET`) & `.navbar-search` (`432:2288`)
-- **Usage:** Top navigation bar for all screen types; pick the variant matching the screen and auth state. Never use `.navbar-search` standalone.
+- **Usage:** Top navigation bar (`60px` height, `20px` horizontal padding, `2px` bottom border) for all screen types; pick the variant matching the screen and auth state. Never use `.navbar-search` standalone.
   - **Do:** Always use the built-in `Navbar` variants as designed.
   - **Don't:** Detach or invent ad-hoc navigation bars or custom icons.
-- **`Navbar` Variants (`5`):**
-  - `Type=Default, Status=Guest` (`430:2047`) — Home / public landing (no inline search icon).
-  - `Type=Default, Status=Logged In` (`430:2202`) — Authenticated default view.
-  - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding flow header.
-  - `Type=Search, Status=Guest` (`430:2049`) — Public Product / Search / Compare screens with search trigger.
-  - `Type=Search, Status=Logged In` (`430:2217`) — Authenticated Product / Search / Compare screens with search trigger.
+- **`Navbar` Variants (`5` — all `60px` height):**
+  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | compact Search | Compare, Sign Up, Log In.
+  - `Type=Default, Status=Logged In` (`430:2217`) — Standard pages with Menu + Docket | compact Search | Compare + User `Icon Button`.
+  - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding header: Docket wordmark | `Exit to Home` transparent `Button`.
+  - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | Compare, Sign Up, Log In.
+  - `Type=Home, Status=Logged In` (`627:5685`) — Authenticated Home landing (no inline search bar): Menu + Docket | Compare + User `Icon Button`.
 - **`.navbar-search` Variants (`2`):** `Type=Default` (`432:2287`, compact icon to conserve space), `Type=Expanded` (`432:2289`, open search field).
 
 ### 3.8 `Pagination Bar` (`575:5190` — `COMPONENT`)
