@@ -29,6 +29,7 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 
 ### 2.1 Layout Grid & Breakpoints
 - **Desktop:** `1440px` canvas, `1280px` max content width, `80px` equal left/right rails, **12-column** grid.
+- **Product Card Tile Cap:** Maximum **4 `Product Card` tiles (`Format=Grid`) per row** at Desktop breakpoint (`1280px` / `1440px`).
 - **Mobile:** `16px` equal left/right margins, **4-column** grid.
 - Use `Responsive` variable modes (`Desktop` vs. `Mobile`) for type ramp and layout tokens (`Layout/lg-sm`).
 
@@ -41,13 +42,13 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 ### 2.3 Corner Radius Hierarchy (`2px → 4px → 8px`)
 Docket uses three strict structural radius tiers (note exact Alias token names):
 - **`2px` (`Border Radius/Md`, `VariableID:308:1677`):** Atomic components (`Button`, `Input`, `Field`, `Badge` Pill, `Tag`, `Metric Box`, skeleton text lines).
-- **`4px` (`Border Radius/Lg`, `VariableID:308:1678`):** Composed inner containers (`Profile-bar`, `Info Card`, `Menu`, `Pagination Bar`, `Empty State` Compact, skeleton blocks).
-- **`8px` (`Border Radius/Xl`, `VariableID:308:1679`):** Top-level cards, modals, and section panels (`Product Card`, `Review Card`, `Filters`, `Compare Float`, `Empty State` Page, flow dialog shells, custom section cards).
+- **`4px` (`Border Radius/Lg`, `VariableID:308:1678`):** Composed inner containers (`Profile-bar`, `Info Card`, `Compare Float`, `Menu`, `Pagination Bar`, `Empty State` Compact, skeleton blocks).
+- **`8px` (`Border Radius/Xl`, `VariableID:308:1679`):** Top-level cards, modals, and section panels (`Product Card`, `Review Card`, `Filters`, `Empty State` Page, flow dialog shells, custom section cards).
 - **Strict rule:** Never override the built-in radius of an existing Figma component. Whenever generating a custom card or container where no component exists, always apply **`8px` (`Border Radius/Xl`)** and **`2px` border (`Border Width/Md`)**.
 
 ### 2.4 Icons & Component Fidelity
-- **No custom or ad-hoc icons:** Whenever an icon is needed, use the appropriate existing icon-bearing component (`Icon Button`, `Button`, `Input`, `Link`, `Navbar`, etc.) rather than drawing or importing standalone custom icons.
-- **Component fidelity:** Always use `Product Card`, `Navbar`, `Metrics`, and `Review Card` strictly as built — never detach them or invent extra ad-hoc slots.
+- **Icon system (`lucide-react`, `stroke-width: 2`):** Use Lucide icons consistently at `stroke-width: 2`. **For active/toggled icon states** (e.g., bookmarked `Bookmark`, active `Icon Button`), use **filled** versions (`fill="currentColor"`).
+- **Component fidelity:** Always use `Product Card`, `Navbar`, `Metrics`, `Filters`, `Info Card`, and `Review Card` strictly as built — never detach them or invent extra ad-hoc slots.
 
 ---
 

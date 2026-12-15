@@ -64,9 +64,9 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **Usage:** Main interactive CTA when a text label is needed (`36px` single canonical height; `Outline` default fill is transparent). Icons are optional.
   - **Do:** Use at most **1 Primary (`Type=Fill`) CTA per section**; use `Secondary`, `Outline`, and `Transparent` for lower-priority actions. Use direct Verb + Noun labels.
   - **Don't:** Place two Primary (`Type=Fill`) buttons side-by-side or add drop shadows.
-- **Variants (`Status` × `Type` — `16` total):**
-  - `Status`: `Default`, `Hover`, `Focus`, `Disabled`
-  - `Type`: `Fill` (primary CTA, default), `Outline` (secondary action), `Transparent` (tertiary action), **`Secondary`** (secondary surface CTA).
+- **Variants (`Status` × `Type` — `20+` total):**
+  - `Status`: `Default`, `Hover`, `Focus`, **`Active`** *(Fill: `surface/active` + `border/active` + `text/active`; Outline: transparent + `border/active` + `text/active`; Transparent/Secondary: transparent + `text/active`)*, `Disabled`
+  - `Type`: `Fill` (primary CTA, default), `Outline` (secondary action), `Transparent` (tertiary action), **`Secondary`** (secondary surface CTA), `Skeleton`.
 - **Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`), `Icon Right#311:7` (`BOOLEAN`, `true`), `↪ Icon Right#311:9` (`INSTANCE_SWAP`).
 
 ### 3.2 `Button Group` (`316:6105`) & `.button-group-item` (`316:5911`)

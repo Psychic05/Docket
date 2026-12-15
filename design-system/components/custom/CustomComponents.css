@@ -430,7 +430,7 @@
   gap: 4px;
 }
 
-/* --- COMPARE FLOAT (Figma: 646:6430 — 8px radius, 2px default border, 12px padding, 24px gap) --- */
+/* --- COMPARE FLOAT (Figma: 646:6430 — 4px inner radius Border Radius/Lg, 2px border, 12px pad, 24px gap; multi-row tags keep buttons pinned on side) --- */
 .dk-compare-float {
   position: fixed;
   bottom: var(--space-xl);
@@ -439,15 +439,17 @@
   z-index: 800;
   background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
-  border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner */
+  border-radius: calc(var(--radius-lg) + var(--border-width-md)); /* 4px inner (Border Radius/Lg) + 2px border */
   padding: var(--space-md); /* 12px */
   display: flex;
   align-items: center;
   gap: var(--layout-gap); /* 24px */
   max-width: calc(100vw - 32px);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 .dk-compare-float__tags {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-md); /* 12px */
@@ -457,7 +459,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-md); /* 12px */
-  margin-left: auto;
+  flex-shrink: 0;
+  align-self: flex-start;
 }
 
 

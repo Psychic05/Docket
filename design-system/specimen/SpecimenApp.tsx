@@ -573,15 +573,16 @@ export const SpecimenApp: React.FC = () => {
                 <span className="spec-section__id">311:1845</span>
               </div>
               <div className="spec-stage">
-                <div className="spec-matrix-head">
-                  <span /><span>Default</span><span>Hover</span><span>Focus</span><span>Disabled</span><span>Skeleton</span>
+                <div className="spec-matrix-head spec-matrix-head--6">
+                  <span /><span>Default</span><span>Hover</span><span>Focus</span><span>Active</span><span>Disabled</span><span>Skeleton</span>
                 </div>
                 {(['fill', 'outline', 'transparent', 'secondary'] as const).map((variant, idx) => (
-                  <div key={variant} className="spec-matrix-row">
+                  <div key={variant} className="spec-matrix-row spec-matrix-row--6">
                     <span className="spec-matrix-label" style={{ textTransform: 'capitalize' }}>{variant}</span>
                     <Button variant={variant} iconLeft={<Smile size={18} />} iconRight={<Smile size={18} />}>Button</Button>
                     <Button variant={variant} status="hover" iconLeft={<Smile size={18} />} iconRight={<Smile size={18} />}>Button</Button>
                     <Button variant={variant} status="focus" iconLeft={<Smile size={18} />} iconRight={<Smile size={18} />}>Button</Button>
+                    <Button variant={variant} status="active" iconLeft={<Smile size={18} />} iconRight={<Smile size={18} />}>Button</Button>
                     <Button variant={variant} status="disabled" iconLeft={<Smile size={18} />} iconRight={<Smile size={18} />}>Button</Button>
                     {idx === 0 ? <Button variant="skeleton" /> : <span />}
                   </div>

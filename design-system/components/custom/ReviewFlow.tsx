@@ -209,8 +209,8 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                     value={cur.verdict}
                     onChange={val => setVerdicts(prev => ({ ...prev, [sp.id]: { ...cur, verdict: val as SpecVerdict } }))}
                     options={[
-                      { value: 'Matches', label: 'Matches' },
                       { value: 'Overstated', label: 'Overstated' },
+                      { value: 'Matches', label: 'Matches' },
                       { value: 'Exceeds', label: 'Exceeds' },
                     ]}
                   />

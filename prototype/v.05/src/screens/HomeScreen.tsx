@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Search } from 'lucide-react';
 import { Product, ProductReview, ScreenRoute } from '@docket/types/docket';
-import { Button, Field, Link, ProductCard, Tag } from '@docket/components';
+import { Button, Dropdown, Field, Link, ProductCard } from '@docket/components';
 import './Screens.css';
 
 interface HomeScreenProps {
@@ -14,7 +14,17 @@ interface HomeScreenProps {
   onToggleBookmark: (id: string) => void;
 }
 
-const CATEGORIES = ['All', 'Laptops', 'Audio', 'Kitchen', 'Home'] as const;
+const CATEGORIES = [
+  'All',
+  'Laptops',
+  'Audio',
+  'Smartphones',
+  'Monitors',
+  'Kitchen',
+  'Home',
+  'Wearables',
+  'Tools & Gear',
+] as const;
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   products,
@@ -26,48 +36,46 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onToggleBookmark,
 }) => {
   const [query, setQuery] = useState('');
-  const [selectedCat, setSelectedCat] = useState<string>('All');
+  const [selectedCat, setSelectedCat] = useState<string>('');
 
-  const visibleProducts = (selectedCat === 'All'
+  const visibleProducts = (!selectedCat || selectedCat === 'All'
     ? products
     : products.filter(p => p.category === selectedCat)
-  ).slice(0, 5);
+  ).slice(0, 4);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    onNavigate({ name: 'search', query: query.trim(), category: selectedCat === 'All' ? undefined : selectedCat });
+    onNavigate({
+      name: 'search',
+      query: query.trim(),
+      category: !selectedCat || selectedCat === 'All' ? undefined : selectedCat,
+    });
   };
 
   return (
     <div className="page-container">
       <section className="dk-hero">
         <h1 className="t-h1">Buy Once, Buy Right</h1>
-        <p className="t-body-lg" style={{ color: 'var(--text-heading)' }}>
-          Docket of Owner Reviews
-        </p>
 
         <form className="dk-hero__search" onSubmit={handleSearch}>
-          <div style={{ flex: 1 }}>
+          <div className="dk-hero__cat">
+            <Dropdown
+              value={selectedCat}
+              placeholder="Category"
+              onChange={setSelectedCat}
+              options={CATEGORIES.map(c => ({ value: c, label: c }))}
+            />
+          </div>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <Field
               value={query}
               onChange={setQuery}
-              placeholder="Search laptops, headphones, espresso machines..."
+              placeholder="Search anything, be conversational"
               leadingIcon={<Search size={16} />}
             />
           </div>
           <Button type="submit" variant="fill">Search</Button>
         </form>
-
-        <div className="dk-hero__tags">
-          {CATEGORIES.map(cat => (
-            <Tag
-              key={cat}
-              label={cat}
-              selected={selectedCat === cat}
-              onClick={() => setSelectedCat(cat)}
-            />
-          ))}
-        </div>
       </section>
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 12 }}>
@@ -85,7 +93,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </Link>
         </div>
 
-        <div className="dk-grid-5">
+        <div className="dk-grid-4">
           {visibleProducts.map(p => (
             <ProductCard
               key={p.id}

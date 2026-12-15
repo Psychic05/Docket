@@ -12,7 +12,7 @@ import './DocketPrimitives.css';
  * - `status` (optional visual override for specimen/testing): `'default' | 'hover' | 'focus' | 'disabled'`
  */
 export type ButtonVariant = 'fill' | 'outline' | 'transparent' | 'secondary' | 'skeleton';
-export type ButtonStatus = 'default' | 'hover' | 'focus' | 'disabled';
+export type ButtonStatus = 'default' | 'hover' | 'focus' | 'active' | 'disabled';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

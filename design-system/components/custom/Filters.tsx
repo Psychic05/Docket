@@ -43,7 +43,17 @@ const METRIC_FIELDS: Array<{ key: keyof FilterMetricValues; label: string; hint:
 export const Filters: React.FC<FiltersProps> = ({
   category,
   onCategoryChange,
-  categories = ['All', 'Laptops', 'Audio', 'Kitchen', 'Home'],
+  categories = [
+    'All',
+    'Laptops',
+    'Audio',
+    'Smartphones',
+    'Monitors',
+    'Kitchen',
+    'Home',
+    'Wearables',
+    'Tools & Gear',
+  ],
   minPrice,
   maxPrice,
   priceBounds = [0, 3000],

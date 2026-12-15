@@ -59,6 +59,11 @@ svg.lucide {
   border-radius: 6px;
   pointer-events: none;
 }
+.dk-btn--fill.is-active {
+  background: var(--surface-active);
+  border-color: var(--border-active);
+  color: var(--text-active);
+}
 .dk-btn--fill:disabled,
 .dk-btn--fill.is-disabled {
   background: var(--surface-disabled);
@@ -92,6 +97,11 @@ svg.lucide {
   border-radius: 6px;
   pointer-events: none;
 }
+.dk-btn--outline.is-active {
+  background: transparent;
+  border-color: var(--border-active);
+  color: var(--text-active);
+}
 .dk-btn--outline:disabled,
 .dk-btn--outline.is-disabled {
   background: var(--surface-disabled);
@@ -117,6 +127,11 @@ svg.lucide {
   outline: none;
   border-color: var(--border-focus);
 }
+.dk-btn--transparent.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-active);
+}
 .dk-btn--transparent:disabled,
 .dk-btn--transparent.is-disabled {
   background: transparent;
@@ -141,6 +156,11 @@ svg.lucide {
 .dk-btn--secondary.is-focus {
   outline: none;
   border-color: var(--border-focus);
+}
+.dk-btn--secondary.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-active);
 }
 .dk-btn--secondary:disabled,
 .dk-btn--secondary.is-disabled {
@@ -325,6 +345,9 @@ svg.lucide {
   background: var(--surface-active);
   border-color: var(--border-active);
   color: var(--icon-active);
+}
+.dk-icon-btn--active svg.lucide {
+  fill: currentColor;
 }
 
 /* --- BUTTON GROUP (Figma: 316:6105 — Exact 36px height matching Button, Field, IconButton, Tag) --- */
@@ -639,13 +662,13 @@ svg.lucide {
 }
 .dk-textarea:hover:not(:disabled),
 .dk-textarea.is-hover:not(:disabled) {
-  background: var(--surface-action-hover-light); /* #A5B8EF */
+  background: var(--surface-default-primary);
   border-color: var(--border-action-hover);
-  color: var(--text-action-hover);
+  color: var(--text-body);
 }
 .dk-textarea:hover:not(:disabled)::placeholder,
 .dk-textarea.is-hover:not(:disabled)::placeholder {
-  color: var(--text-action-hover);
+  color: var(--text-body);
 }
 .dk-textarea:focus,
 .dk-textarea.is-focus {
@@ -698,7 +721,7 @@ svg.lucide {
 }
 .dk-field-box:hover:not(.is-disabled):not(.is-error),
 .dk-field-box.is-hover:not(.is-disabled):not(.is-error) {
-  background: var(--surface-action-hover-light); /* #A5B8EF */
+  background: var(--surface-default-primary);
   border-color: var(--border-action-hover);
 }
 .dk-field-box:hover:not(.is-disabled):not(.is-error) .dk-field-box__input,
@@ -732,7 +755,8 @@ svg.lucide {
 }
 .dk-field-box.is-error:hover:not(.is-disabled),
 .dk-field-box.is-error.is-hover:not(.is-disabled) {
-  background: var(--surface-error); /* #FCE7E7 on Error Hover */
+  background: var(--surface-default-primary);
+  border-color: var(--border-error);
 }
 .dk-field-box.is-error.is-focus::after {
   content: '';

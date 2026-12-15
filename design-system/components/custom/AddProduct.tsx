@@ -143,8 +143,12 @@ export const AddProduct: React.FC<AddProductProps> = ({
             options={[
               { value: 'Laptops', label: 'Laptops' },
               { value: 'Audio', label: 'Audio' },
+              { value: 'Smartphones', label: 'Smartphones' },
+              { value: 'Monitors', label: 'Monitors' },
               { value: 'Kitchen', label: 'Kitchen' },
               { value: 'Home', label: 'Home' },
+              { value: 'Wearables', label: 'Wearables' },
+              { value: 'Tools & Gear', label: 'Tools & Gear' },
             ]}
           />
 

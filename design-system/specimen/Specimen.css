@@ -202,6 +202,10 @@ body {
 .spec-matrix-row--4 {
   grid-template-columns: 140px repeat(4, minmax(0, 1fr));
 }
+.spec-matrix-head--6,
+.spec-matrix-row--6 {
+  grid-template-columns: 110px repeat(6, minmax(0, 1fr));
+}
 .spec-matrix-head {
   font-size: 11px;
   font-weight: 500;

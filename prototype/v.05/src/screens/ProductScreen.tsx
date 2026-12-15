@@ -10,7 +10,6 @@ import {
   Metrics,
   ReviewCard,
   Table,
-  Tag,
   Thumbnail,
 } from '@docket/components';
 import './Screens.css';
@@ -123,9 +122,6 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
           <Button variant={isCompared ? 'fill' : 'outline'} onClick={onToggleCompare}>
             {isCompared ? 'In Compare' : 'Compare'}
           </Button>
-          <Button variant="fill" onClick={() => onWriteReview(activeVariant?.name || '')}>
-            <PenLine size={13} /> Write a Review
-          </Button>
         </div>
       </div>
 
@@ -182,20 +178,29 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         </section>
       </div>
 
-      {/* Verified Owner Reviews (2-column ReviewCard grid matching v5 Figma) */}
+      {/* Verified Owner Reviews (2-column ReviewCard grid) */}
       <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-          <h2 className="t-h6">Verified Owner Reviews</h2>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {[
-              ['all', 'All Logs'],
-              ['1', 'Tier 1'],
-              ['2', 'Tier 2'],
-              ['3', 'Tier 3'],
-            ].map(([val, label]) => (
-              <Tag key={val} label={label} selected={tierFilter === val} onClick={() => setTierFilter(val)} />
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+            <h2 className="t-h6">Verified Owner Reviews</h2>
+            <Button
+              variant="fill"
+              iconLeft={<PenLine size={16} />}
+              onClick={() => onWriteReview(activeVariant?.name || '')}
+            >
+              Write a Review
+            </Button>
           </div>
+          <ButtonGroup
+            value={tierFilter}
+            onChange={setTierFilter}
+            options={[
+              { value: 'all', label: 'All Logs' },
+              { value: '1', label: 'Tier 1' },
+              { value: '2', label: 'Tier 2' },
+              { value: '3', label: 'Tier 3' },
+            ]}
+          />
         </div>
 
         {filteredReviews.length === 0 ? (
