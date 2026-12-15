@@ -1268,11 +1268,11 @@ svg.lucide {
   font-size: var(--body-md-size);
 }
 
-/* --- PROS / CONS (Figma: 561:3953 — Lg 12px / Sm 8px / None × Default / Skeleton) --- */
+/* --- PROS / CONS (Figma: 561:3953 — Lg 12px / Sm 8px / None × Default / Skeleton; 16px Spacing/lg gap) --- */
 .dk-pros-cons {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm); /* 8px */
+  gap: var(--space-lg); /* 16px (Spacing/lg) */
   border-radius: calc(var(--radius-lg) + var(--border-width-md)); /* 4px inner */
   width: 100%;
 }

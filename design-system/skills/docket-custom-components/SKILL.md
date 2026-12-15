@@ -105,9 +105,9 @@ Flow Inner Sets (bare 0-padding variants for outer dialog shells):
   - `↪ Quick Summary#459:33` (`TEXT`, default `"Quick summary"`) — One-line owner takeaway.
 
 ### 3.2 `Product Card` (`459:11816` — `COMPONENT_SET`)
-- **Usage:** Displays concise product summaries in grids or lists; choose the `Format` variant matching the layout context. Both variants are natively responsive to width and height changes (`Grid`: `minWidth: 240`, `maxWidth: 420`, `minHeight: 280`; `List`: `minWidth: 420`, `minHeight: 160`).
-  - **Do:** Always use `Product Card` as built; clamp product titles to **2 lines**.
-  - **Don't:** Detach, add ad-hoc extra slots, override its `4px` radius, or add drop shadows.
+- **Usage:** Displays concise product summaries in grids or lists; choose the `Format` variant matching the layout context. Both variants are natively responsive to width and height changes (`Grid`: `minWidth: 240`, `maxWidth: 420`, `minHeight: 280`; `List`: `minWidth: 420`, `minHeight: 160`). Uses `16px` (`Spacing/lg`) outer padding and `20px` (`Spacing/xl`) section gaps (`12px` `Spacing/md` title-meta gap in Grid; `4px` `Spacing/xs` in List).
+  - **Do:** Always use `Product Card` as built; clamp product titles to **2 lines**. Max **4 tiles per row** at Desktop breakpoint (`1440px`).
+  - **Don't:** Detach, add ad-hoc extra slots, override its `8px` (`Border Radius/Xl`) radius, or add drop shadows.
 - **Variants (`Format` × `Status` — `4` total):**
   - `Format=Grid, Status=Default` (`433:2791`, default) — Vertical card for Home and multi-column browse grids (3–5 columns).
   - `Format=Grid, Status=Skeleton` (`603:6669`) — Loading placeholder matching `Format=Grid`.
@@ -121,7 +121,7 @@ Flow Inner Sets (bare 0-padding variants for outer dialog shells):
   - `↪ Content#508:34` (`TEXT`, `"99"`) — Score badge value.
 
 ### 3.3 `Review Card` (`459:12302` — `COMPONENT_SET`) & Standalone `Profile-bar` (`559:3674` — `COMPONENT_SET`, Page `746:8236`)
-- **Usage:** `Review Card` is used **only on product pages** to display verified owner reviews. Clamp body excerpts to **3 lines** with an expand affordance when longer. **`Profile-bar`** is now a **public standalone custom component** composed of `Avatar Label` + `Badge` (`Type=Pill`), used inside `Review Card` and anywhere reviewer identity + tier-difference context is needed. All corner radii, gaps, and padding are bound to `Alias` variables.
+- **Usage:** `Review Card` is used **only on product pages** to display verified owner reviews (`12px` `Spacing/md` padding, `20px` `Spacing/xl` vertical gap). Review body is rendered as plain `body-md` text directly inside the card (no bordered input box); clamp body excerpts to **3 lines** with an expand affordance when longer. **`Profile-bar`** is a **public standalone custom component** composed of `Avatar Label` + `Badge` (`Type=Pill`), used inside `Review Card` and anywhere reviewer identity + tier-difference context is needed. All corner radii, gaps, and padding are bound to `Alias` variables.
 - **`Review Card` Variants (`Type` — `2` total):**
   - `Type=Default` (`459:12303`, default)
   - `Type=Skeleton` (`603:6450`) — Loading placeholder matching `Review Card`.

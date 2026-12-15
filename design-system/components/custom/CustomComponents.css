@@ -198,15 +198,15 @@
   color: var(--text-caption);
 }
 
-/* --- PRODUCT CARD (Figma: 433:2791 Grid / 459:11817 List / Compact) --- */
+/* --- PRODUCT CARD (Figma: 433:2791 Grid / 459:11817 List / Compact — 16px pad, 20px section gaps) --- */
 .dk-pcard {
   background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
   border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner + 2px border */
-  padding: var(--space-sm); /* 8px */
+  padding: var(--space-lg); /* 16px (Spacing/lg) */
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl); /* 20px */
+  gap: var(--space-sm); /* 8px between Thumbnail and title/header */
   min-width: 240px;
   transition: border-color 0.12s ease;
 }
@@ -216,8 +216,8 @@
 .dk-pcard--list {
   flex-direction: row;
   align-items: stretch;
-  gap: var(--space-lg); /* 16px */
-  padding: var(--space-md); /* 12px */
+  gap: var(--space-xl); /* 20px (Spacing/xl) */
+  padding: var(--space-lg); /* 16px (Spacing/lg) */
 }
 .dk-pcard__top {
   display: flex;
@@ -254,7 +254,7 @@
 .dk-pcard__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md); /* 12px */
+  gap: var(--space-xl); /* 20px (Spacing/xl) between header, Pros&Cons, and footer */
   flex: 1;
   min-width: 0;
 }
@@ -267,9 +267,12 @@
 .dk-pcard__title-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm); /* 8px */
+  gap: var(--space-md); /* 12px (Spacing/md) */
   flex: 1;
   min-width: 0;
+}
+.dk-pcard--list .dk-pcard__title-stack {
+  gap: var(--space-xs); /* 4px (Spacing/xs) */
 }
 .dk-pcard__title {
   font-family: var(--font-heading);
@@ -353,15 +356,15 @@
   color: var(--text-body);
 }
 
-/* --- REVIEW CARD (Figma: 459:12303 — 8px radius, 12px padding, 16px gap) --- */
+/* --- REVIEW CARD (Figma: 459:12303 — 8px radius, 12px padding, 20px gap, plain text body) --- */
 .dk-rcard {
   background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
   border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner + 2px border */
-  padding: var(--space-md); /* 12px */
+  padding: var(--space-md); /* 12px (Spacing/md) */
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg); /* 16px */
+  gap: var(--space-xl); /* 20px (Spacing/xl) */
 }
 .dk-rcard__profile-bar {
   background: var(--surface-default-primary);
@@ -375,13 +378,9 @@
   flex-wrap: wrap;
 }
 .dk-rcard__body-box {
-  background: var(--surface-default-primary);
-  border: var(--border-width-md) solid var(--border-default);
-  border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner */
-  padding: var(--space-sm) var(--space-md); /* 8px 12px */
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-xs); /* 4px */
 }
 .dk-rcard__body {
   font-family: var(--font-body);
