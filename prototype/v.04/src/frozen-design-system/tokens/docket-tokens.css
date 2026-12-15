@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Docket_Proto Design System Tokens
+   Primitive → Alias → Semantic → Responsive (Desktop / Mobile)
+   Strictly flat (zero drop shadows), 2px borders, 2px / 4px / 8px radii
+   Verified 1:1 against Figma file 6df8vFHs9fIKwtwpfhfjIG
+   ========================================================================== */
+
+:root {
+  /* --- PRIMITIVE COLORS --- */
+  --indigo-50: #E8EDFB;
+  --indigo-100: #D2DCF7;
+  --indigo-200: #A5B8EF;
+  --indigo-300: #7795E8;
+  --indigo-400: #4A71E0;
+  --indigo-500: #1D4ED8;
+  --indigo-600: #173EAD;
+  --indigo-700: #112F82;
+  --indigo-800: #0C1F56;
+  --indigo-900: #06102B;
+  --indigo-950: #030816;
+
+  --green-50: #E9F9E8;
+  --green-100: #D3F3D1;
+  --green-200: #A8E7A2;
+  --green-300: #7CDC74;
+  --green-400: #51D045;
+  --green-500: #25C417;
+  --green-600: #1E9D12;
+  --green-700: #16760E;
+  --green-800: #0F4E09;
+  --green-900: #072705;
+  --green-950: #041402;
+
+  --red-50: #FCE7E7;
+  --red-100: #F9CFCF;
+  --red-200: #F3A0A0;
+  --red-300: #ED7070;
+  --red-400: #E74141;
+  --red-500: #E11111;
+  --red-600: #B40E0E;
+  --red-700: #870A0A;
+  --red-800: #5A0707;
+  --red-900: #2D0303;
+  --red-950: #170202;
+
+  --amber-50: #FBF1E6;
+  --amber-100: #F7E4CD;
+  --amber-200: #F0C99B;
+  --amber-300: #E8AD6A;
+  --amber-400: #E19238;
+  --amber-500: #D97706;
+  --amber-600: #AE5F05;
+  --amber-700: #824704;
+  --amber-800: #573002;
+  --amber-900: #2B1801;
+  --amber-950: #160C01;
+
+  --grey-25: #F9F9F9;
+  --grey-50: #F2F2F2;
+  --grey-100: #E5E5E5;
+  --grey-200: #CBCBCB;
+  --grey-300: #B1B1B1;
+  --grey-400: #979797;
+  --grey-500: #7D7D7D;
+  --grey-600: #646464;
+  --grey-700: #4B4B4B;
+  --grey-800: #323232;
+  --grey-900: #191919;
+  --grey-950: #0D0D0D;
+  --white: #FFFFFF;
+  --black: #000000;
+
+  /* --- SEMANTIC: SURFACES (14 tokens) --- */
+  --surface-page: var(--white);
+  --surface-default-primary: var(--white);
+  --surface-default-secondary: var(--grey-25);
+  --surface-default: var(--grey-25); /* backward-compat alias for default-secondary */
+  --surface-action: var(--indigo-500);
+  --surface-action-hover: var(--indigo-600);
+  --surface-action-hover-light: var(--indigo-100);
+  --surface-active: var(--indigo-50);
+  --surface-success: var(--green-50);
+  --surface-success-secondary: var(--green-600);
+  --surface-error: var(--red-50);
+  --surface-error-secondary: var(--red-500);
+  --surface-warning: var(--amber-50);
+  --surface-warning-secondary: var(--amber-400);
+  --surface-disabled: var(--grey-100);
+
+  /* --- SEMANTIC: BORDERS (11 tokens) --- */
+  --border-default: var(--grey-100);
+  --border-action: var(--indigo-500);
+  --border-action-hover: var(--indigo-600);
+  --border-active: var(--indigo-200);
+  --border-active-fill: var(--indigo-50);
+  --border-success: var(--green-200);
+  --border-success-secondary: var(--green-600);
+  --border-error: var(--red-500);
+  --border-warning: var(--amber-400);
+  --border-disabled: var(--grey-500);
+  --border-focus: var(--indigo-500);
+
+  /* --- SEMANTIC: TEXT (13 tokens) --- */
+  --text-heading: var(--grey-900);
+  --text-body: var(--grey-700);
+  --text-caption: var(--grey-500);
+  --text-placeholder: var(--grey-400);
+  --text-on-action: var(--white);
+  --text-on-action-hover: var(--white);
+  --text-action: var(--indigo-500);
+  --text-action-hover: var(--indigo-600);
+  --text-active: var(--indigo-500);
+  --text-success: var(--green-800);
+  --text-error: var(--red-600);
+  --text-warning: var(--amber-600);
+  --text-disabled: var(--grey-400);
+
+  /* --- SEMANTIC: ICONS (12 tokens) --- */
+  --icon-default: var(--grey-700);
+  --icon-caption: var(--grey-500);
+  --icon-placeholder: var(--grey-400);
+  --icon-on-action: var(--white);
+  --icon-on-action-hover: var(--white);
+  --icon-action: var(--indigo-500);
+  --icon-action-hover: var(--indigo-600);
+  --icon-active: var(--indigo-500);
+  --icon-success: var(--green-500);
+  --icon-error: var(--red-500);
+  --icon-warning: var(--amber-500);
+  --icon-disabled: var(--grey-400);
+
+  /* --- ALIAS: BORDER WIDTH --- */
+  --border-width-none: 0px;
+  --border-width-sm: 1px;
+  --border-width-md: 2px;
+  --border-width-lg: 4px;
+
+  /* --- ALIAS: BORDER RADIUS --- */
+  --radius-none: 0px;
+  --radius-sm: 1px;
+  --radius-md: 2px;  /* Atomic: Button, Input, Field, Badge Pill, Tag */
+  --radius-lg: 4px;  /* Composed: Profile Bar, Compact Empty State, Inner cards */
+  --radius-xl: 8px;  /* Large: Product Card, Review Card, Dialog shells, Section containers */
+  --radius-xxl: 12px;
+  --radius-full: 999px;
+
+  /* --- ALIAS: SPACING (Exact Figma Alias/Spacing/* scale) --- */
+  --space-none: 0px;
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+
+  /* --- ALIAS: TYPOGRAPHY --- */
+  --font-heading: 'Saira', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* --- RESPONSIVE: DESKTOP DEFAULTS --- */
+  --layout-gap: 24px;
+  --container-max: 1280px;
+  --rail-padding: 40px;
+
+  --h1-size: 76px; --h1-lh: 92px; --h1-ps: 24px;
+  --h2-size: 60px; --h2-lh: 72px; --h2-ps: 20px;
+  --h3-size: 48px; --h3-lh: 56px; --h3-ps: 16px;
+  --h4-size: 40px; --h4-lh: 48px; --h4-ps: 12px;
+  --h5-size: 32px; --h5-lh: 40px; --h5-ps: 12px;
+  --h6-size: 24px; --h6-lh: 28px; --h6-ps: 8px;
+  --body-lg-size: 20px; --body-lg-lh: 24px; --body-lg-ps: 12px;
+  --body-md-size: 16px; --body-md-lh: 20px; --body-md-ps: 8px;
+  --body-sm-size: 12px; --body-sm-lh: 16px; --body-sm-ps: 8px;
+  --caption-size: 12px; --caption-lh: 16px; --caption-ps: 8px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --layout-gap: 16px;
+    --rail-padding: 16px;
+
+    --h1-size: 56px; --h1-lh: 68px; --h1-ps: 20px;
+    --h2-size: 44px; --h2-lh: 52px; --h2-ps: 16px;
+    --h3-size: 36px; --h3-lh: 44px; --h3-ps: 12px;
+    --h4-size: 28px; --h4-lh: 32px; --h4-ps: 8px;
+    --h5-size: 24px; --h5-lh: 28px; --h5-ps: 8px;
+    --h6-size: 20px; --h6-lh: 24px; --h6-ps: 8px;
+    --body-lg-size: 16px; --body-lg-lh: 20px; --body-lg-ps: 8px;
+    --body-md-size: 12px; --body-md-lh: 16px; --body-md-ps: 8px;
+  }
+}

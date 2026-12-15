@@ -1,0 +1,49 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--surface-page);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: var(--body-md-size);
+  line-height: var(--body-md-lh);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Type helpers */
+.t-h1 { font-family: var(--font-heading); font-weight: 500; font-size: var(--h1-size); line-height: var(--h1-lh); color: var(--text-heading); }
+.t-h2 { font-family: var(--font-heading); font-weight: 500; font-size: var(--h2-size); line-height: var(--h2-lh); color: var(--text-heading); }
+.t-h3 { font-family: var(--font-heading); font-weight: 500; font-size: var(--h3-size); line-height: var(--h3-lh); color: var(--text-heading); }
+.t-h4 { font-family: var(--font-heading); font-weight: 500; font-size: var(--h4-size); line-height: var(--h4-lh); color: var(--text-heading); }
+.t-h5 { font-family: var(--font-heading); font-weight: 400; font-size: var(--h5-size); line-height: var(--h5-lh); color: var(--text-heading); }
+.t-h6 { font-family: var(--font-heading); font-weight: 400; font-size: var(--h6-size); line-height: var(--h6-lh); color: var(--text-heading); }
+.t-body-lg { font-family: var(--font-body); font-weight: 400; font-size: var(--body-lg-size); line-height: var(--body-lg-lh); color: var(--text-body); }
+.t-body-md { font-family: var(--font-body); font-weight: 400; font-size: var(--body-md-size); line-height: var(--body-md-lh); color: var(--text-body); }
+.t-body-sm { font-family: var(--font-body); font-weight: 400; font-size: var(--body-sm-size); line-height: var(--body-sm-lh); color: var(--text-body); }
+.t-caption { font-family: var(--font-body); font-weight: 300; font-size: var(--caption-size); line-height: var(--caption-lh); color: var(--text-caption); }
+
+/* Layout shell */
+.page-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--rail-padding);
+  width: 100%;
+}
+
+/* Strictly flat focus ring */
+:focus-visible {
+  outline: var(--border-width-md) solid var(--border-focus);
+  outline-offset: 2px;
+}

@@ -14,11 +14,11 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@docket/*": ["../../design-system/*"],
+      "@docket/*": ["./src/frozen-design-system/*"],
       "react": ["./node_modules/@types/react"],
       "react/*": ["./node_modules/@types/react/*"],
       "lucide-react": ["./node_modules/lucide-react"]
     }
   },
-  "include": ["src", "../../design-system/components", "../../design-system/types"]
+  "include": ["src"]
 }

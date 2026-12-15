@@ -1,0 +1,133 @@
+import React, { useState } from 'react';
+import { Search, User } from 'lucide-react';
+import { ScreenRoute, UserProfile } from '../../types/docket';
+import { Button, IconButton, Menu } from '../ui';
+import './CustomComponents.css';
+
+export interface NavbarProps {
+  route: ScreenRoute;
+  user: UserProfile;
+  compareCount: number;
+  searchInputRef?: React.RefObject<HTMLInputElement>;
+  /** Explicit Figma variant override (auto-inferred from route when omitted). */
+  variant?: 'default' | 'home' | 'onboarding';
+  onNavigate: (r: ScreenRoute) => void;
+  onOpenAuth: (mode: 'login' | 'signup') => void;
+  onAddProduct: () => void;
+}
+
+/**
+ * Docket `Navbar` (Figma: 430:2048 — COMPONENT_SET)
+ *
+ * Variants (5):
+ * - Type=Default × Status=Guest (430:2049): Hamburger Menu + Docket | compact Search | Compare, Sign Up, Log In
+ * - Type=Default × Status=Logged In (430:2217): Hamburger Menu + Docket | compact Search | Compare, User IconButton
+ * - Type=Default × Status=Onboarding (548:3345): Docket | Exit to Home
+ * - Type=Home × Status=Guest (627:5659): Hamburger Menu + Docket | Compare, Sign Up, Log In
+ * - Type=Home × Status=Logged In (627:5685): Hamburger Menu + Docket | Compare, User IconButton
+ */
+export const Navbar: React.FC<NavbarProps> = ({
+  route,
+  user,
+  compareCount,
+  searchInputRef,
+  variant,
+  onNavigate,
+  onOpenAuth,
+  onAddProduct,
+}) => {
+  const [query, setQuery] = useState(route.name === 'search' ? route.query : '');
+
+  const resolvedVariant = variant ?? (route.name === 'home' ? 'home' : 'default');
+  const isOnboarding = resolvedVariant === 'onboarding';
+  const showSearch = resolvedVariant === 'default';
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onNavigate({ name: 'search', query: query.trim() });
+  };
+
+  const menuItems = [
+    { value: 'home', label: 'Home' },
+    { value: 'browse', label: 'Browse Products' },
+    { value: 'compare', label: 'Compare Models' },
+    { value: 'add-product', label: 'Add Product' },
+  ];
+
+  const handleMenuSelect = (val: string) => {
+    if (val === 'home') onNavigate({ name: 'home' });
+    else if (val === 'browse') onNavigate({ name: 'search', query: '' });
+    else if (val === 'compare') onNavigate({ name: 'compare' });
+    else if (val === 'add-product') onAddProduct();
+  };
+
+  return (
+    <header className="dk-nav">
+      <div className={`dk-nav__inner ${isOnboarding ? 'dk-nav__inner--onboarding' : ''}`}>
+        {/* Left: Menu (Type=Default) + Docket wordmark (Onboarding omits Menu) */}
+        <div className="dk-nav__left">
+          {!isOnboarding && <Menu type="default" items={menuItems} onSelect={handleMenuSelect} />}
+          <button
+            type="button"
+            className="dk-nav__brand"
+            onClick={() => onNavigate({ name: 'home' })}
+          >
+            Docket
+          </button>
+        </div>
+
+        {/* Center: compact Search field on Default screens (omitted on Home & Onboarding) */}
+        {!isOnboarding && (
+          <div className="dk-nav__center">
+            {showSearch && (
+              <form className="dk-nav__search" onSubmit={handleSubmit}>
+                <Search size={18} className="dk-nav__search-icon" />
+                <input
+                  ref={searchInputRef}
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  placeholder="Search"
+                  aria-label="Search Docket"
+                />
+              </form>
+            )}
+          </div>
+        )}
+
+        {/* Right: Onboarding -> Exit to Home | Guest -> Compare, Sign Up, Log In | Logged In -> Compare, User IconButton */}
+        <nav className="dk-nav__actions" aria-label="Main navigation">
+          {isOnboarding ? (
+            <Button variant="transparent" onClick={() => onNavigate({ name: 'home' })}>
+              Exit to Home
+            </Button>
+          ) : (
+            <>
+              <Button variant="transparent" onClick={() => onNavigate({ name: 'compare' })}>
+                Compare{compareCount > 0 ? ` (${compareCount})` : ''}
+              </Button>
+
+              {!user.loggedIn ? (
+                <>
+                  <Button variant="transparent" onClick={() => onOpenAuth('signup')}>
+                    Sign Up
+                  </Button>
+                  <Button variant="fill" onClick={() => onOpenAuth('login')}>
+                    Log In
+                  </Button>
+                </>
+              ) : (
+                <IconButton
+                  variant="transparent"
+                  aria-label={`Profile (${user.handle})`}
+                  onClick={() => onNavigate({ name: 'profile' })}
+                >
+                  <User size={20} />
+                </IconButton>
+              )}
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+};

@@ -3,7 +3,7 @@ name: docket-data-display-elements
 description: >-
   Complete reference and usage guide exclusively for the Data Display Components
   group in the Docket_Proto Figma design system (Badge, Tag, Carousel, Progress
-  Bar, Popup, Table, Avatar Label, Avatar Group, Thumbnail, Pros/Cons, and Empty
+  Bar, Info Card, Table, Avatar Label, Avatar Group, Thumbnail, Pros/Cons, and Empty
   State). Teaches AI agents which data display components exist, their exact
   variants, configurable properties, and how nested sub-components relate.
 ---
@@ -138,7 +138,7 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 
 - **Read-only status pill (`Best`, `Verified`, `Mixed`, `Overstated`), count, or dot?** → **`Badge`** (`Type=Pill | Number | Dot | Dot-small`).
 - **Interactive toggleable filter chip?** → **`Tag`** (`Default` with `+`, `Selected` with `×`).
-- **Feedback toast or info tip popup?** → **`Popup`** (`Type=Snackbar` or `Type=Info`).
+- **Feedback toast, inline status/summary card, or info tip?** → **`Info Card`** (`Type=Snackbar | Info` × `Tone=Default | Info | Error | Success | Warning`).
 - **Structured rows/columns?** → **`Table`** (`Type=Row-Table` or `Column-Table`; swap `.row` to `Type=Content` for body rows).
 - **Product or review image container?** → **`Thumbnail`** (`Aspect Ratio=1:1 | 4:3 | 16:9`).
 - **Pros & cons readout?** → **`Pros/Cons`** (`Padding=Lg Padding | Sm Pdding | None`).
