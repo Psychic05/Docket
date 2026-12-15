@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark } from 'lucide-react';
+import { Bookmark, Check } from 'lucide-react';
 import { Product } from '../../types/docket';
 import { Button, IconButton, ProsCons, Thumbnail } from '../ui';
 import './CustomComponents.css';
@@ -68,9 +68,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="dk-pcard__footer">
           <Button
             variant={isCompared ? 'fill' : 'outline'}
+            iconRight={isCompared ? <Check size={16} strokeWidth={2} /> : undefined}
             onClick={onToggleCompare}
           >
-            {isCompared ? 'Compared ✓' : 'Compare'}
+            {isCompared ? 'Compared' : 'Compare'}
           </Button>
         </div>
       </div>

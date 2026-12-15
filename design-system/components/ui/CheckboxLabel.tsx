@@ -46,7 +46,7 @@ export const CheckboxLabel: React.FC<CheckboxLabelProps> = ({
         className={`dk-checkbox ${checked ? 'is-checked' : ''} ${statusClass} ${isDisabled ? 'is-disabled' : ''}`.trim()}
         aria-hidden="true"
       >
-        {checked && <Check size={14} strokeWidth={2.5} />}
+        {checked && <Check size={14} strokeWidth={2} />}
       </span>
       {label && <span className="dk-control-label__text">{label}</span>}
     </label>

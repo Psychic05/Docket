@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, Plus, X } from 'lucide-react';
+import { ArrowRight, Bookmark, Plus, X } from 'lucide-react';
 import { Product, ScreenRoute } from '@docket/types/docket';
 import {
   AvatarGroup,
@@ -46,7 +46,11 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
         <h1 className="t-h4">Compare Models</h1>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          {comparedProducts.length > 3 && <Badge>Scroll right for 4th+ →</Badge>}
+          {comparedProducts.length > 3 && (
+            <Badge>
+              Scroll right for 4th+ <ArrowRight size={12} strokeWidth={2} />
+            </Badge>
+          )}
           {availableToAdd.length > 0 && (
             <div style={{ width: 220 }}>
               <Dropdown
