@@ -464,11 +464,11 @@ svg.lucide {
 .dk-btn-group__item.is-selected .dk-btn-group__icon {
   color: var(--icon-active);
 }
-.dk-btn-group__item:hover:not(:disabled) {
+.dk-btn-group__item:hover:not(:disabled):not(.is-selected) {
   background: var(--surface-action-hover);
   color: var(--text-on-action-hover);
 }
-.dk-btn-group__item:hover:not(:disabled) .dk-btn-group__icon {
+.dk-btn-group__item:hover:not(:disabled):not(.is-selected) .dk-btn-group__icon {
   color: var(--icon-on-action-hover);
 }
 .dk-btn-group__item:disabled {

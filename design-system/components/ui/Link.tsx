@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import './DocketPrimitives.css';
 
 /**
@@ -23,6 +23,8 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
   underlined?: boolean;
   iconLeft?: React.ReactNode;
   iconRight?: React.ReactNode | boolean;
+  /** Set true only for external URLs (renders ExternalLink ↗); internal links render ArrowRight →. */
+  external?: boolean;
   disabled?: boolean;
 }
 
@@ -32,6 +34,7 @@ export const Link: React.FC<LinkProps> = ({
   underlined = false,
   iconLeft,
   iconRight = true,
+  external = false,
   disabled = false,
   className = '',
   children,
@@ -60,7 +63,7 @@ export const Link: React.FC<LinkProps> = ({
       <span className="dk-link__label">{children}</span>
       {iconRight && (
         <span className="dk-link__icon">
-          {iconRight === true ? <ExternalLink size={16} /> : iconRight}
+          {iconRight === true ? (external ? <ExternalLink size={16} /> : <ArrowRight size={16} />) : iconRight}
         </span>
       )}
     </a>

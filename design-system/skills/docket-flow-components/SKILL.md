@@ -63,7 +63,7 @@ description: >-
 - **Code:** `design-system/components/custom/ReviewFlow.tsx` (`flow="review"`).
 - **Steps (`7`, `480×720`):**
   1. `Type=Variant` (`704:1669`) — Select exact SKU owned + ownership duration.
-  2. `Type=Metrics` (`704:1723`) — Rate the 4 core metrics using `.metric-item` + `− / +` `Button Group` steppers (minus left, plus right).
+  2. `Type=Metrics` (`704:1723`) — Rate the 4 canonical positive-polarity research metrics (`Monetary Repair Value`, `Fix Speed`, `Repair Safety`, `Repair Simplicity` — where `10` = best/easiest and `1` = worst/hardest) using `.metric-item` + `− / +` `Button Group` steppers (minus left, plus right).
   3. `Type=Claimed vs Reality` (`704:1796`) — 1-click `Button Group` with exact option order: **`Worse` | `Matches` | `Better`** (`Matches` in the middle) + optional context `Field`.
   4. `Type=Written Review` (`704:1855`) — Top Pro, Top Con, and detailed `TextArea`.
   5. `Type=Photos` (`704:1878`) — Optional owner photo uploads (`Thumbnail` `status="upload"`).

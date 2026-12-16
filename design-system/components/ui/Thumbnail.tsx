@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Upload } from 'lucide-react';
 import { Button } from './Button';
 import './DocketPrimitives.css';
@@ -44,8 +44,11 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
           ? 'dk-thumb--ratio-1-1'
           : `dk-thumb--${size}`;
 
+  const [imgFailed, setImgFailed] = useState(false);
+
   const isUpload = status === 'upload';
   const isHover = status === 'hover';
+  const showImage = Boolean(src) && !imgFailed;
 
   return (
     <div
@@ -71,8 +74,8 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
         >
           {uploadLabel}
         </Button>
-      ) : src ? (
-        <img src={src} alt={alt} className="dk-thumb__img" />
+      ) : showImage ? (
+        <img src={src} alt={alt} className="dk-thumb__img" onError={() => setImgFailed(true)} />
       ) : (
         <span className="dk-thumb__glyph">{glyph || alt.slice(0, 4).toUpperCase()}</span>
       )}

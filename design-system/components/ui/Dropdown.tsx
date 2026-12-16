@@ -89,7 +89,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
       {open && !disabled && (
         <div className={defaultOpen ? 'dk-dropdown__inline-menu' : 'dk-dropdown__popover'}>
           <Menu
-            items={options}
+            items={options.map(o => ({ ...o, showArrow: false }))}
             selectedValue={value}
             onSelect={val => {
               onChange(val);

@@ -1,19 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Search, User } from 'lucide-react';
-import { ScreenRoute, UserProfile } from '../../types/docket';
+import { DOCKET_CATEGORIES, ScreenRoute, UserProfile } from '../../types/docket';
 import { Button, Dropdown, IconButton, Menu } from '../ui';
 import './CustomComponents.css';
 
 const NAV_CATEGORIES = [
   { value: '', label: 'All Categories' },
-  { value: 'Laptops', label: 'Laptops' },
-  { value: 'Audio', label: 'Audio' },
-  { value: 'Smartphones', label: 'Smartphones' },
-  { value: 'Monitors', label: 'Monitors' },
-  { value: 'Kitchen', label: 'Kitchen' },
-  { value: 'Home', label: 'Home' },
-  { value: 'Wearables', label: 'Wearables' },
-  { value: 'Tools & Gear', label: 'Tools & Gear' },
+  ...DOCKET_CATEGORIES.map(c => ({ value: c, label: c })),
 ];
 
 export interface NavbarProps {
@@ -50,6 +43,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [query, setQuery] = useState(route.name === 'search' ? route.query : '');
   const [category, setCategory] = useState(route.name === 'search' ? route.category || '' : '');
+
+  useEffect(() => {
+    if (route.name === 'search') {
+      setQuery(route.query);
+      setCategory(route.category || '');
+    } else if (route.name === 'home') {
+      setQuery('');
+      setCategory('');
+    }
+  }, [route]);
 
   const resolvedVariant = variant ?? (route.name === 'home' ? 'home' : 'default');
   const isOnboarding = resolvedVariant === 'onboarding';

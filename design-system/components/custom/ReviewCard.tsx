@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Flag } from 'lucide-react';
 import { ProductReview, ReviewerTier, TIER_META } from '../../types/docket';
 import { Button, ProsCons, Thumbnail } from '../ui';
@@ -16,12 +16,34 @@ import './CustomComponents.css';
 export interface ReviewCardProps {
   review: ProductReview;
   viewerTier: ReviewerTier | null;
+  productName?: string;
+  onOpenProduct?: () => void;
   onReply: () => void;
   onReport: () => void;
 }
 
-export const ReviewCard: React.FC<ReviewCardProps> = ({ review, viewerTier, onReply, onReport }) => {
+export const ReviewCard: React.FC<ReviewCardProps> = ({
+  review,
+  viewerTier,
+  productName,
+  onOpenProduct,
+  onReply,
+  onReport,
+}) => {
   const [expanded, setExpanded] = useState(false);
+  const [isOverflowing, setIsOverflowing] = useState(false);
+  const bodyRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el || expanded) return;
+    const check = () => {
+      setIsOverflowing(el.scrollHeight > el.clientHeight + 2);
+    };
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, [review.body, expanded]);
 
   const tierDiff = viewerTier ? Math.abs(viewerTier - review.tier) : 0;
   const barTier: ProfileBarTier = tierDiff === 0 ? 'same' : tierDiff === 1 ? 'one-diff' : 'two-diff';
@@ -42,6 +64,23 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, viewerTier, onRe
 
   return (
     <article className="dk-rcard">
+      {productName && (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          {onOpenProduct ? (
+            <button
+              type="button"
+              className="dk-footer__link"
+              style={{ color: 'var(--text-action)', fontWeight: 500, fontSize: 13 }}
+              onClick={onOpenProduct}
+            >
+              {productName}
+            </button>
+          ) : (
+            <span style={{ fontWeight: 500, fontSize: 13, color: 'var(--text-heading)' }}>{productName}</span>
+          )}
+          <span className="t-caption">{review.date}</span>
+        </div>
+      )}
       <ProfileBar
         handle={review.handle}
         initials={initials}
@@ -54,8 +93,8 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review, viewerTier, onRe
       <ProsCons pro={review.pro} con={review.con} padding="none" />
 
       <div className="dk-rcard__body-box">
-        <p className={`dk-rcard__body ${expanded ? '' : 'is-clamped'}`}>{review.body}</p>
-        {review.body.length > 160 && (
+        <p ref={bodyRef} className={`dk-rcard__body ${expanded ? '' : 'is-clamped'}`}>{review.body}</p>
+        {(isOverflowing || expanded) && (
           <button
             type="button"
             className="dk-footer__link"

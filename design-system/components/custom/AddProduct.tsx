@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Product } from '../../types/docket';
+import { DOCKET_CATEGORIES, DocketCategory, Product } from '../../types/docket';
 import { Badge, Button, CheckboxLabel, DialogShell, Dropdown, InfoCard, Input, ProgressBar, TextArea } from '../ui';
 
 type AddStep = 'name' | 'specs' | 'preview' | 'success';
@@ -24,7 +24,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
   const [step, setStep] = useState<AddStep>('name');
   const [name, setName] = useState(initialName);
   const [brand, setBrand] = useState('');
-  const [category, setCategory] = useState<'Laptops' | 'Audio' | 'Kitchen' | 'Home'>('Laptops');
+  const [category, setCategory] = useState<DocketCategory>('Laptops');
   const [price, setPrice] = useState('999');
   const [sku, setSku] = useState('');
   const [claimedSpecs, setClaimedSpecs] = useState('');
@@ -56,21 +56,21 @@ export const AddProduct: React.FC<AddProductProps> = ({
       category,
       releaseYear: 2026,
       price: numPrice,
-      docketScore: 80,
+      verifiedOwners: 1,
       topPro: 'Newly listed — awaiting firsthand owner pros',
       topCon: 'No recurring failure patterns reported yet',
       trueCostPerYear: `$${Math.round(numPrice / 5)} / yr (est.)`,
       warrantyNote: '1-yr manufacturer standard',
-      imageTint: '#E8EDFB',
+      imageTint: '#F4F4F5',
       imageGlyph: (brand || name).slice(0, 4).toUpperCase(),
       variants: [
         { id: `${id}-base`, name: 'Base Configuration', sku: sku.trim() || 'STD-2026', price: numPrice },
       ],
       metrics: [
-        { label: 'Build Quality', score: 8.0, summary: 'Baseline listing — awaiting owner ratings' },
-        { label: 'Failure Rate', score: 8.0, summary: 'No failures logged yet' },
-        { label: 'Repairability', score: 8.0, summary: 'Awaiting teardown & repair logs' },
-        { label: 'Value Over Time', score: 8.0, summary: 'Awaiting 6+ month ownership logs' },
+        { label: 'Monetary Repair Value', score: 8.0, summary: 'Awaiting 6+ month ownership logs' },
+        { label: 'Fix Speed', score: 8.0, summary: 'No repairs logged yet' },
+        { label: 'Repair Safety', score: 8.0, summary: 'Baseline listing — awaiting owner ratings' },
+        { label: 'Repair Simplicity', score: 8.0, summary: 'Awaiting teardown & repair logs' },
       ],
       specs: [
         {
@@ -139,17 +139,8 @@ export const AddProduct: React.FC<AddProductProps> = ({
           <Dropdown
             label="Category"
             value={category}
-            onChange={v => setCategory(v as 'Laptops' | 'Audio' | 'Kitchen' | 'Home')}
-            options={[
-              { value: 'Laptops', label: 'Laptops' },
-              { value: 'Audio', label: 'Audio' },
-              { value: 'Smartphones', label: 'Smartphones' },
-              { value: 'Monitors', label: 'Monitors' },
-              { value: 'Kitchen', label: 'Kitchen' },
-              { value: 'Home', label: 'Home' },
-              { value: 'Wearables', label: 'Wearables' },
-              { value: 'Tools & Gear', label: 'Tools & Gear' },
-            ]}
+            onChange={v => setCategory(v as DocketCategory)}
+            options={DOCKET_CATEGORIES.map(c => ({ value: c, label: c }))}
           />
 
           <div className="dk-dialog__actions">

@@ -98,10 +98,10 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                         </IconButton>
                       </div>
 
-                      <Thumbnail aspectRatio="16:9" alt={p.name} glyph={p.imageGlyph} tint={p.imageTint} />
+                      <Thumbnail aspectRatio="16:9" src={p.imageUrl} alt={p.name} glyph={p.imageGlyph} tint={p.imageTint} />
 
                       <div className="t-h5" style={{ fontWeight: 500 }}>${p.price.toLocaleString()}</div>
-                      <span style={{ fontSize: 11, color: 'var(--text-success)' }}>n = {120 + p.docketScore} verified owners</span>
+                      <span style={{ fontSize: 11, color: 'var(--text-success)' }}>n = {p.verifiedOwners} verified owners</span>
                       <Link
                         variant="action"
                         href={`#product-${p.id}`}
@@ -162,7 +162,7 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                     <td key={p.id}>
                       {s && (
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                          <Badge tone={s.verdict === 'Matches' ? 'success' : s.verdict === 'Overstated' ? 'error' : 'warning'}>
+                          <Badge tone={s.verdict === 'Overstated' ? 'error' : 'success'}>
                             {s.verdict}
                           </Badge>
                           <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-heading)' }}>{s.reality}</div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { PenLine, Plus } from 'lucide-react';
-import { Product, ProductReview, ReviewerTier, ScreenRoute } from '@docket/types/docket';
+import { HelpCircle, PenLine, Plus } from 'lucide-react';
+import { Product, ProductReview, ReviewerTier, ScreenRoute, TIER_META } from '@docket/types/docket';
 import {
   AvatarGroup,
   Breadcrumb,
@@ -8,6 +8,8 @@ import {
   ButtonGroup,
   Dropdown,
   EmptyState,
+  IconButton,
+  InfoCard,
   Metrics,
   ReviewCard,
   Table,
@@ -26,6 +28,7 @@ interface ProductScreenProps {
   onToggleBookmark: () => void;
   onWriteReview: (variantName: string) => void;
   onAddVariant: () => void;
+  onStartOnboarding: () => void;
   onReportSpec: () => void;
   onReportReview: (reviewId: string) => void;
   onReplyReview: (reviewId: string) => void;
@@ -40,23 +43,25 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
   onToggleCompare,
   onWriteReview,
   onAddVariant,
-  onReportSpec,
+  onStartOnboarding,
   onReportReview,
   onReplyReview,
 }) => {
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id || '');
   const [tierFilter, setTierFilter] = useState<string>(viewerTier ? String(viewerTier) : 'all');
+  const [showTierHelp, setShowTierHelp] = useState(false);
 
   useEffect(() => {
     setTierFilter(viewerTier ? String(viewerTier) : 'all');
-  }, [viewerTier, product.id]);
+    setSelectedVariantId(product.variants[0]?.id || '');
+  }, [viewerTier, product.id, product.variants]);
 
   const activeVariant = product.variants.find(v => v.id === selectedVariantId) || product.variants[0];
   const filteredReviews = tierFilter === 'all'
     ? reviews
     : reviews.filter(r => String(r.tier) === tierFilter);
 
-  const ownerCount = 120 + reviews.length * 14;
+  const ownerCount = product.verifiedOwners;
 
   return (
     <div className="page-container dk-product-top">
@@ -72,7 +77,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
           <div style={{ width: 64 }}>
-            <Thumbnail aspectRatio="1:1" alt={product.name} glyph={product.imageGlyph} tint={product.imageTint} />
+            <Thumbnail aspectRatio="1:1" src={product.imageUrl} alt={product.name} glyph={product.imageGlyph} tint={product.imageTint} />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, flexWrap: 'wrap' }}>
             <h1 className="t-h4">{product.name}</h1>
@@ -151,9 +156,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                   const catColor =
                     s.verdict === 'Overstated'
                       ? 'var(--text-error)'
-                      : s.verdict === 'Matches'
-                        ? 'var(--text-success)'
-                        : 'var(--text-warning)';
+                      : 'var(--text-success)';
                   return <span style={{ fontWeight: 500, color: catColor }}>{s.label}</span>;
                 },
               },
@@ -193,17 +196,55 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
               Write a Review
             </Button>
           </div>
-          <ButtonGroup
-            value={tierFilter}
-            onChange={setTierFilter}
-            options={[
-              { value: 'all', label: 'All Logs' },
-              { value: '1', label: viewerTier === 1 ? 'Your Tier' : 'Tier 1' },
-              { value: '2', label: viewerTier === 2 ? 'Your Tier' : 'Tier 2' },
-              { value: '3', label: viewerTier === 3 ? 'Your Tier' : 'Tier 3' },
-            ]}
-          />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <IconButton
+              variant="transparent"
+              active={showTierHelp}
+              aria-label="What do reviewer tiers mean?"
+              title="What do reviewer tiers mean?"
+              onClick={() => setShowTierHelp(s => !s)}
+            >
+              <HelpCircle size={18} />
+            </IconButton>
+            <ButtonGroup
+              value={tierFilter}
+              onChange={setTierFilter}
+              options={[
+                { value: 'all', label: 'All Logs' },
+                { value: '1', label: viewerTier === 1 ? 'Your Tier' : 'Tier 1' },
+                { value: '2', label: viewerTier === 2 ? 'Your Tier' : 'Tier 2' },
+                { value: '3', label: viewerTier === 3 ? 'Your Tier' : 'Tier 3' },
+              ]}
+            />
+          </div>
         </div>
+
+        {showTierHelp && (
+          <InfoCard
+            inline
+            type="info"
+            tone="info"
+            title="How Reviewer Skill Tiers work"
+            onDismiss={() => setShowTierHelp(false)}
+          >
+            <span className="t-body-sm">
+              <strong>{TIER_META[1].short}:</strong> {TIER_META[1].desc}
+            </span>
+            <span className="t-body-sm">
+              <strong>{TIER_META[2].short}:</strong> {TIER_META[2].desc}
+            </span>
+            <span className="t-body-sm">
+              <strong>{TIER_META[3].short}:</strong> {TIER_META[3].desc}
+            </span>
+            {!viewerTier && (
+              <div style={{ marginTop: 4 }}>
+                <Button variant="outline" onClick={onStartOnboarding}>
+                  Take 30s Tier Quiz
+                </Button>
+              </div>
+            )}
+          </InfoCard>
+        )}
 
         {filteredReviews.length === 0 ? (
           <EmptyState

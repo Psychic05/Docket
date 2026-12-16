@@ -29,7 +29,7 @@ import { ProductScreen } from './screens/ProductScreen';
 import { CompareScreen } from './screens/CompareScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 
-const STORAGE_KEY = 'docket_proto_state_v5';
+const STORAGE_KEY = 'docket_proto_state_v5_1';
 
 const DEFAULT_USER: UserProfile = {
   loggedIn: false,
@@ -193,8 +193,10 @@ export const App: React.FC = () => {
     .map(id => products.find(p => p.id === id))
     .filter((p): p is Product => Boolean(p));
 
+  const isFloatOpen = compareFloatVisible && route.name !== 'compare';
+
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isFloatOpen ? 96 : 0 }}>
       <Navbar
         route={route}
         user={user}
@@ -249,6 +251,7 @@ export const App: React.FC = () => {
             onAddVariant={() =>
               requireAuth(() => setDialog({ type: 'add-variant', productId: activeProduct.id }))
             }
+            onStartOnboarding={() => requireAuth(() => setDialog({ type: 'onboarding' }))}
             onReportSpec={() =>
               requireAuth(() => setDialog({ type: 'report-product', productId: activeProduct.id }))
             }
@@ -295,6 +298,13 @@ export const App: React.FC = () => {
             }}
             onToggleCompare={handleToggleCompare}
             onToggleBookmark={handleToggleBookmark}
+            onStartReview={productId => requireAuth(() => setDialog({ type: 'review', productId }))}
+            onReplyReview={(productId, reviewId) =>
+              requireAuth(() => setDialog({ type: 'reply', productId, reviewId }))
+            }
+            onReportReview={(productId, reviewId) =>
+              requireAuth(() => setDialog({ type: 'report-review', productId, reviewId }))
+            }
           />
         )}
       </main>

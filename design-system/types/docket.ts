@@ -1,3 +1,16 @@
+export const DOCKET_CATEGORIES = [
+  'Laptops',
+  'Audio',
+  'Smartphones',
+  'Monitors',
+  'Kitchen',
+  'Home',
+  'Wearables',
+  'Tools & Gear',
+] as const;
+
+export type DocketCategory = (typeof DOCKET_CATEGORIES)[number];
+
 export type ReviewerTier = 1 | 2 | 3;
 
 export const TIER_META: Record<ReviewerTier, { short: string; title: string; desc: string }> = {
@@ -69,10 +82,10 @@ export interface ProductReview {
   ownershipDuration: string;
   date: string;
   scores: {
-    buildQuality: number;
-    failureRate: number;
-    repairability: number;
-    valueOverTime: number;
+    monetaryRepairValue: number;
+    fixSpeed: number;
+    repairSafety: number;
+    repairSimplicity: number;
   };
   pro: string;
   con: string;
@@ -86,16 +99,17 @@ export interface Product {
   id: string;
   name: string;
   brand: string;
-  category: 'Laptops' | 'Audio' | 'Kitchen' | 'Home';
+  category: DocketCategory;
   releaseYear: number;
   price: number;
-  docketScore: number; // 0-100
+  verifiedOwners: number;
   topPro: string;
   topCon: string;
   trueCostPerYear: string;
   warrantyNote: string;
   imageTint: string;
   imageGlyph: string;
+  imageUrl?: string;
   variants: ProductVariant[];
   metrics: ProductMetric[];
   specs: ClaimedSpec[];

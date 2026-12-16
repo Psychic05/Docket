@@ -24,10 +24,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onAddProduct, onRese
           </div>
           <div className="dk-footer__col">
             <span className="dk-footer__col-title">CATEGORIES</span>
-            <Link variant="default" iconRight={false} onClick={() => onNavigate({ name: 'search', query: '', category: 'Audio' })}>Headphones</Link>
             <Link variant="default" iconRight={false} onClick={() => onNavigate({ name: 'search', query: '', category: 'Laptops' })}>Laptops</Link>
-            <Link variant="default" iconRight={false} onClick={() => onNavigate({ name: 'search', query: '', category: 'Home' })}>Chairs</Link>
-            <Link variant="default" iconRight={false} onClick={() => onNavigate({ name: 'search', query: '', category: 'Monitors' })}>Monitors</Link>
+            <Link variant="default" iconRight={false} onClick={() => onNavigate({ name: 'search', query: '', category: 'Audio' })}>Audio</Link>
+            <Link variant="default" iconRight={false} onClick={() => onNavigate({ name: 'search', query: '', category: 'Kitchen' })}>Kitchen</Link>
+            <Link variant="default" iconRight={false} onClick={() => onNavigate({ name: 'search', query: '', category: 'Home' })}>Home</Link>
           </div>
         </div>
       </div>

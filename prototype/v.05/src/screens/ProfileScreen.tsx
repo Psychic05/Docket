@@ -7,6 +7,7 @@ import {
   Input,
   ProductCard,
   ProfileInfo,
+  ReviewCard,
   TabBar,
 } from '@docket/components';
 import './Screens.css';
@@ -23,6 +24,9 @@ interface ProfileScreenProps {
   onLoadComparison: (productIds: string[]) => void;
   onToggleCompare: (id: string) => void;
   onToggleBookmark: (id: string) => void;
+  onStartReview: (productId: string) => void;
+  onReplyReview: (productId: string, reviewId: string) => void;
+  onReportReview: (productId: string, reviewId: string) => void;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -37,16 +41,29 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onLoadComparison,
   onToggleCompare,
   onToggleBookmark,
+  onStartReview,
+  onReplyReview,
+  onReportReview,
 }) => {
   const [tab, setTab] = useState<'reviews' | 'saved' | 'comparisons' | 'settings'>('reviews');
   const [sortMode, setSortMode] = useState<'recent' | 'helpful'>('recent');
   const [editName, setEditName] = useState(user.name);
   const [editHandle, setEditHandle] = useState(user.handle);
 
-  const myReviews = reviews.filter(r => r.handle === user.handle);
-  const reviewedProducts = products.filter(p =>
-    myReviews.some(r => r.productId === p.id) || (myReviews.length === 0 && ['framework-13', 'thinkpad-x1-g12', 'sony-wh1000xm5'].includes(p.id))
-  );
+  const authoredReviews = reviews.filter(r => r.handle === user.handle);
+  const displayedReviews: ProductReview[] =
+    authoredReviews.length > 0
+      ? authoredReviews
+      : reviews.slice(0, 2).map(r => ({
+          ...r,
+          author: user.name,
+          handle: user.handle,
+          tier: user.tier || r.tier,
+        }));
+  const sortedReviews = sortMode === 'helpful'
+    ? [...displayedReviews].sort((a, b) => b.replies.length - a.replies.length)
+    : displayedReviews;
+  const ownedCount = new Set(displayedReviews.map(r => r.productId)).size;
 
   const bookmarkedProducts = products.filter(p => user.bookmarkedIds.includes(p.id));
 
@@ -61,9 +78,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         tier="same"
         tierLabel={user.tier ? TIER_META[user.tier].short : 'Tier Uncalibrated'}
         stats={[
-          { label: 'Verified Reviews', value: String(Math.max(3, myReviews.length)) },
+          { label: 'Verified Reviews', value: String(displayedReviews.length) },
           { label: 'Helpful Votes', value: '412 (Top 5%)' },
-          { label: 'Owned Products', value: `${reviewedProducts.length} tracked` },
+          { label: 'Owned Products', value: `${ownedCount} tracked` },
           { label: 'Avg. Ownership', value: '2.1 years' },
         ]}
         onSettings={() => setTab('settings')}
@@ -78,7 +95,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             value={tab}
             onChange={v => setTab(v as 'reviews' | 'saved' | 'comparisons' | 'settings')}
             tabs={[
-              { value: 'reviews', label: `Your Reviews (${Math.max(myReviews.length, reviewedProducts.length)})` },
+              { value: 'reviews', label: `Your Reviews (${displayedReviews.length})` },
               { value: 'saved', label: `Saved (${bookmarkedProducts.length})` },
               { value: 'comparisons', label: `Comparisons (${user.savedComparisons.length})` },
               { value: 'settings', label: 'Edit Profile' },
@@ -100,20 +117,21 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         {tab === 'reviews' && (
           <>
             <h2 className="t-h5">Your Reviews</h2>
-            <div className="dk-grid-4">
-              {reviewedProducts.map(p => (
-                <ProductCard
-                  key={p.id}
-                  product={p}
-                  format="grid"
-                  isCompared={compareIds.includes(p.id)}
-                  isBookmarked={user.bookmarkedIds.includes(p.id)}
-                  reviewCount={reviews.filter(r => r.productId === p.id).length}
-                  onOpen={() => onNavigate({ name: 'product', productId: p.id })}
-                  onToggleCompare={() => onToggleCompare(p.id)}
-                  onToggleBookmark={() => onToggleBookmark(p.id)}
-                />
-              ))}
+            <div className="dk-grid-2">
+              {sortedReviews.map(rev => {
+                const prod = products.find(p => p.id === rev.productId);
+                return (
+                  <ReviewCard
+                    key={rev.id}
+                    review={rev}
+                    viewerTier={user.tier}
+                    productName={prod?.name}
+                    onOpenProduct={prod ? () => onNavigate({ name: 'product', productId: prod.id }) : undefined}
+                    onReply={() => onReplyReview(rev.productId, rev.id)}
+                    onReport={() => onReportReview(rev.productId, rev.id)}
+                  />
+                );
+              })}
             </div>
 
             <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -121,9 +139,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <EmptyState
                 type="compact"
                 title="No drafts"
-                description="Start a review!"
+                description="Start a firsthand durability review for any product you own."
                 action={
-                  <Button variant="outline" onClick={() => onNavigate({ name: 'product', productId: products[0].id })}>
+                  <Button variant="outline" onClick={() => onStartReview(products[0].id)}>
                     New draft
                   </Button>
                 }

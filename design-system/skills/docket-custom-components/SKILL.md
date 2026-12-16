@@ -41,8 +41,8 @@ Compare Float (646:6430)
 
 Metrics (410:385)
  └── .metric-item (459:12341) × 4 [Score: Default | Good | Moderate | Bad | Skeleton]
-      ├── ↪ Metric#459:30        (TEXT, e.g., "Build Quality")
-      ├── ↪ Score#459:31         (TEXT, e.g., "8.8/10")
+      ├── ↪ Metric#459:30        (TEXT, e.g., "Monetary Repair Value")
+      ├── ↪ Score#459:31         (TEXT, e.g., "8.8/10" — positive polarity: 10 = best, 1 = worst)
       └── Quick Summary#459:32   (BOOLEAN) / ↪ Quick Summary#459:33 (TEXT)
 
 Product Card (459:11816) [Format=Grid | List × Status=Default | Skeleton]
@@ -71,7 +71,7 @@ Filters (773:8866, 283px)
 ## 3. Component-by-Component Specifications
 
 ### 3.1 `Metrics` (`410:385` — `COMPONENT`) & `.metric-item` (`459:12341` — `COMPONENT_SET`)
-- **Usage:** Used on product pages to display key durability/longevity scores at a glance (e.g., Build Quality, Failure Rate, Repairability, Value Over Time).
+- **Usage:** Used on product pages to display the 4 canonical positive-polarity durability/longevity scores at a glance (`Monetary Repair Value`, `Fix Speed`, `Repair Safety`, `Repair Simplicity` — where `10` = best/easiest and `1` = worst/hardest). Do **not** collapse these into a single overall `/100` score on cards or headers.
 - **`Metrics` Properties:** None on outer wrapper (`{}`); configure each nested `.metric-item`.
 - **`.metric-item` Variants (`Score` — `5` total):**
   - `Score=Default` (`346:1436`, default)
@@ -102,7 +102,7 @@ Filters (773:8866, 283px)
   - `↪ Content#508:34` (`TEXT`, `"99"`) — Score badge value.
 
 ### 3.3 `Review Card` (`459:12302` — `COMPONENT_SET`) & Standalone `Profile-bar` (`559:3674` — `COMPONENT_SET`, Page `746:8236`)
-- **Usage:** `Review Card` is used **only on product pages** to display verified owner reviews (`12px` `Spacing/md` padding, `20px` `Spacing/xl` vertical gap). Review body is rendered as plain `body-md` text directly inside the card (no bordered input box); clamp body excerpts to **3 lines** with an expand affordance when longer. **`Profile-bar`** is a **public standalone custom component** composed of `Avatar Label` + `Badge` (`Type=Pill`), used inside `Review Card` and anywhere reviewer identity + tier-difference context is needed. All corner radii, gaps, and padding are bound to `Alias` variables.
+- **Usage:** `Review Card` is used on product pages and Profile (`Your Reviews`) to display verified owner reviews (`12px` `Spacing/md` padding, `20px` `Spacing/xl` vertical gap). Review body is rendered as plain `body-md` text directly inside the card (no bordered input box); clamp body excerpts to **3 lines** and show the expand affordance **only when text actually overflows** the clamp. Attached owner photos (up to 3) render in a **single 3-column horizontal row** (`grid-template-columns: repeat(3, minmax(0, 1fr))`) so the 3rd thumbnail never wraps onto an orphan row. **`Profile-bar`** is a **public standalone custom component** composed of `Avatar Label` + `Badge` (`Type=Pill`), used inside `Review Card` and anywhere reviewer identity + tier-difference context is needed. All corner radii, gaps, and padding are bound to `Alias` variables.
 - **`Review Card` Variants (`Type` — `2` total):**
   - `Type=Default` (`459:12303`, default)
   - `Type=Skeleton` (`603:6450`) — Loading placeholder matching `Review Card`.
@@ -124,7 +124,7 @@ Filters (773:8866, 283px)
   - Always keep a `Tag` (`Default`) item to add more products when zero are selected.
   - Clicking a `Selected` `Tag` removes that product from the float; clicking the `Default` `Tag` opens the search bar.
   - Clicking **Save** saves the comparison to the user's Profile; clicking the **Close** `Icon Button` dismisses the float from the screen.
-  - **Multi-row wrapping:** When selected tags wrap onto 2+ rows, stack tags below each other while keeping the Compare/Save/Close action buttons pinned on the side (never wrapped underneath).
+  - **Multi-row wrapping & clearance:** Truncate long product tags cleanly (`max-width: 190px`, ellipsis) so 1–3 items stay compact on one row on desktop; if tags wrap onto 2+ rows, stack tags below each other while keeping Compare/Save/Close pinned on the side (never wrapped underneath). Always add bottom clearance padding (`~96px`) to the active page container while the float is open so it never occludes underlying actions (e.g., `Reply` or footer links).
   - On the **Compare** page, if more than 3 products are selected, the 4th product onward scrolls horizontally.
 
 ### 3.5 `Filters` (`773:8866` — `COMPONENT`, `283px` width, `8px` inner radius `Border Radius/Xl`, `20px` padding)

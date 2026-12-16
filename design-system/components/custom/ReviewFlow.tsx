@@ -24,10 +24,10 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
   const [variantName, setVariantName] = useState(initialVariant || product.variants[0]?.name || 'Base');
   const [duration, setDuration] = useState('6–12 months');
   const [scores, setScores] = useState({
-    buildQuality: 8,
-    failureRate: 9,
-    repairability: 8,
-    valueOverTime: 8,
+    monetaryRepairValue: 8,
+    fixSpeed: 8,
+    repairSafety: 8,
+    repairSimplicity: 8,
   });
   const [verdicts, setVerdicts] = useState<Record<string, { verdict: SpecVerdict; note: string }>>(
     Object.fromEntries(product.specs.slice(0, 3).map(s => [s.id, { verdict: s.verdict, note: '' }]))
@@ -61,7 +61,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
       handle: user.handle,
       tier: user.tier || 2,
       ownershipDuration: duration,
-      date: 'Dec 12, 2026',
+      date: 'Dec 16, 2026',
       scores,
       pro: pro.trim() || 'Solid everyday reliability and clean build.',
       con: con.trim() || 'Minor trade-offs under sustained load.',
@@ -79,8 +79,6 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
     onSubmitReview(newRev);
     setStep('submit');
   };
-
-  const avg = ((scores.buildQuality + scores.failureRate + scores.repairability + scores.valueOverTime) / 4).toFixed(1);
 
   return (
     <DialogShell flow="review" onClose={onClose}>
@@ -129,18 +127,18 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
           <div>
             <h2 className="t-h6">Rate the 4 core metrics</h2>
             <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Score based on real ownership — use − / + to adjust each rating.
+              Score based on real ownership (10 = best / easiest, 1 = worst / hardest) — use − / + to adjust.
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {(
               [
-                ['buildQuality', 'Build Quality'],
-                ['failureRate', 'Failure Rate (10 = zero failures)'],
-                ['repairability', 'Repairability'],
-                ['valueOverTime', 'Value Over Time'],
+                ['monetaryRepairValue', 'Monetary Repair Value', '10 = affordable parts vs. replacement cost'],
+                ['fixSpeed', 'Fix Speed', '10 = fast repair with minimal downtime'],
+                ['repairSafety', 'Repair Safety', '10 = low risk of bricking or damage'],
+                ['repairSimplicity', 'Repair Simplicity', '10 = basic household tools, low complexity'],
               ] as const
-            ).map(([key, label]) => (
+            ).map(([key, label, hint]) => (
               <div
                 key={key}
                 style={{
@@ -155,7 +153,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                 }}
               >
                 <div>
-                  <div className="t-caption">{label}</div>
+                  <div className="t-caption" title={hint}>{label}</div>
                   <div className="t-h6" style={{ fontWeight: 500 }}>{scores[key]}/10</div>
                 </div>
                 <div className="dk-btn-group">
@@ -304,10 +302,9 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
           <InfoCard inline type="info" tone="default">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name} · {variantName}</span>
-              <Badge>{avg} avg</Badge>
             </div>
             <span className="t-body-sm">
-              Build {scores.buildQuality}/10 · Failure {scores.failureRate}/10 · Repair {scores.repairability}/10 · Value {scores.valueOverTime}/10
+              Value {scores.monetaryRepairValue}/10 · Speed {scores.fixSpeed}/10 · Safety {scores.repairSafety}/10 · Simplicity {scores.repairSimplicity}/10
             </span>
             <span className="t-body-sm">Ownership: {duration} · {photosCount} photos attached</span>
             {pro && <span className="t-body-sm">+ {pro}</span>}

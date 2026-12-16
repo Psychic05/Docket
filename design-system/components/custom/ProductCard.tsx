@@ -37,6 +37,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     <article className={`dk-pcard ${format === 'list' ? 'dk-pcard--list' : ''}`}>
       <Thumbnail
         aspectRatio={format === 'list' ? '1:1' : '4:3'}
+        src={product.imageUrl}
         alt={product.name}
         glyph={product.imageGlyph}
         tint={product.imageTint}
@@ -50,7 +51,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {product.name}
             </button>
             <div className="dk-pcard__meta">
-              ${product.price.toLocaleString()} · {product.docketScore}/100 · {reviewCount} reviews
+              ${product.price.toLocaleString()} · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
             </div>
           </div>
           <IconButton

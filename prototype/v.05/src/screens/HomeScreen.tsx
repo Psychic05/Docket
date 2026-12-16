@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LayoutGrid, List, Search } from 'lucide-react';
-import { Product, ProductReview, ScreenRoute } from '@docket/types/docket';
+import { DOCKET_CATEGORIES, Product, ProductReview, ScreenRoute } from '@docket/types/docket';
 import { Button, ButtonGroup, Dropdown, EmptyState, Field, Link, ProductCard, TabBar } from '@docket/components';
 import './Screens.css';
 
@@ -14,23 +14,12 @@ interface HomeScreenProps {
   onToggleBookmark: (id: string) => void;
 }
 
-const CATEGORIES = [
-  'All',
-  'Laptops',
-  'Audio',
-  'Smartphones',
-  'Monitors',
-  'Kitchen',
-  'Home',
-  'Wearables',
-  'Tools & Gear',
-] as const;
+const CATEGORIES = ['All', ...DOCKET_CATEGORIES] as const;
 
 const FAMOUS_TABS = [
   { value: 'All', label: 'All' },
   { value: 'Laptops', label: 'Laptops' },
   { value: 'Audio', label: 'Audio' },
-  { value: 'Smartphones', label: 'Smartphones' },
   { value: 'Kitchen', label: 'Kitchen' },
   { value: 'Home', label: 'Home' },
 ];

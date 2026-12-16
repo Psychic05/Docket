@@ -74,7 +74,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - **Do:** Use for local display mode switches or in-place filters (**2–4 options**).
   - **Don't:** Use for top-level view switching (use `Tab Bar`) or 5+ options (use `Dropdown`).
 - **`Button Group` Variants (`2`):** `Type=Default` (`316:6067`), `Type=Icon` (`316:6106`).
-- **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover` *(uses `surface/action-hover`, `border/action-hover`, `text/on-action-hover` — applies on both inactive and selected items)*, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `text/active`, `icon/active`, no extra inner border)*; `Type`: `Default`, `Icon`. Canonical height: `36px`.
+- **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover` *(uses `surface/action-hover`, `border/action-hover`, `text/on-action-hover` — applies on inactive items only; keep `Selected` items in their consistent active tint on hover/click)*, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `text/active`, `icon/active`, no extra inner border)*; `Type`: `Default`, `Icon`. Canonical height: `36px`.
 - **`.button-group-item` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon#311:6` (`BOOLEAN`, `true`), `↪ Icon#311:8` (`INSTANCE_SWAP`).
 
 ### 3.3 `Icon Button` (`311:2065` — `COMPONENT_SET`)
@@ -85,7 +85,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **Properties:** `Icon#311:8` (`INSTANCE_SWAP`).
 
 ### 3.4 `Link` (`313:3875` — `COMPONENT_SET`)
-- **Usage:** Inline navigation links to other pages. Left icon is optional; **right icon should always remain enabled (`true`)** to indicate a link.
+- **Usage:** Inline navigation links to other pages. Left icon is optional; **right icon should always remain enabled (`true`)** to indicate a link. Use **`ArrowRight` (`→`)** for internal in-app navigation links (`Browse all`, `Details`, `Read logs`), and reserve **`ExternalLink` (`↗`)** strictly for external URLs (`external={true}`).
 - **Variants (`16`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default`, `Underlined`, `Action`, `Act-Underlined`.
 - **Properties:** `Label#313:41` (`TEXT`, `"Link"`), `Icon Left#313:44` (`BOOLEAN`, `true`), `↪ Icon Left#313:45` (`INSTANCE_SWAP`), `Icon Right#313:42` (`BOOLEAN`, `true`), `↪ Icon Right#313:43` (`INSTANCE_SWAP`).
 

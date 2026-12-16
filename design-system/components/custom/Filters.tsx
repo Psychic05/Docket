@@ -1,4 +1,5 @@
 import React from 'react';
+import { DOCKET_CATEGORIES } from '../../types/docket';
 import { Button, ButtonGroup, Dropdown, Field, Label } from '../ui';
 import './CustomComponents.css';
 
@@ -43,17 +44,7 @@ const METRIC_FIELDS: Array<{ key: keyof FilterMetricValues; label: string; hint:
 export const Filters: React.FC<FiltersProps> = ({
   category,
   onCategoryChange,
-  categories = [
-    'All',
-    'Laptops',
-    'Audio',
-    'Smartphones',
-    'Monitors',
-    'Kitchen',
-    'Home',
-    'Wearables',
-    'Tools & Gear',
-  ],
+  categories = ['All', ...DOCKET_CATEGORIES],
   minPrice,
   maxPrice,
   priceBounds = [0, 3000],

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { Product, ProductReview, ScreenRoute } from '@docket/types/docket';
 import {
@@ -56,7 +56,11 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
   const [minPrice, setMinPrice] = useState<number>(0);
   const [maxPrice, setMaxPrice] = useState<number>(3000);
   const [metrics, setMetrics] = useState<FilterMetricValues>(DEFAULT_METRICS);
-  const [sortBy, setSortBy] = useState<'verified' | 'score' | 'price'>('verified');
+  const [sortBy, setSortBy] = useState<'verified' | 'repairable' | 'price'>('verified');
+
+  useEffect(() => {
+    setCategory(initialCategory || '');
+  }, [initialCategory]);
 
   const handleReset = () => {
     setCategory('');
@@ -86,7 +90,15 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
       });
       return matchesQ && matchesCat && matchesPrice && matchesMetrics;
     })
-    .sort((a, b) => (sortBy === 'price' ? a.price - b.price : b.docketScore - a.docketScore));
+    .sort((a, b) => {
+      if (sortBy === 'price') return a.price - b.price;
+      if (sortBy === 'repairable') {
+        const aRep = a.metrics.find(m => m.label === 'Repair Simplicity')?.score ?? 0;
+        const bRep = b.metrics.find(m => m.label === 'Repair Simplicity')?.score ?? 0;
+        return bRep - aRep;
+      }
+      return b.verifiedOwners - a.verifiedOwners;
+    });
 
   const activeMetricChips = (Object.keys(metrics) as Array<keyof FilterMetricValues>).filter(
     k => metrics[k] !== 'any'
@@ -129,10 +141,10 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
             <div style={{ width: 220 }}>
               <Dropdown
                 value={sortBy}
-                onChange={v => setSortBy(v as 'verified' | 'score' | 'price')}
+                onChange={v => setSortBy(v as 'verified' | 'repairable' | 'price')}
                 options={[
                   { value: 'verified', label: 'Sort: Most Verified' },
-                  { value: 'score', label: 'Sort: Highest Score' },
+                  { value: 'repairable', label: 'Sort: Most Repairable' },
                   { value: 'price', label: 'Sort: Lowest Price' },
                 ]}
               />
