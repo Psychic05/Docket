@@ -1004,11 +1004,11 @@ svg.lucide {
 /* Fixed Figma flow dialog dimensions (never jump size between steps) */
 .dk-dialog--flow-signup         { width: 360px; max-width: calc(100vw - 32px); height: 572px; }
 .dk-dialog--flow-onboarding     { width: 420px; max-width: calc(100vw - 32px); height: 510px; }
-.dk-dialog--flow-add-product    { width: 520px; max-width: calc(100vw - 32px); height: 564px; }
-.dk-dialog--flow-review         { width: 520px; max-width: calc(100vw - 32px); height: 604px; }
-.dk-dialog--flow-add-variant    { width: 520px; max-width: calc(100vw - 32px); height: 564px; }
-.dk-dialog--flow-report-product { width: 440px; max-width: calc(100vw - 32px); height: 564px; }
-.dk-dialog--flow-report-review  { width: 440px; max-width: calc(100vw - 32px); height: 456px; }
+.dk-dialog--flow-add-product    { width: 520px; max-width: calc(100vw - 32px); height: 640px; }
+.dk-dialog--flow-review         { width: 520px; max-width: calc(100vw - 32px); height: 760px; }
+.dk-dialog--flow-add-variant    { width: 520px; max-width: calc(100vw - 32px); height: 660px; }
+.dk-dialog--flow-report-product { width: 440px; max-width: calc(100vw - 32px); height: 672px; }
+.dk-dialog--flow-report-review  { width: 440px; max-width: calc(100vw - 32px); height: 480px; }
 .dk-dialog--flow-reply          { width: 520px; max-width: calc(100vw - 32px); height: 456px; }
 
 .dk-dialog__close {
@@ -1387,6 +1387,7 @@ svg.lucide {
 .dk-avatar-label__text {
   display: flex;
   flex-direction: column;
+  gap: var(--space-xs); /* 4px (Spacing/xs) */
 }
 .dk-avatar-label__name {
   font-family: var(--font-body);
@@ -1396,9 +1397,10 @@ svg.lucide {
   color: var(--text-heading);
 }
 .dk-avatar-label__sub {
-  font-size: var(--caption-size);
-  line-height: var(--caption-lh);
-  font-weight: 300;
+  font-family: var(--font-body);
+  font-size: var(--body-sm-size); /* 12px (body-sm) */
+  line-height: var(--body-sm-lh); /* 16px */
+  font-weight: 400;
   color: var(--text-caption);
 }
 

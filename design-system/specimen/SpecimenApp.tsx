@@ -41,6 +41,7 @@ import {
   Onboarding,
   ProductCard,
   ProfileBar,
+  ProfileInfo,
   ReportProduct,
   ReportReview,
   ReviewCard,
@@ -1111,6 +1112,23 @@ export const SpecimenApp: React.FC = () => {
                   <ProfileBar handle="@alex_builds" initials="AB" tier="same" type="transparent" tierLabel="Tier 1 · Everyday DIYer" />
                   <ProfileBar handle="@alex_builds" initials="AB" tier="one-diff" type="transparent" tierLabel="Tier 2 · Everyday DIYer" />
                   <ProfileBar handle="@alex_builds" initials="AB" tier="two-diff" type="transparent" tierLabel="Tier 3 · Everyday DIYer" />
+                </div>
+              </div>
+            </section>
+
+            <section id="custom-profile-info" className="spec-section">
+              <div className="spec-section__head">
+                <h2 className="spec-section__title">Profile Info</h2>
+                <span className="spec-section__id">824:18655 · Row &amp; Column</span>
+              </div>
+              <div className="spec-stage" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <span className="spec-matrix-label">Type=Row</span>
+                  <ProfileInfo type="row" handle="@alex_builds" caption="Alex Chen · San Jose, CA" initials="AC" onSettings={() => {}} onFlag={() => {}} onLogOut={() => {}} />
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <span className="spec-matrix-label">Type=Column</span>
+                  <ProfileInfo type="column" handle="@alex_builds" caption="Alex Chen · San Jose, CA" initials="AC" onSettings={() => {}} onFlag={() => {}} onLogOut={() => {}} />
                 </div>
               </div>
             </section>

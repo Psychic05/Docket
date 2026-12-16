@@ -8,6 +8,7 @@ export * from './Navbar';
 export * from './Onboarding';
 export * from './ProductCard';
 export * from './ProfileBar';
+export * from './ProfileInfo';
 export * from './Reply';
 export * from './ReportProduct';
 export * from './ReportReview';

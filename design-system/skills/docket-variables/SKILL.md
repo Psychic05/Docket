@@ -107,7 +107,7 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | `text/action-hover` | `Primary/600` | `#173EAD` | Hover text on actionable elements or CTAs with a light or transparent background. |
 | `text/active` | `Primary/500` | `#1D4ED8` | Text of the active element in a group of elements. |
 | `text/success` | `Success/800` | `#0F4E09` | Text displaying a message conveying success or correctness. |
-| `text/error` | `Error/600` | `#B40E0E` | Text displaying a message conveying failure or incorrectness. |
+| `text/error` | `Error/700` | `#870A0A` | Text displaying a message conveying failure or incorrectness. |
 | `text/warning` | `Warning/700` | `#824704` | Text displaying a message conveying warning or incompleteness. |
 | `text/disabled` | `Neutral/400` | `#979797` | Text within inactive / disabled elements. |
 
@@ -123,7 +123,7 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | `icon/action` | `Primary/500` | `#1D4ED8` | Icons on actionable elements or CTAs with a light or transparent background. |
 | `icon/action-hover` | `Primary/600` | `#173EAD` | Hover icons on actionable elements or CTAs with a light or transparent background. |
 | `icon/active` | `Primary/500` | `#1D4ED8` | Icon of the active element in a group of elements. |
-| `icon/success` | `Success/500` | `#25C417` | Icons conveying success or correctness. |
+| `icon/success` | `Success/600` | `#1E9D12` | Icons conveying success or correctness. |
 | `icon/error` | `Error/500` | `#E11111` | Icons conveying failure or incorrectness. |
 | `icon/warning` | `Warning/500` | `#D97706` | Icons conveying warning or incompleteness. |
 | `icon/disabled` | `Neutral/400` | `#979797` | Icons within inactive / disabled elements. |

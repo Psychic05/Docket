@@ -33,11 +33,11 @@ description: >-
 |---|---|---|---|---|
 | **`Signup-Login`** | `622:10644` (`Type=Default` `623:10645`) | **`360 × 572`** | `.signup-login-item` (`664:8154`, `320px`) | Navbar Sign Up / Log In, or any Guest gated action (`Write a Review`, `Add Product`, `Add Variant`, `Report`, `Reply`). |
 | **`Onboarding`** | `675:14334` | **`420 × 510`** | `.onboarding-item` (`675:14309`, `380×470`) | Post-signup calibration or Profile tier quiz. |
-| **`Add product`** | `701:8195` | **`520 × 564`** | `.add-product items` (`701:8128`, `480×524`) | Search empty/not-found state or Navbar `+ Add Product`. |
-| **`Write Review`** *(Figma: `Review`)* | `706:11534` | **`520 × 604`** | `.review-items` (`704:1961`, `480×564`) | Product Page → `Write a Review` (next to Verified Owner Reviews). |
-| **`Add Variant`** | `710:1733` | **`520 × 564`** | `.add-variant-items` (`480×524`) | Product Page → `+ Add Variant` next to variant selector. |
-| **`Report Product`** | `710:1881` | **`440 × 564`** | `.report-product-items` (`400×524`) | Product Page → `Report` in Specs section. |
-| **`Report Review`** | `710:1977` | **`440 × 456`** | `.report-review-items` (`400×416`) | Review Card → `Report` action. |
+| **`Add product`** | `701:8195` | **`520 × 640`** | `.add-product items` (`701:8128`, `480×600`) | Search empty/not-found state or Navbar `+ Add Product`. |
+| **`Write Review`** *(Figma: `Review`)* | `706:11534` | **`520 × 760`** | `.review-items` (`704:1961`, `480×720`) | Product Page → `Write a Review` (next to Verified Owner Reviews). |
+| **`Add Variant`** | `712:14020` | **`520 × 660`** | `.add-variant-items` (`710:1733`, `480×620`) | Product Page → `+ Add Variant` next to variant selector. |
+| **`Report Product`** | `710:1881` | **`440 × 672`** | `.report-product-items` (`400×632`) | Product Page → `Report` in Specs section. |
+| **`Report Review`** | `712:13977` | **`440 × 480`** | `.report-review-items` (`710:1977`, `400×440`) | Review Card → `Report` action. |
 | **`Reply`** | `710:2039` | **`520 × 456`** | `.reply-items` (`480×416`) | Review Card → `Reply` Outline button. |
 
 ---
@@ -54,14 +54,14 @@ description: >-
 - **Steps (`7`, uniform `380×470`, `60px` outer gap, `44px` content gap, `12px` header/actions gap):** `Type=01 · Q1 — First Instinct` (`675:14302`), `Type=02A · Q2A — Quick DIY` (`675:14305`), `Type=02B · Q2B — Tools Owned` (`675:14303`), `Type=03B · Q3B — Past Repairs` (`675:14304`), `Type=Result-1` (`675:14308`), `Type=Result-2` (`675:14307`), `Type=Result-3` (`675:14306`).
 - **Info Card usage:** Result steps use `Info Card` (`Type=Info`, `Tone=Info`, `Pill#819:9` showing `Tier 1 · Casual` / `Tier 2 · DIYer` / `Tier 3 · Pro`) to display unlocked tier capabilities.
 
-### 3.3 `Add product` (`701:8195`, `520×564`) & `.add-product items` (`701:8128`)
+### 3.3 `Add product` (`701:8195`, `520×640`) & `.add-product items` (`701:8128`)
 - **Code:** `design-system/components/custom/AddProduct.tsx` (`flow="add-product"`).
-- **Steps (`3`, `480×524`):** `Type=Specs` (`701:8125`), `Type=Preview` (`701:8126`), `Type=Success` (`701:8127`).
+- **Steps (`3`, `480×600`):** `Type=Specs` (`701:8125`), `Type=Preview` (`701:8126`), `Type=Success` (`701:8127`).
 - **Info Card usage:** Duplicate product alert (`Tone=Info`), listing preview card (`Tone=Default`), and created confirmation (`Tone=Success`).
 
-### 3.4 `Write Review` (`706:11534`, `520×604`) & `.review-items` (`704:1961`)
+### 3.4 `Write Review` (`706:11534`, `520×760`) & `.review-items` (`704:1961`)
 - **Code:** `design-system/components/custom/ReviewFlow.tsx` (`flow="review"`).
-- **Steps (`7`, `480×564`):**
+- **Steps (`7`, `480×720`):**
   1. `Type=Variant` (`704:1669`) — Select exact SKU owned + ownership duration.
   2. `Type=Metrics` (`704:1723`) — Rate the 4 core metrics using `.metric-item` + `− / +` `Button Group` steppers (minus left, plus right).
   3. `Type=Claimed vs Reality` (`704:1796`) — 1-click `Button Group` with exact option order: **`Worse` | `Matches` | `Better`** (`Matches` in the middle) + optional context `Field`.
@@ -70,17 +70,17 @@ description: >-
   6. `Type=Preview` (`704:1909`) — Uses `Info Card` (`Tone=Default`) for summary preview.
   7. `Type=Submit` (`704:1938`) — Uses `Info Card` (`Tone=Success`) for published confirmation.
 
-### 3.5 `Add Variant` (`710:1733`, `520×564`)
+### 3.5 `Add Variant` (`712:14020`, `520×660`) & `.add-variant-items` (`710:1733`)
 - **Code:** `design-system/components/custom/AddVariant.tsx` (`flow="add-variant"`).
-- **Steps (`4`, `480×524`):** `Type=Define SKU`, `Type=Variant Specs`, `Type=Preview`, `Type=Success`.
+- **Steps (`4`, `480×620`):** `Type=Define SKU` (`Info Card` `Tone=Default`, no pill), `Type=Variant Specs`, `Type=Preview` (`Info Card` `Tone=Default`, price pill), `Type=Success` (`Info Card` `Tone=Success`, `"Published"` pill).
 
-### 3.6 `Report Product` (`710:1881`, `440×564`)
+### 3.6 `Report Product` (`710:1881`, `440×672`)
 - **Code:** `design-system/components/custom/ReportProduct.tsx` (`flow="report-product"`).
-- **Steps (`3`, `400×524`):** `Type=Select Issue`, `Type=Evidence`, `Type=Submitted` (uses `Info Card` `Tone=Warning` for `Under Review` status).
+- **Steps (`3`, `400×632`):** `Type=Select Issue`, `Type=Evidence`, `Type=Submitted` (uses `Info Card` `Tone=Warning` + `"Under Review"` pill).
 
-### 3.7 `Report Review` (`710:1977`, `440×456`)
+### 3.7 `Report Review` (`712:13977`, `440×480`) & `.report-review-items` (`710:1977`)
 - **Code:** `design-system/components/custom/ReportReview.tsx` (`flow="report-review"`).
-- **Steps (`3`, `400×416`):** `Type=Reason`, `Type=Context`, `Type=Submitted`.
+- **Steps (`3`, `400×440`):** `Type=Reason` (uses `Info Card` `Tone=Default` for quoted review snippet), `Type=Context`, `Type=Submitted` (uses `Info Card` `Tone=Warning` + `"Under Review"` pill).
 
 ### 3.8 `Reply` (`710:2039`, `520×456`)
 - **Code:** `design-system/components/custom/ReplyFlow.tsx` (`flow="reply"`).
@@ -91,6 +91,6 @@ description: >-
 ## 4. Quick Decision Guide for AI Agents
 
 - **Guest clicks any write/report/reply CTA?** → Launch **`Signup-Login`** (`360×572`) first, then continue the intended flow.
-- **Need to collect a multi-step firsthand owner review?** → Use **`Write Review`** (`520×604`), keeping `− / +` stepper order on Metrics and `Worse | Matches | Better` on Claimed vs. Reality.
+- **Need to collect a multi-step firsthand owner review?** → Use **`Write Review`** (`520×760`), keeping `− / +` stepper order on Metrics and `Worse | Matches | Better` on Claimed vs. Reality.
 - **Need to show status, duplicate warning, or preview inside any flow step?** → Use **`Info Card`** (`Type=Info`) in the appropriate semantic tone (`Default | Info | Success | Warning | Error`).
 - **Need to change dialog steps?** → Swap the inner `.item` variant **only**; never resize the outer `DialogShell`.

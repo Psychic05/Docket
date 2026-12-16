@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import { Product, ProductReview, ScreenRoute, TIER_META, UserProfile } from '@docket/types/docket';
 import {
-  AvatarLabel,
-  Badge,
   Button,
   ButtonGroup,
   EmptyState,
   Input,
   ProductCard,
-  ProgressBar,
+  ProfileInfo,
   TabBar,
-  Tag,
 } from '@docket/components';
 import './Screens.css';
 
@@ -43,85 +40,38 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 }) => {
   const [tab, setTab] = useState<'reviews' | 'saved' | 'comparisons' | 'settings'>('reviews');
   const [sortMode, setSortMode] = useState<'recent' | 'helpful'>('recent');
-  const [catFilter, setCatFilter] = useState<string | null>(null);
   const [editName, setEditName] = useState(user.name);
   const [editHandle, setEditHandle] = useState(user.handle);
 
   const myReviews = reviews.filter(r => r.handle === user.handle);
   const reviewedProducts = products.filter(p =>
     myReviews.some(r => r.productId === p.id) || (myReviews.length === 0 && ['framework-13', 'thinkpad-x1-g12', 'sony-wh1000xm5'].includes(p.id))
-  ).filter(p => !catFilter || p.category === catFilter);
+  );
 
   const bookmarkedProducts = products.filter(p => user.bookmarkedIds.includes(p.id));
 
   return (
-    <div className="page-container dk-profile-layout">
-      {/* Left Rail: 3 Stacked White Cards matching v5 Figma */}
-      <aside style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        {/* Card 1: Profile Summary */}
-        <div className="dk-section" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <AvatarLabel
-            name={user.name}
-            subtitle={`${user.handle} · San Jose, CA`}
-            initials={user.name.slice(0, 2).toUpperCase()}
-          />
+    <div className="page-container" style={{ paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 24 }}>
+      {/* Top Profile Info Card (Row variant — Figma 824:18653) */}
+      <ProfileInfo
+        type="row"
+        handle={user.handle}
+        caption={`${user.name} · San Jose, CA`}
+        initials={user.name.slice(0, 2).toUpperCase()}
+        tier="same"
+        tierLabel={user.tier ? TIER_META[user.tier].short : 'Tier Uncalibrated'}
+        stats={[
+          { label: 'Verified Reviews', value: String(Math.max(3, myReviews.length)) },
+          { label: 'Helpful Votes', value: '412 (Top 5%)' },
+          { label: 'Owned Products', value: `${reviewedProducts.length} tracked` },
+          { label: 'Avg. Ownership', value: '2.1 years' },
+        ]}
+        onSettings={() => setTab('settings')}
+        onFlag={onStartOnboarding}
+        onLogOut={onLogOut}
+      />
 
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            <Badge tone="success">Verified Owner</Badge>
-            <Badge>{user.tier ? TIER_META[user.tier].short : 'Tier Uncalibrated'}</Badge>
-          </div>
-
-          <p className="t-body-sm" style={{ color: 'var(--text-body)' }}>
-            Long-term hardware owner tracking hinge wear, battery decay, and repairability across laptops, audio, and kitchen gear.
-          </p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <Button variant="fill" fullWidth onClick={() => onNavigate({ name: 'product', productId: products[0].id })}>
-              Write a review
-            </Button>
-            <Button variant="outline" fullWidth onClick={() => setTab('settings')}>
-              Edit profile
-            </Button>
-          </div>
-        </div>
-
-        {/* Card 2: Reviewer Standing */}
-        <div className="dk-section" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h2 className="t-h6">Reviewer Standing</h2>
-          {[
-            ['Verified Reviews', String(Math.max(3, myReviews.length))],
-            ['Helpful Votes', '412 (Top 5%)'],
-            ['Owned Products', `${reviewedProducts.length} tracked`],
-            ['Avg. Ownership', '2.1 years'],
-          ].map(([k, v]) => (
-            <div key={k} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-              <span style={{ color: 'var(--text-caption)' }}>{k}</span>
-              <span style={{ color: 'var(--text-heading)', fontWeight: 500 }}>{v}</span>
-            </div>
-          ))}
-          <div style={{ marginTop: 4 }}>
-            <ProgressBar label={user.tier ? `Tier ${user.tier} Calibrated · 72%` : 'Onboarding · 0%'} percent={user.tier ? 72 : 10} />
-          </div>
-          <Button variant="transparent" onClick={onStartOnboarding} style={{ alignSelf: 'flex-start' }}>
-            {user.tier ? 'Retake Onboarding Quiz' : 'Start Onboarding Quiz'}
-          </Button>
-        </div>
-
-        {/* Card 3: Filter by Category */}
-        <div className="dk-section" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h2 className="t-h6">Filter by Category</h2>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {['Laptops', 'Audio', 'Kitchen', 'Home'].map(cat => (
-              <Tag key={cat} label={cat} selected={catFilter === cat} onClick={() => setCatFilter(catFilter === cat ? null : cat)} />
-            ))}
-          </div>
-          <Button variant="transparent" onClick={onLogOut} style={{ alignSelf: 'flex-start', color: 'var(--text-error)' }}>
-            Log Out
-          </Button>
-        </div>
-      </aside>
-
-      {/* Right Main Area */}
+      {/* Full-Width Main Content */}
       <section style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <TabBar
@@ -150,7 +100,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         {tab === 'reviews' && (
           <>
             <h2 className="t-h5">Your Reviews</h2>
-            <div className="dk-grid-3">
+            <div className="dk-grid-4">
               {reviewedProducts.map(p => (
                 <ProductCard
                   key={p.id}
@@ -191,7 +141,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               action={<Button variant="outline" onClick={() => onNavigate({ name: 'home' })}>Browse Products</Button>}
             />
           ) : (
-            <div className="dk-grid-3">
+            <div className="dk-grid-4">
               {bookmarkedProducts.map(p => (
                 <ProductCard
                   key={p.id}
@@ -236,7 +186,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <h2 className="t-h6">Edit Profile & Account Settings</h2>
             <Input label="Display name" value={editName} onChange={setEditName} />
             <Input label="Username handle" value={editHandle} onChange={setEditHandle} />
-            <div>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <Button
                 variant="fill"
                 onClick={() => {
@@ -248,6 +198,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 }}
               >
                 Save Changes
+              </Button>
+              <Button variant="outline" onClick={onStartOnboarding}>
+                {user.tier ? 'Retake Tier Quiz' : 'Start Tier Quiz'}
               </Button>
             </div>
           </div>

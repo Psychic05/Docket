@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product, ProductVariant } from '../../types/docket';
-import { Button, DialogShell, Input, ProgressBar, TextArea } from '../ui';
+import { Button, CheckboxLabel, DialogShell, InfoCard, Input, ProgressBar, TextArea } from '../ui';
 
 export interface AddVariantProps {
   product: Product;
@@ -9,37 +9,53 @@ export interface AddVariantProps {
 }
 
 export const AddVariant: React.FC<AddVariantProps> = ({ product, onClose, onAddVariant }) => {
-  const [step, setStep] = useState<'sku' | 'specs' | 'done'>('sku');
+  const [step, setStep] = useState<'sku' | 'specs' | 'preview' | 'done'>('sku');
   const [name, setName] = useState('');
   const [sku, setSku] = useState('');
   const [price, setPrice] = useState(String(product.price));
   const [notes, setNotes] = useState('');
+  const [confirmed, setConfirmed] = useState(true);
+
+  const resolvedName = name.trim() || '32GB RAM · 1TB SSD (Space Black)';
+  const resolvedSku = sku.trim() || 'SKU-2026';
+  const resolvedPrice = parseInt(price.replace(/[^0-9]/g, ''), 10) || product.price;
 
   const handleSave = () => {
     onAddVariant({
       id: 'var-' + Date.now(),
-      name: name.trim() || '32GB / 1TB Edition',
-      sku: sku.trim() || 'SKU-2026',
-      price: parseInt(price.replace(/[^0-9]/g, ''), 10) || product.price,
+      name: resolvedName,
+      sku: resolvedSku,
+      price: resolvedPrice,
       notes: notes.trim() || undefined,
     });
     setStep('done');
   };
 
+  const progressMap = {
+    sku: { label: 'Step 1 of 3 · 33%', pct: 33 },
+    specs: { label: 'Step 2 of 3 · 66%', pct: 66 },
+    preview: { label: 'Step 3 of 3 · 100%', pct: 100 },
+    done: { label: 'Complete · 100%', pct: 100 },
+  };
+
   return (
     <DialogShell flow="add-variant" onClose={onClose}>
-      <ProgressBar
-        label={step === 'sku' ? 'Step 1 of 2 · 50%' : step === 'specs' ? 'Step 2 of 2 · 90%' : 'Complete · 100%'}
-        percent={step === 'sku' ? 50 : 100}
-      />
+      <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
       {step === 'sku' && (
         <>
           <div>
             <h2 className="t-h6">Add a product variant</h2>
             <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Parent details for {product.name} are inherited automatically.
+              Define the missing manufacturer SKU under this product.
             </p>
           </div>
+          <InfoCard
+            inline
+            type="info"
+            tone="default"
+            title={product.name}
+            message="Brand, category & baseline specs inherited automatically."
+          />
           <Input label="Variant name" value={name} onChange={setName} placeholder="e.g. 32GB RAM · 1TB SSD (Matte)" />
           <Input label="Model / SKU code" value={sku} onChange={setSku} placeholder="e.g. 21KC0099US" />
           <div className="dk-dialog__actions">
@@ -55,20 +71,53 @@ export const AddVariant: React.FC<AddVariantProps> = ({ product, onClose, onAddV
               Only list what differs from the base model.
             </p>
           </div>
-          <Input label="Launch price (USD)" value={price} onChange={setPrice} placeholder="1499" />
-          <TextArea label="Key differences" value={notes} onChange={setNotes} placeholder="Higher RAM, regional keyboard, matte display..." />
+          <Input label="Launch price (MSRP)" value={price} onChange={setPrice} placeholder="1499" />
+          <TextArea label="Differences from base model" value={notes} onChange={setNotes} placeholder="Higher RAM/SSD, regional keyboard, matte display..." />
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('sku')}>Back</Button>
-            <Button variant="fill" onClick={handleSave}>Publish Variant</Button>
+            <Button variant="fill" onClick={() => setStep('preview')}>Preview Variant</Button>
+          </div>
+        </>
+      )}
+      {step === 'preview' && (
+        <>
+          <div>
+            <h2 className="t-h6">Preview variant</h2>
+            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
+              Confirm the SKU details before publishing under {product.name}.
+            </p>
+          </div>
+          <InfoCard
+            inline
+            type="info"
+            tone="default"
+            title={resolvedName}
+            pillLabel={`$${resolvedPrice.toLocaleString()}`}
+            message={`Parent: ${product.name} · SKU: ${resolvedSku}${notes.trim() ? ` · ${notes.trim()}` : ''}`}
+          />
+          <CheckboxLabel
+            checked={confirmed}
+            onChange={setConfirmed}
+            label="I confirm this variant is an official manufacturer SKU"
+          />
+          <div className="dk-dialog__actions">
+            <Button variant="outline" onClick={() => setStep('specs')}>Back</Button>
+            <Button variant="fill" disabled={!confirmed} onClick={handleSave}>Publish Variant</Button>
           </div>
         </>
       )}
       {step === 'done' && (
         <>
           <h2 className="t-h5">Variant added</h2>
-          <p className="t-body-sm" style={{ color: 'var(--text-caption)' }}>
-            The new SKU is now selectable on {product.name}.
-          </p>
+          <InfoCard
+            inline
+            type="info"
+            tone="success"
+            title={resolvedName}
+            pillLabel="Published"
+            pillTone="success"
+            message={`Added under ${product.name} (${resolvedSku}).`}
+          />
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={onClose}>Done</Button>
           </div>

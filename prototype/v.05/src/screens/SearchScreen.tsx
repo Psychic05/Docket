@@ -181,7 +181,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
             />
           ) : (
             <>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="dk-list-stack">
                 {filtered.map(p => (
                   <ProductCard
                     key={p.id}
