@@ -80,9 +80,9 @@ svg.lucide {
 }
 .dk-btn--outline:hover:not(:disabled),
 .dk-btn--outline.is-hover:not(:disabled) {
-  background: var(--surface-action-hover-light); /* #A5B8EF */
+  background: var(--surface-action-hover);
   border-color: var(--border-action-hover);
-  color: var(--text-action-hover);
+  color: var(--text-on-action-hover);
 }
 .dk-btn--outline:focus-visible,
 .dk-btn--outline.is-focus {
@@ -104,7 +104,45 @@ svg.lucide {
 }
 .dk-btn--outline:disabled,
 .dk-btn--outline.is-disabled {
-  background: var(--surface-disabled);
+  background: transparent;
+  border-color: var(--border-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* Outline-Secondary (Figma: 774:10152 — transparent + border/default, subtle secondary hover) */
+.dk-btn--outline-secondary {
+  background: transparent;
+  border-color: var(--border-default);
+  color: var(--text-body);
+}
+.dk-btn--outline-secondary:hover:not(:disabled),
+.dk-btn--outline-secondary.is-hover:not(:disabled) {
+  background: var(--surface-default-secondary);
+  border-color: var(--border-default);
+  color: var(--text-body);
+}
+.dk-btn--outline-secondary:focus-visible,
+.dk-btn--outline-secondary.is-focus {
+  outline: none;
+}
+.dk-btn--outline-secondary:focus-visible::after,
+.dk-btn--outline-secondary.is-focus::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: var(--border-width-md) solid var(--border-focus);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.dk-btn--outline-secondary.is-active {
+  background: transparent;
+  border-color: var(--border-active);
+  color: var(--text-active);
+}
+.dk-btn--outline-secondary:disabled,
+.dk-btn--outline-secondary.is-disabled {
+  background: transparent;
   border-color: var(--border-disabled);
   color: var(--text-disabled);
   cursor: not-allowed;
@@ -239,9 +277,9 @@ svg.lucide {
 }
 .dk-icon-btn--outline:hover:not(:disabled),
 .dk-icon-btn--outline.is-hover:not(:disabled) {
-  background: var(--surface-action-hover-light);
+  background: var(--surface-action-hover);
   border-color: var(--border-action-hover);
-  color: var(--icon-action-hover);
+  color: var(--icon-on-action-hover);
 }
 .dk-icon-btn--outline:focus-visible,
 .dk-icon-btn--outline.is-focus {
@@ -271,8 +309,12 @@ svg.lucide {
 }
 .dk-icon-btn--transparent:hover:not(:disabled),
 .dk-icon-btn--transparent.is-hover:not(:disabled) {
-  background: var(--surface-action-hover-light);
+  background: transparent;
   color: var(--icon-action-hover);
+}
+.dk-icon-btn--transparent:hover:not(:disabled) svg.lucide,
+.dk-icon-btn--transparent.is-hover:not(:disabled) svg.lucide {
+  fill: currentColor;
 }
 .dk-icon-btn--transparent:focus-visible,
 .dk-icon-btn--transparent.is-focus {
@@ -294,7 +336,7 @@ svg.lucide {
 }
 .dk-icon-btn--secondary:hover:not(:disabled),
 .dk-icon-btn--secondary.is-hover:not(:disabled) {
-  background: var(--surface-action-hover-light);
+  background: transparent;
   color: var(--icon-action-hover);
 }
 .dk-icon-btn--secondary:focus-visible,
@@ -329,7 +371,7 @@ svg.lucide {
 }
 .dk-icon-btn--secondary-outline:disabled,
 .dk-icon-btn--secondary-outline.is-disabled {
-  background: var(--surface-disabled);
+  background: transparent;
   border-color: var(--border-disabled);
   color: var(--icon-disabled);
   cursor: not-allowed;
@@ -341,13 +383,29 @@ svg.lucide {
   pointer-events: none;
 }
 
+/* Active states per IconButton variant (Figma: 798:10599..10607 — filled icon/active) */
 .dk-icon-btn--active {
-  background: var(--surface-active);
-  border-color: var(--border-active);
   color: var(--icon-active);
 }
 .dk-icon-btn--active svg.lucide {
   fill: currentColor;
+}
+.dk-icon-btn--fill.dk-icon-btn--active {
+  background: var(--surface-active);
+  border-color: var(--surface-active); /* border/active-fill */
+}
+.dk-icon-btn--outline.dk-icon-btn--active {
+  background: var(--surface-default-primary);
+  border-color: var(--border-active);
+}
+.dk-icon-btn--transparent.dk-icon-btn--active,
+.dk-icon-btn--secondary.dk-icon-btn--active {
+  background: transparent;
+  border-color: transparent;
+}
+.dk-icon-btn--secondary-outline.dk-icon-btn--active {
+  background: transparent;
+  border-color: var(--border-active);
 }
 
 /* --- BUTTON GROUP (Figma: 316:6105 — Exact 36px height matching Button, Field, IconButton, Tag) --- */
@@ -724,13 +782,9 @@ svg.lucide {
   background: var(--surface-default-primary);
   border-color: var(--border-action-hover);
 }
-.dk-field-box:hover:not(.is-disabled):not(.is-error) .dk-field-box__input,
-.dk-field-box.is-hover:not(.is-disabled):not(.is-error) .dk-field-box__input,
-.dk-field-box:hover:not(.is-disabled):not(.is-error) .dk-field-box__input::placeholder,
-.dk-field-box.is-hover:not(.is-disabled):not(.is-error) .dk-field-box__input::placeholder,
 .dk-field-box:hover:not(.is-disabled):not(.is-error) .dk-field-box__icon,
 .dk-field-box.is-hover:not(.is-disabled):not(.is-error) .dk-field-box__icon {
-  color: var(--text-action-hover);
+  color: var(--icon-action-hover);
 }
 .dk-field-box.is-active:not(.is-disabled):not(.is-error),
 .dk-field-box:focus-within:not(.is-disabled):not(.is-error) {
@@ -787,7 +841,7 @@ svg.lucide {
   min-width: 0;
   border: none;
   background: transparent;
-  color: var(--text-heading);
+  color: var(--text-body);
   font-family: var(--font-body);
   font-size: var(--body-md-size);
   line-height: var(--body-md-lh);

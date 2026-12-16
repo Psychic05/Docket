@@ -8,10 +8,10 @@ import './DocketPrimitives.css';
  * matching Figma `Docket_Proto` 1:1.
  *
  * Variants:
- * - `variant`: `'fill' | 'outline' | 'transparent' | 'secondary' | 'skeleton'`
- * - `status` (optional visual override for specimen/testing): `'default' | 'hover' | 'focus' | 'disabled'`
+ * - `variant`: `'fill' | 'outline' | 'outline-secondary' | 'transparent' | 'secondary' | 'skeleton'`
+ * - `status` (optional visual override for specimen/testing): `'default' | 'hover' | 'focus' | 'active' | 'disabled'`
  */
-export type ButtonVariant = 'fill' | 'outline' | 'transparent' | 'secondary' | 'skeleton';
+export type ButtonVariant = 'fill' | 'outline' | 'outline-secondary' | 'transparent' | 'secondary' | 'skeleton';
 export type ButtonStatus = 'default' | 'hover' | 'focus' | 'active' | 'disabled';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

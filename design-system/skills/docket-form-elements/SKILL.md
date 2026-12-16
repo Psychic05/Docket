@@ -65,7 +65,7 @@ Text area (315:4789)       ──▶ wraps Label (312:2209) + .text-area-item (3
 - **Properties:** `Content#315:60` (`TEXT`, `"Label"`), `Icon#374:4` (`BOOLEAN`, `true`).
 
 ### 3.2 `Field` (`312:2381` — `COMPONENT_SET`)
-- **Usage:** Base single-line text input box (`36px` height). Use standalone only when no label is needed; otherwise use **`Input`**. Hover keeps `surface/default-primary` (`#FFFFFF`) fill with `border/action-hover` + `text/action-hover` (or `border/error` + `text/error` for Error). When clicked/selected in live UI, transitions to `Active` (`border/active` `#A5B8EF`) without an outer focus ring; outer ring (`border/focus`) is reserved for keyboard focus.
+- **Usage:** Base single-line text input box (`36px` height). Use standalone only when no label is needed; otherwise use **`Input`**. Hover keeps `surface/default-primary` (`#FFFFFF`) fill with `border/action-hover` + `icon/action-hover` while text keeps its semantic color (`text/placeholder` for empty, `text/body` for filled; `border/error` + `text/error` + `icon/error` for Error). When clicked/selected in live UI, transitions to `Active` (`border/active` `#A5B8EF`) without an outer focus ring; outer ring (`border/focus`) is reserved for keyboard focus.
 - **Variants (`Status` × `Type` — 21 total):**
   - `Status`: `Default`, `Hover`, `Focus`, `Disabled`
   - `Type`: `Default` (placeholder), **`Default-Active`** (`border/active`), `Filled` (entered text), **`Filled-Active`** (`border/active`), `Error`, `Skeleton`

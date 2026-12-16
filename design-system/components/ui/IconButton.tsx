@@ -10,7 +10,7 @@ import './DocketPrimitives.css';
  *
  * Variants:
  * - `variant`: `'fill' | 'outline' | 'transparent' | 'secondary' | 'secondary-outline' | 'skeleton'`
- * - `status`: `'default' | 'hover' | 'focus' | 'disabled'`
+ * - `status`: `'default' | 'hover' | 'focus' | 'active' | 'disabled'`
  */
 export type IconButtonVariant =
   | 'fill'
@@ -19,7 +19,7 @@ export type IconButtonVariant =
   | 'secondary'
   | 'secondary-outline'
   | 'skeleton';
-export type IconButtonStatus = 'default' | 'hover' | 'focus' | 'disabled';
+export type IconButtonStatus = 'default' | 'hover' | 'focus' | 'active' | 'disabled';
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: IconButtonVariant;
@@ -37,7 +37,8 @@ export const IconButton: React.FC<IconButtonProps> = ({
   ...rest
 }) => {
   const isDisabled = disabled || status === 'disabled';
-  const statusClass = status !== 'default' ? `is-${status}` : '';
+  const isActive = active || status === 'active';
+  const statusClass = status !== 'default' && status !== 'active' ? `is-${status}` : '';
 
   if (variant === 'skeleton') {
     return <span className={`dk-icon-btn dk-icon-btn--skeleton ${className}`} aria-hidden="true" />;
@@ -46,7 +47,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
   return (
     <button
       disabled={isDisabled}
-      className={`dk-icon-btn dk-icon-btn--${variant} ${statusClass} ${active ? 'dk-icon-btn--active' : ''} ${className}`.trim()}
+      className={`dk-icon-btn dk-icon-btn--${variant} ${statusClass} ${isActive ? 'dk-icon-btn--active' : ''} ${className}`.trim()}
       {...rest}
     >
       {children}

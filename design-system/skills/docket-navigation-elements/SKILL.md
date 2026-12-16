@@ -64,9 +64,9 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **Usage:** Main interactive CTA when a text label is needed (`36px` single canonical height; `Outline` default fill is transparent). Icons are optional.
   - **Do:** Use at most **1 Primary (`Type=Fill`) CTA per section**; use `Secondary`, `Outline`, and `Transparent` for lower-priority actions. Use direct Verb + Noun labels.
   - **Don't:** Place two Primary (`Type=Fill`) buttons side-by-side or add drop shadows.
-- **Variants (`Status` × `Type` — `20+` total):**
-  - `Status`: `Default`, `Hover`, `Focus`, **`Active`** *(Fill: `surface/active` + `border/active` + `text/active`; Outline: transparent + `border/active` + `text/active`; Transparent/Secondary: transparent + `text/active`)*, `Disabled`
-  - `Type`: `Fill` (primary CTA, default), `Outline` (secondary action), `Transparent` (tertiary action), **`Secondary`** (secondary surface CTA), `Skeleton`.
+- **Variants (`Status` × `Type` — `26` total):**
+  - `Status`: `Default`, `Hover` *(`Outline` hovers to solid `surface/action-hover` + `text/on-action-hover`; `Outline-Secondary` hovers to `surface/default-secondary`)*, `Focus`, **`Active`** *(Fill: `surface/active` + `border/active` + `text/active`; Outline & Outline-Secondary: transparent + `border/active` + `text/active`; Transparent & Secondary: transparent + `text/active`)*, `Disabled` *(`Outline` & `Outline-Secondary` stay transparent with `border/disabled`)*
+  - `Type`: `Fill` (primary CTA, default), `Outline` (secondary action), **`Outline-Secondary`** (neutral bordered CTA), `Transparent` (tertiary action), `Secondary` (borderless neutral CTA), `Skeleton`.
 - **Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`), `Icon Right#311:7` (`BOOLEAN`, `true`), `↪ Icon Right#311:9` (`INSTANCE_SWAP`).
 
 ### 3.2 `Button Group` (`316:6105`) & `.button-group-item` (`316:5911`)
@@ -78,8 +78,10 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **`.button-group-item` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon#311:6` (`BOOLEAN`, `true`), `↪ Icon#311:8` (`INSTANCE_SWAP`).
 
 ### 3.3 `Icon Button` (`311:2065` — `COMPONENT_SET`)
-- **Usage:** Interactive CTA when no text label is needed and the icon is the main signifier.
-- **Variants (`12`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Fill`, `Outline`, `Transparent`.
+- **Usage:** Interactive CTA when no text label is needed and the icon is the main signifier (`36×36px`). Active states use filled icons (`icon/active`).
+- **Variants (`Status` × `Type` — `26` total):**
+  - `Status`: `Default`, `Hover` *(`Outline` hovers to solid `surface/action-hover` + `icon/on-action-hover`; `Transparent` hovers borderless with filled `icon/action-hover`; `Secondary` hovers borderless with `icon/action-hover`)*, `Focus`, **`Active`** *(filled `icon/active`: `Fill` uses `surface/active`; `Outline` uses `surface/default-primary` + `border/active`; `Transparent` & `Secondary` stay transparent; `Secondary-Outline` uses transparent + `border/active`)*, `Disabled`
+  - `Type`: `Fill`, `Outline`, `Transparent`, `Secondary`, `Secondary-Outline`, `Skeleton`.
 - **Properties:** `Icon#311:8` (`INSTANCE_SWAP`).
 
 ### 3.4 `Link` (`313:3875` — `COMPONENT_SET`)

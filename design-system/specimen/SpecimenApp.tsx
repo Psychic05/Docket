@@ -576,7 +576,7 @@ export const SpecimenApp: React.FC = () => {
                 <div className="spec-matrix-head spec-matrix-head--6">
                   <span /><span>Default</span><span>Hover</span><span>Focus</span><span>Active</span><span>Disabled</span><span>Skeleton</span>
                 </div>
-                {(['fill', 'outline', 'transparent', 'secondary'] as const).map((variant, idx) => (
+                {(['fill', 'outline', 'outline-secondary', 'transparent', 'secondary'] as const).map((variant, idx) => (
                   <div key={variant} className="spec-matrix-row spec-matrix-row--6">
                     <span className="spec-matrix-label" style={{ textTransform: 'capitalize' }}>{variant}</span>
                     <Button variant={variant} iconLeft={<Smile size={18} />} iconRight={<Smile size={18} />}>Button</Button>
@@ -596,15 +596,16 @@ export const SpecimenApp: React.FC = () => {
                 <span className="spec-section__id">311:2065</span>
               </div>
               <div className="spec-stage">
-                <div className="spec-matrix-head">
-                  <span /><span>Default</span><span>Hover</span><span>Focus</span><span>Disabled</span><span>Skeleton</span>
+                <div className="spec-matrix-head spec-matrix-head--6">
+                  <span /><span>Default</span><span>Hover</span><span>Focus</span><span>Active</span><span>Disabled</span><span>Skeleton</span>
                 </div>
                 {(['fill', 'outline', 'transparent', 'secondary', 'secondary-outline'] as const).map((variant, idx) => (
-                  <div key={variant} className="spec-matrix-row">
+                  <div key={variant} className="spec-matrix-row spec-matrix-row--6">
                     <span className="spec-matrix-label">{variant}</span>
                     <IconButton variant={variant} aria-label="Sample"><Smile size={20} /></IconButton>
                     <IconButton variant={variant} status="hover" aria-label="Sample"><Smile size={20} /></IconButton>
                     <IconButton variant={variant} status="focus" aria-label="Sample"><Smile size={20} /></IconButton>
+                    <IconButton variant={variant} status="active" aria-label="Sample"><Smile size={20} /></IconButton>
                     <IconButton variant={variant} status="disabled" aria-label="Sample"><Smile size={20} /></IconButton>
                     {idx === 0 ? <IconButton variant="skeleton" aria-label="Loading" /> : <span />}
                   </div>
