@@ -106,8 +106,8 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - **Do:** Always use the built-in `Navbar` variants as designed.
   - **Don't:** Detach or invent ad-hoc navigation bars or custom icons.
 - **`Navbar` Variants (`5` — all `60px` height):**
-  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | compact Search | Compare, Sign Up, Log In.
-  - `Type=Default, Status=Logged In` (`430:2217`) — Standard pages with Menu + Docket | compact Search | Compare + User `Icon Button`.
+  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare, Sign Up, Log In.
+  - `Type=Default, Status=Logged In` (`430:2217`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare + User `Icon Button`.
   - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding header: Docket wordmark | `Exit to Home` transparent `Button`.
   - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | Compare, Sign Up, Log In.
   - `Type=Home, Status=Logged In` (`627:5685`) — Authenticated Home landing (no inline search bar): Menu + Docket | Compare + User `Icon Button`.
@@ -121,7 +121,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - `Page 1#575:11`, `Page 2#575:12`, `Page 3#575:13`, `Dots#575:14`, `Last Page#575:15` (all `BOOLEAN`, default `true`)
 
 ### 3.9 `Footer` (`581:5309` — `COMPONENT`)
-- **Usage:** Standard bottom page footer across Docket screens. No exposed outer properties (`{}`).
+- **Usage:** Standard bottom page footer across Docket screens (`48px 80px 32px` padding, `2px` top border, `H5` wordmark, `PRODUCT` and `CATEGORIES` columns composed of atomic `Link` instances, and `© 2026 Docket.`). No exposed outer properties (`{}`).
 
 ---
 

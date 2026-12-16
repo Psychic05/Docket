@@ -129,7 +129,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
           <div>
             <h2 className="t-h6">Rate the 4 core metrics</h2>
             <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Score based on real ownership — use + / − to adjust each rating.
+              Score based on real ownership — use − / + to adjust each rating.
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -159,11 +159,11 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                   <div className="t-h6" style={{ fontWeight: 500 }}>{scores[key]}/10</div>
                 </div>
                 <div className="dk-btn-group">
-                  <button type="button" className="dk-btn-group__item" aria-label={`Increase ${label}`} onClick={() => adjustScore(key, 1)}>
-                    <Plus size={14} />
-                  </button>
                   <button type="button" className="dk-btn-group__item" aria-label={`Decrease ${label}`} onClick={() => adjustScore(key, -1)}>
                     <Minus size={14} />
+                  </button>
+                  <button type="button" className="dk-btn-group__item" aria-label={`Increase ${label}`} onClick={() => adjustScore(key, 1)}>
+                    <Plus size={14} />
                   </button>
                 </div>
               </div>
@@ -209,9 +209,9 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                     value={cur.verdict}
                     onChange={val => setVerdicts(prev => ({ ...prev, [sp.id]: { ...cur, verdict: val as SpecVerdict } }))}
                     options={[
-                      { value: 'Overstated', label: 'Overstated' },
+                      { value: 'Overstated', label: 'Worse' },
                       { value: 'Matches', label: 'Matches' },
-                      { value: 'Exceeds', label: 'Exceeds' },
+                      { value: 'Exceeds', label: 'Better' },
                     ]}
                   />
                   <Field

@@ -36,6 +36,15 @@
   align-items: center;
   justify-content: center;
 }
+.dk-nav__search-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md); /* 12px */
+}
+.dk-nav__category {
+  width: 180px;
+  flex-shrink: 0;
+}
 .dk-nav__brand {
   display: inline-flex;
   align-items: center;
@@ -58,7 +67,7 @@
   border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner = 4px outer */
   padding: 6px var(--space-md); /* 6px 12px */
   height: 36px;
-  width: 120px;
+  width: 200px;
   background: var(--surface-default-primary);
   transition: width 0.15s ease, border-color 0.15s ease;
 }

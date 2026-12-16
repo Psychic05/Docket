@@ -25,7 +25,7 @@ description: >-
 | **`Responsive`** | `VariableCollectionId:299:1653` | `Desktop` (`299:5`), `Mobile` (`304:0`) | 41 | Breakpoint-adaptive typography (`H1–H6`, `body-lg/md/sm`, `caption`) and responsive layout spacing (`Layout/lg-sm`). | **Yes** — use for all text metrics & responsive layout gaps/padding. |
 
 ```text
-COLORS:      Primitive (Indigo / Red / Amber / Green / Grey[950..25] / Foundation)
+COLORS:      Primitive (Indigo / Red / Amber / Green / Grey [950..25] / Foundation)
                  └──▶ Alias (Primary / Error / Warning / Success / Neutral[950..25] / Foundation)
                           └──▶ Semantic (surface/* | border/* | text/* | icon/*) ──▶ UI
 
@@ -49,7 +49,7 @@ Preserve exact casing, slashes, and suffixes when referencing or binding variabl
   - Color scales: Title Case group + numeric step (`Primary/500`, `Neutral/25`, `Foundation/White`).
   - `Font Family/*`, `Border Width/*`, `Border Radius/*`: Title Case group and Title Case value (`Border Radius/Xl`, `Border Width/Sm`, `Font Family/Heading`).
   - `Spacing/*`: Title Case group with **lowercase** T-shirt sizes (`Spacing/xs`, `Spacing/sm`, `Spacing/md`, `Spacing/lg`, `Spacing/xl`).
-- **`Primitive`:** Title Case group + descending step (`950` → `50`, plus `Grey/25`) or `Scale/*` (`0` → `800`).
+- **`Primitive`:** Title Case group + descending step (`950` → `25`, including `Indigo/25` `#F4F6FD`, `Red/25` `#FEF3F3`, `Green/25` `#F4FCF3`, `Amber/25` `#FDF8F3`, `Grey/25` `#F9F9F9` at `5% on #FFF`) or `Scale/*` (`0` → `800`).
   - **Exact 500-step naming quirks:** `Indigo/500 - default` (lowercase `d`), `Green/500 - Default` (capital `D`), `Grey/500 - Default` (capital `D`), `Red/500`, `Amber/500`.
 
 ---
@@ -69,9 +69,9 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | `surface/action-hover` | `Primary/600` | `#173EAD` | Hover state for actionable surfaces or CTAs. |
 | `surface/action-hover-light` | `Primary/100` | `#D2DCF7` | Secondary/light hover state for actionable surfaces or CTAs. |
 | `surface/active` | `Primary/50` | `#E8EDFB` | Used on the active element in a group of elements. |
-| `surface/success` | `Success/50` | `#E9F9E8` | Soft background to inform success / positive action. |
+| `surface/success` | `Success/25` | `#F4FCF3` | Soft background to inform success / positive action. |
 | `surface/success-secondary` | `Success/600` | `#1E9D12` | High-emphasis secondary option to inform success. |
-| `surface/error` | `Error/50` | `#FCE7E7` | Soft background to inform failure / negative action. |
+| `surface/error` | `Error/25` | `#FEF3F3` | Soft background to inform failure / negative action. |
 | `surface/error-secondary` | `Error/500` | `#E11111` | High-emphasis secondary option to inform failure / negative action. |
 | `surface/warning` | `Warning/50` | `#FBF1E6` | Soft background to inform warning / incomplete action. |
 | `surface/warning-secondary` | `Warning/400` | `#E19238` | High-emphasis secondary option to inform warning / incomplete action. |
@@ -108,7 +108,7 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables. Follow
 | `text/active` | `Primary/500` | `#1D4ED8` | Text of the active element in a group of elements. |
 | `text/success` | `Success/800` | `#0F4E09` | Text displaying a message conveying success or correctness. |
 | `text/error` | `Error/600` | `#B40E0E` | Text displaying a message conveying failure or incorrectness. |
-| `text/warning` | `Warning/600` | `#AE5F05` | Text displaying a message conveying warning or incompleteness. |
+| `text/warning` | `Warning/700` | `#824704` | Text displaying a message conveying warning or incompleteness. |
 | `text/disabled` | `Neutral/400` | `#979797` | Text within inactive / disabled elements. |
 
 ### 3.4 `icon/*` — Used **only** for icon fills/strokes (`12` tokens)

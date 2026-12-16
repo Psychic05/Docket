@@ -32,7 +32,7 @@ description: >-
 | Flow Component (Public) | Figma ID | Fixed Dialog Size | Inner `.item` Set (Internal) | Primary Trigger |
 |---|---|---|---|---|
 | **`Signup-Login`** | `622:10644` (`Type=Default` `623:10645`) | **`360 × 572`** | `.signup-login-item` (`664:8154`, `320px`) | Navbar Sign Up / Log In, or any Guest gated action (`Write a Review`, `Add Product`, `Add Variant`, `Report`, `Reply`). |
-| **`Onboarding`** | `675:14334` | **`432 × 464`** | `.onboarding-item` (`675:14309`, `392×424`) | Post-signup calibration or Profile tier quiz. |
+| **`Onboarding`** | `675:14334` | **`420 × 510`** | `.onboarding-item` (`675:14309`, `380×470`) | Post-signup calibration or Profile tier quiz. |
 | **`Add product`** | `701:8195` | **`520 × 564`** | `.add-product items` (`701:8128`, `480×524`) | Search empty/not-found state or Navbar `+ Add Product`. |
 | **`Write Review`** *(Figma: `Review`)* | `706:11534` | **`520 × 604`** | `.review-items` (`704:1961`, `480×564`) | Product Page → `Write a Review` (next to Verified Owner Reviews). |
 | **`Add Variant`** | `710:1733` | **`520 × 564`** | `.add-variant-items` (`480×524`) | Product Page → `+ Add Variant` next to variant selector. |
@@ -49,10 +49,10 @@ description: >-
 - **Steps (`7`):** `Type=SignUp` (`664:8148`), `Type=LogIn` (`664:8153`), `Type=Verify-Number` (`664:8149`), `Type=Verify-Email` (`664:8151`), `Type=Password` (`664:8147`), `Type=Username` (`664:8150`), `Type=Success` (`664:8152`).
 - **Deprecated (do not use):** Legacy `520×900` full-page Onboarding auth variants (`622:10642`, `622:10643`, `623:11326`).
 
-### 3.2 `Onboarding` (`675:14334`, `432×464`) & `.onboarding-item` (`675:14309`)
+### 3.2 `Onboarding` (`675:14334`, `420×510`) & `.onboarding-item` (`675:14309`)
 - **Code:** `design-system/components/custom/Onboarding.tsx` (`flow="onboarding"`).
-- **Steps (`7`, `392×424`):** `Type=01 · Q1 — First Instinct` (`675:14302`), `Type=02A · Q2A — Quick DIY` (`675:14305`), `Type=02B · Q2B — Tools Owned` (`675:14303`), `Type=03B · Q3B — Past Repairs` (`675:14304`), `Type=Result-1` (`675:14308`), `Type=Result-2` (`675:14307`), `Type=Result-3` (`675:14306`).
-- **Info Card usage:** Result steps use `Info Card` (`Type=Info`, `Tone=Info`) to display unlocked tier capabilities.
+- **Steps (`7`, uniform `380×470`, `60px` outer gap, `44px` content gap, `12px` header/actions gap):** `Type=01 · Q1 — First Instinct` (`675:14302`), `Type=02A · Q2A — Quick DIY` (`675:14305`), `Type=02B · Q2B — Tools Owned` (`675:14303`), `Type=03B · Q3B — Past Repairs` (`675:14304`), `Type=Result-1` (`675:14308`), `Type=Result-2` (`675:14307`), `Type=Result-3` (`675:14306`).
+- **Info Card usage:** Result steps use `Info Card` (`Type=Info`, `Tone=Info`, `Pill#819:9` showing `Tier 1 · Casual` / `Tier 2 · DIYer` / `Tier 3 · Pro`) to display unlocked tier capabilities.
 
 ### 3.3 `Add product` (`701:8195`, `520×564`) & `.add-product items` (`701:8128`)
 - **Code:** `design-system/components/custom/AddProduct.tsx` (`flow="add-product"`).
@@ -63,8 +63,8 @@ description: >-
 - **Code:** `design-system/components/custom/ReviewFlow.tsx` (`flow="review"`).
 - **Steps (`7`, `480×564`):**
   1. `Type=Variant` (`704:1669`) — Select exact SKU owned + ownership duration.
-  2. `Type=Metrics` (`704:1723`) — Rate `Monetary Repair Value`, `Fix Speed`, `Repair Safety`, `Repair Simplicity` using `.metric-item` + `− / +` `Button Group` steppers.
-  3. `Type=Claimed vs Reality` (`704:1796`) — 1-click `Button Group` with exact option order: **`Overstated` | `Matches` | `Exceeds`** (`Matches` in the middle) + optional context `Field`.
+  2. `Type=Metrics` (`704:1723`) — Rate the 4 core metrics using `.metric-item` + `− / +` `Button Group` steppers (minus left, plus right).
+  3. `Type=Claimed vs Reality` (`704:1796`) — 1-click `Button Group` with exact option order: **`Worse` | `Matches` | `Better`** (`Matches` in the middle) + optional context `Field`.
   4. `Type=Written Review` (`704:1855`) — Top Pro, Top Con, and detailed `TextArea`.
   5. `Type=Photos` (`704:1878`) — Optional owner photo uploads (`Thumbnail` `status="upload"`).
   6. `Type=Preview` (`704:1909`) — Uses `Info Card` (`Tone=Default`) for summary preview.
@@ -91,6 +91,6 @@ description: >-
 ## 4. Quick Decision Guide for AI Agents
 
 - **Guest clicks any write/report/reply CTA?** → Launch **`Signup-Login`** (`360×572`) first, then continue the intended flow.
-- **Need to collect a multi-step firsthand owner review?** → Use **`Write Review`** (`520×604`), keeping `Overstated | Matches | Exceeds` in exact order on Claimed vs. Reality.
+- **Need to collect a multi-step firsthand owner review?** → Use **`Write Review`** (`520×604`), keeping `− / +` stepper order on Metrics and `Worse | Matches | Better` on Claimed vs. Reality.
 - **Need to show status, duplicate warning, or preview inside any flow step?** → Use **`Info Card`** (`Type=Info`) in the appropriate semantic tone (`Default | Info | Success | Warning | Error`).
 - **Need to change dialog steps?** → Swap the inner `.item` variant **only**; never resize the outer `DialogShell`.

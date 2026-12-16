@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Search } from 'lucide-react';
+import { LayoutGrid, List, Search } from 'lucide-react';
 import { Product, ProductReview, ScreenRoute } from '@docket/types/docket';
-import { Button, Dropdown, Field, Link, ProductCard } from '@docket/components';
+import { Button, ButtonGroup, Dropdown, EmptyState, Field, Link, ProductCard, TabBar } from '@docket/components';
 import './Screens.css';
 
 interface HomeScreenProps {
@@ -26,6 +26,15 @@ const CATEGORIES = [
   'Tools & Gear',
 ] as const;
 
+const FAMOUS_TABS = [
+  { value: 'All', label: 'All' },
+  { value: 'Laptops', label: 'Laptops' },
+  { value: 'Audio', label: 'Audio' },
+  { value: 'Smartphones', label: 'Smartphones' },
+  { value: 'Kitchen', label: 'Kitchen' },
+  { value: 'Home', label: 'Home' },
+];
+
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   products,
   reviews,
@@ -37,10 +46,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [selectedCat, setSelectedCat] = useState<string>('');
+  const [activeTab, setActiveTab] = useState<string>('All');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
-  const visibleProducts = (!selectedCat || selectedCat === 'All'
+  const activeCategory = activeTab !== 'All' ? activeTab : selectedCat;
+  const visibleProducts = (!activeCategory || activeCategory === 'All'
     ? products
-    : products.filter(p => p.category === selectedCat)
+    : products.filter(p => p.category === activeCategory)
   ).slice(0, 4);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -79,35 +91,60 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </section>
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
           <h2 className="t-h4" style={{ fontWeight: 500 }}>Trending Products</h2>
-          <Link
-            variant="action"
-            href="#browse"
-            onClick={e => {
-              e.preventDefault();
-              onNavigate({ name: 'search', query: '' });
-            }}
-          >
-            Browse all
-          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <ButtonGroup
+              value={viewMode}
+              onChange={val => setViewMode(val as 'grid' | 'list')}
+              options={[
+                { value: 'grid', label: 'Grid', icon: <LayoutGrid size={16} /> },
+                { value: 'list', label: 'List', icon: <List size={16} /> },
+              ]}
+            />
+            <Link
+              variant="action"
+              href="#browse"
+              onClick={e => {
+                e.preventDefault();
+                onNavigate({ name: 'search', query: '' });
+              }}
+            >
+              Browse all
+            </Link>
+          </div>
         </div>
 
-        <div className="dk-grid-4">
-          {visibleProducts.map(p => (
-            <ProductCard
-              key={p.id}
-              product={p}
-              format="grid"
-              isCompared={compareIds.includes(p.id)}
-              isBookmarked={bookmarkedIds.includes(p.id)}
-              reviewCount={reviews.filter(r => r.productId === p.id).length}
-              onOpen={() => onNavigate({ name: 'product', productId: p.id })}
-              onToggleCompare={() => onToggleCompare(p.id)}
-              onToggleBookmark={() => onToggleBookmark(p.id)}
-            />
-          ))}
-        </div>
+        <TabBar
+          value={activeTab}
+          onChange={setActiveTab}
+          tabs={FAMOUS_TABS}
+        />
+
+        {visibleProducts.length === 0 ? (
+          <EmptyState
+            type="compact"
+            title={`No trending ${activeCategory} yet`}
+            description="Browse the full catalog or switch to All categories."
+            action={<Button variant="outline" onClick={() => { setActiveTab('All'); setSelectedCat(''); }}>Show All</Button>}
+          />
+        ) : (
+          <div className={viewMode === 'grid' ? 'dk-grid-4' : 'dk-list-stack'}>
+            {visibleProducts.map(p => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                format={viewMode}
+                isCompared={compareIds.includes(p.id)}
+                isBookmarked={bookmarkedIds.includes(p.id)}
+                reviewCount={reviews.filter(r => r.productId === p.id).length}
+                onOpen={() => onNavigate({ name: 'product', productId: p.id })}
+                onToggleCompare={() => onToggleCompare(p.id)}
+                onToggleBookmark={() => onToggleBookmark(p.id)}
+              />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

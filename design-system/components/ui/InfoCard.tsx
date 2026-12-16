@@ -1,5 +1,6 @@
 import React from 'react';
 import { Info, X } from 'lucide-react';
+import { Badge, BadgeTone } from './Badge';
 import { Button } from './Button';
 import { IconButton } from './IconButton';
 import { Link } from './Link';
@@ -20,6 +21,9 @@ export interface InfoCardProps {
   type?: InfoCardType;
   tone?: InfoCardTone;
   title?: string;
+  /** Optional Pill Badge rendered inside `type="info"` (Figma: `Pill#819:9`). */
+  pillLabel?: string;
+  pillTone?: BadgeTone;
   message?: string | null;
   linkLabel?: string;
   onLinkClick?: () => void;
@@ -39,6 +43,8 @@ export const InfoCard: React.FC<InfoCardProps> = ({
   type = 'snackbar',
   tone = 'info',
   title,
+  pillLabel,
+  pillTone = 'default',
   message,
   linkLabel,
   onLinkClick,
@@ -62,6 +68,11 @@ export const InfoCard: React.FC<InfoCardProps> = ({
         role="note"
       >
         {title && <div className="dk-popup__title">{title}</div>}
+        {pillLabel && (
+          <div>
+            <Badge type="pill" tone={pillTone}>{pillLabel}</Badge>
+          </div>
+        )}
         {message && <p className="dk-popup__body">{message}</p>}
         {children}
       </div>

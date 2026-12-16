@@ -1003,7 +1003,7 @@ svg.lucide {
 
 /* Fixed Figma flow dialog dimensions (never jump size between steps) */
 .dk-dialog--flow-signup         { width: 360px; max-width: calc(100vw - 32px); height: 572px; }
-.dk-dialog--flow-onboarding     { width: 432px; max-width: calc(100vw - 32px); height: 464px; }
+.dk-dialog--flow-onboarding     { width: 420px; max-width: calc(100vw - 32px); height: 510px; }
 .dk-dialog--flow-add-product    { width: 520px; max-width: calc(100vw - 32px); height: 564px; }
 .dk-dialog--flow-review         { width: 520px; max-width: calc(100vw - 32px); height: 604px; }
 .dk-dialog--flow-add-variant    { width: 520px; max-width: calc(100vw - 32px); height: 564px; }
@@ -1158,10 +1158,10 @@ svg.lucide {
 .dk-popup--info {
   width: 100%;
   border-radius: calc(var(--radius-lg) + var(--border-width-md)); /* 4px inner */
-  padding: var(--space-md) var(--space-lg); /* 12px 16px */
+  padding: var(--space-md); /* 12px */
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs); /* 4px */
+  gap: var(--space-sm); /* 8px */
 }
 
 /* --- LINK (Figma: 313:3875 — Default / Action / Underlined / Act-Underlined × Default / Hover / Focus / Disabled) --- */

@@ -14,28 +14,28 @@ const PRIMITIVE_RAMPS: Array<{ name: string; steps: Array<[string, string]> }> =
   {
     name: 'Indigo (Primary)',
     steps: [
-      ['50', '#E8EDFB'], ['100', '#D2DCF7'], ['200', '#A5B8EF'], ['300', '#7795E8'], ['400', '#4A71E0'],
+      ['25', '#F4F6FD'], ['50', '#E8EDFB'], ['100', '#D2DCF7'], ['200', '#A5B8EF'], ['300', '#7795E8'], ['400', '#4A71E0'],
       ['500', '#1D4ED8'], ['600', '#173EAD'], ['700', '#112F82'], ['800', '#0C1F56'], ['900', '#06102B'], ['950', '#030816'],
     ],
   },
   {
     name: 'Green (Success)',
     steps: [
-      ['50', '#E9F9E8'], ['100', '#D3F3D1'], ['200', '#A8E7A2'], ['300', '#7CDC74'], ['400', '#51D045'],
+      ['25', '#F4FCF3'], ['50', '#E9F9E8'], ['100', '#D3F3D1'], ['200', '#A8E7A2'], ['300', '#7CDC74'], ['400', '#51D045'],
       ['500', '#25C417'], ['600', '#1E9D12'], ['700', '#16760E'], ['800', '#0F4E09'], ['900', '#072705'], ['950', '#041402'],
     ],
   },
   {
     name: 'Red (Error)',
     steps: [
-      ['50', '#FCE7E7'], ['100', '#F9CFCF'], ['200', '#F3A0A0'], ['300', '#ED7070'], ['400', '#E74141'],
+      ['25', '#FEF3F3'], ['50', '#FCE7E7'], ['100', '#F9CFCF'], ['200', '#F3A0A0'], ['300', '#ED7070'], ['400', '#E74141'],
       ['500', '#E11111'], ['600', '#B40E0E'], ['700', '#870A0A'], ['800', '#5A0707'], ['900', '#2D0303'], ['950', '#170202'],
     ],
   },
   {
     name: 'Amber (Warning)',
     steps: [
-      ['50', '#FBF1E6'], ['100', '#F7E4CD'], ['200', '#F0C99B'], ['300', '#E8AD6A'], ['400', '#E19238'],
+      ['25', '#FDF8F3'], ['50', '#FBF1E6'], ['100', '#F7E4CD'], ['200', '#F0C99B'], ['300', '#E8AD6A'], ['400', '#E19238'],
       ['500', '#D97706'], ['600', '#AE5F05'], ['700', '#824704'], ['800', '#573002'], ['900', '#2B1801'], ['950', '#160C01'],
     ],
   },
@@ -59,9 +59,9 @@ const SEMANTIC_GROUPS: Array<{ title: string; tokens: Array<[string, string, str
       ['--surface-action-hover', 'Primary/600', '#173EAD'],
       ['--surface-action-hover-light', 'Primary/100', '#D2DCF7'],
       ['--surface-active', 'Primary/50', '#E8EDFB'],
-      ['--surface-success', 'Success/50', '#E9F9E8'],
+      ['--surface-success', 'Success/25', '#F4FCF3'],
       ['--surface-success-secondary', 'Success/600', '#1E9D12'],
-      ['--surface-error', 'Error/50', '#FCE7E7'],
+      ['--surface-error', 'Error/25', '#FEF3F3'],
       ['--surface-error-secondary', 'Error/500', '#E11111'],
       ['--surface-warning', 'Warning/50', '#FBF1E6'],
       ['--surface-warning-secondary', 'Warning/400', '#E19238'],
@@ -98,7 +98,7 @@ const SEMANTIC_GROUPS: Array<{ title: string; tokens: Array<[string, string, str
       ['--text-active', 'Primary/500', '#1D4ED8'],
       ['--text-success', 'Success/800', '#0F4E09'],
       ['--text-error', 'Error/600', '#B40E0E'],
-      ['--text-warning', 'Warning/600', '#AE5F05'],
+      ['--text-warning', 'Warning/700', '#824704'],
       ['--text-disabled', 'Neutral/400', '#979797'],
     ],
   },

@@ -203,7 +203,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
               {TIER_META[tier].desc}
             </p>
           </div>
-          <InfoCard inline type="info" tone="info" title="What this unlocks on Docket">
+          <InfoCard
+            inline
+            type="info"
+            tone="info"
+            title="What this unlocks on Docket"
+            pillLabel={TIER_META[tier].short}
+          >
             {UNLOCKS[tier].map(line => (
               <span key={line} className="t-body-sm">• {line}</span>
             ))}

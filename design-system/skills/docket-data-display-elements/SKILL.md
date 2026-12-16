@@ -101,7 +101,7 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 - **Variants (`Type` × `Tone` — `10` total):**
   - `Type=Snackbar` × `Tone=Default | Info | Error | Success | Warning` (`775:10293`, `316:6191`, `774:10093`, `775:10178`, `775:10217`)
   - `Type=Info` × `Tone=Default | Info | Error | Success | Warning` (`775:10308`, `573:4796`, `774:10108`, `775:10193`, `775:10232`)
-- **Properties:** `Info Icon#573:2`, `Close Icon#573:3`, `Primary CTA#573:4`, `Secondary CTA#573:5`, `Progress Bar#573:6` (all `BOOLEAN`, default `true`).
+- **Properties:** `Info Icon#573:2`, `Close Icon#573:3`, `Primary CTA#573:4`, `Secondary CTA#573:5`, `Progress Bar#573:6`, **`Pill#819:9`** *(optional `Badge` pill rendered inside `Type=Info` between title and body)* (all `BOOLEAN`, default `true`).
 
 ### 3.6 `Table` (`434:7347` — `COMPONENT_SET`) & Sub-Components
 - **Usage:** Structured tabular data. Hide unused `.row`/`.column` and `.Cells` children inside instances rather than detaching; swap rows between `.row` `Type=Heading` (`318:122`) and `Type=Content` (`434:6572`).

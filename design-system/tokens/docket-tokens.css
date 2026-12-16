@@ -7,6 +7,7 @@
 
 :root {
   /* --- PRIMITIVE COLORS --- */
+  --indigo-25: #F4F6FD;
   --indigo-50: #E8EDFB;
   --indigo-100: #D2DCF7;
   --indigo-200: #A5B8EF;
@@ -19,6 +20,7 @@
   --indigo-900: #06102B;
   --indigo-950: #030816;
 
+  --green-25: #F4FCF3;
   --green-50: #E9F9E8;
   --green-100: #D3F3D1;
   --green-200: #A8E7A2;
@@ -31,6 +33,7 @@
   --green-900: #072705;
   --green-950: #041402;
 
+  --red-25: #FEF3F3;
   --red-50: #FCE7E7;
   --red-100: #F9CFCF;
   --red-200: #F3A0A0;
@@ -43,6 +46,7 @@
   --red-900: #2D0303;
   --red-950: #170202;
 
+  --amber-25: #FDF8F3;
   --amber-50: #FBF1E6;
   --amber-100: #F7E4CD;
   --amber-200: #F0C99B;
@@ -79,9 +83,9 @@
   --surface-action-hover: var(--indigo-600);
   --surface-action-hover-light: var(--indigo-100);
   --surface-active: var(--indigo-50);
-  --surface-success: var(--green-50);
+  --surface-success: var(--green-25);
   --surface-success-secondary: var(--green-600);
-  --surface-error: var(--red-50);
+  --surface-error: var(--red-25);
   --surface-error-secondary: var(--red-500);
   --surface-warning: var(--amber-50);
   --surface-warning-secondary: var(--amber-400);
@@ -112,7 +116,7 @@
   --text-active: var(--indigo-500);
   --text-success: var(--green-800);
   --text-error: var(--red-600);
-  --text-warning: var(--amber-600);
+  --text-warning: var(--amber-700);
   --text-disabled: var(--grey-400);
 
   /* --- SEMANTIC: ICONS (12 tokens) --- */

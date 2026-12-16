@@ -1,8 +1,20 @@
 import React, { useState } from 'react';
 import { Search, User } from 'lucide-react';
 import { ScreenRoute, UserProfile } from '../../types/docket';
-import { Button, IconButton, Menu } from '../ui';
+import { Button, Dropdown, IconButton, Menu } from '../ui';
 import './CustomComponents.css';
+
+const NAV_CATEGORIES = [
+  { value: '', label: 'All Categories' },
+  { value: 'Laptops', label: 'Laptops' },
+  { value: 'Audio', label: 'Audio' },
+  { value: 'Smartphones', label: 'Smartphones' },
+  { value: 'Monitors', label: 'Monitors' },
+  { value: 'Kitchen', label: 'Kitchen' },
+  { value: 'Home', label: 'Home' },
+  { value: 'Wearables', label: 'Wearables' },
+  { value: 'Tools & Gear', label: 'Tools & Gear' },
+];
 
 export interface NavbarProps {
   route: ScreenRoute;
@@ -37,6 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onAddProduct,
 }) => {
   const [query, setQuery] = useState(route.name === 'search' ? route.query : '');
+  const [category, setCategory] = useState(route.name === 'search' ? route.category || '' : '');
 
   const resolvedVariant = variant ?? (route.name === 'home' ? 'home' : 'default');
   const isOnboarding = resolvedVariant === 'onboarding';
@@ -44,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onNavigate({ name: 'search', query: query.trim() });
+    onNavigate({ name: 'search', query: query.trim(), category: category || undefined });
   };
 
   const menuItems = [
@@ -76,20 +89,33 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
 
-        {/* Center: compact Search field on Default screens (omitted on Home & Onboarding) */}
+        {/* Center: Category Dropdown + Search field on Default screens (omitted on Home & Onboarding) */}
         {!isOnboarding && (
           <div className="dk-nav__center">
             {showSearch && (
-              <form className="dk-nav__search" onSubmit={handleSubmit}>
-                <Search size={18} className="dk-nav__search-icon" />
-                <input
-                  ref={searchInputRef}
-                  value={query}
-                  onChange={e => setQuery(e.target.value)}
-                  placeholder="Search"
-                  aria-label="Search Docket"
-                />
-              </form>
+              <div className="dk-nav__search-group">
+                <div className="dk-nav__category">
+                  <Dropdown
+                    value={category}
+                    onChange={val => {
+                      setCategory(val);
+                      onNavigate({ name: 'search', query: query.trim(), category: val || undefined });
+                    }}
+                    placeholder="Category"
+                    options={NAV_CATEGORIES}
+                  />
+                </div>
+                <form className="dk-nav__search" onSubmit={handleSubmit}>
+                  <Search size={18} className="dk-nav__search-icon" />
+                  <input
+                    ref={searchInputRef}
+                    value={query}
+                    onChange={e => setQuery(e.target.value)}
+                    placeholder="Search"
+                    aria-label="Search Docket"
+                  />
+                </form>
+              </div>
             )}
           </div>
         )}
