@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { HelpCircle, PenLine, Plus } from 'lucide-react';
+import { HelpCircle, PenLine } from 'lucide-react';
 import { Product, ProductReview, ReviewerTier, ScreenRoute, TIER_META } from '@docket/types/docket';
 import {
-  AvatarGroup,
   Breadcrumb,
   Button,
   ButtonGroup,
-  Dropdown,
+  ComparisonBars,
   EmptyState,
   IconButton,
   InfoCard,
   Metrics,
+  ProductInfo,
   ReviewCard,
+  SwitchLabel,
   Table,
-  Thumbnail,
 } from '@docket/components';
 import './Screens.css';
 
@@ -34,6 +34,14 @@ interface ProductScreenProps {
   onReplyReview: (reviewId: string) => void;
 }
 
+function durationMonths(dur: string): number {
+  if (dur.includes('2+')) return 24;
+  if (dur.includes('1–2')) return 15;
+  if (dur.includes('6–12')) return 9;
+  if (dur.includes('3–6')) return 4;
+  return 2;
+}
+
 export const ProductScreen: React.FC<ProductScreenProps> = ({
   product,
   reviews,
@@ -49,6 +57,10 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
 }) => {
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id || '');
   const [tierFilter, setTierFilter] = useState<string>(viewerTier ? String(viewerTier) : 'all');
+  const [similarOnly, setSimilarOnly] = useState(false);
+  const [ownershipFilter, setOwnershipFilter] = useState<'all' | '6m' | '1y'>('all');
+  const [photosOnly, setPhotosOnly] = useState(false);
+  const [hideNoviceErrors, setHideNoviceErrors] = useState(true);
   const [showTierHelp, setShowTierHelp] = useState(false);
 
   useEffect(() => {
@@ -57,9 +69,16 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
   }, [viewerTier, product.id, product.variants]);
 
   const activeVariant = product.variants.find(v => v.id === selectedVariantId) || product.variants[0];
-  const filteredReviews = tierFilter === 'all'
-    ? reviews
-    : reviews.filter(r => String(r.tier) === tierFilter);
+
+  const filteredReviews = reviews.filter(r => {
+    if (similarOnly && viewerTier && r.tier !== viewerTier) return false;
+    if (!similarOnly && tierFilter !== 'all' && String(r.tier) !== tierFilter) return false;
+    if (ownershipFilter === '6m' && durationMonths(r.ownershipDuration) < 6) return false;
+    if (ownershipFilter === '1y' && durationMonths(r.ownershipDuration) < 12) return false;
+    if (photosOnly && r.photosCount === 0) return false;
+    if (hideNoviceErrors && r.isSetupError) return false;
+    return true;
+  });
 
   const ownerCount = product.verifiedOwners;
 
@@ -73,71 +92,19 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         ]}
       />
 
-      {/* Product Header matching v5 Figma */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-          <div style={{ width: 64 }}>
-            <Thumbnail aspectRatio="1:1" src={product.imageUrl} alt={product.name} glyph={product.imageGlyph} tint={product.imageTint} />
-          </div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, flexWrap: 'wrap' }}>
-            <h1 className="t-h4">{product.name}</h1>
-            <span className="t-body-lg" style={{ color: 'var(--text-body)' }}>
-              ${(activeVariant?.price || product.price).toLocaleString()}
-            </span>
-          </div>
-        </div>
+      {/* Custom Product Info Component (Figma 847:6791) */}
+      <ProductInfo
+        product={product}
+        activeVariant={activeVariant}
+        selectedVariantId={selectedVariantId}
+        viewerTier={viewerTier}
+        isCompared={isCompared}
+        onSelectVariant={setSelectedVariantId}
+        onAddVariant={onAddVariant}
+        onToggleCompare={onToggleCompare}
+      />
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
-          <span style={{ fontSize: 12, color: 'var(--text-success)', fontWeight: 500 }}>
-            {ownerCount} verified owners
-          </span>
-          <AvatarGroup
-            maxVisible={6}
-            items={[
-              { name: 'Maya K', initials: 'MK' },
-              { name: 'Hannah L', initials: 'HL' },
-              { name: 'Marco V', initials: 'MV' },
-              { name: 'Priya N', initials: 'PN' },
-              { name: 'Daniel B', initials: 'DB' },
-              { name: 'Tariq Z', initials: 'TZ' },
-              { name: 'Alex C', initials: 'AC' },
-              { name: 'Sam R', initials: 'SR' },
-              { name: 'Jordan P', initials: 'JP' },
-              { name: 'Elena W', initials: 'EW' },
-              { name: 'Chris M', initials: 'CM' },
-              { name: 'Nora T', initials: 'NT' },
-              { name: 'Leo G', initials: 'LG' },
-              { name: 'Aisha H', initials: 'AH' },
-              { name: 'Ben S', initials: 'BS' },
-            ]}
-          />
-        </div>
-      </div>
-
-      {/* Variant Row (Dropdown + Add Variant + Compare) */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <span className="t-body-sm" style={{ color: 'var(--text-caption)' }}>Variant:</span>
-          <div style={{ minWidth: 280 }}>
-            <Dropdown
-              value={selectedVariantId}
-              onChange={setSelectedVariantId}
-              options={product.variants.map(v => ({ value: v.id, label: v.name }))}
-            />
-          </div>
-          <Button variant="secondary" onClick={onAddVariant}>
-            <Plus size={13} /> Add Variant
-          </Button>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Button variant={isCompared ? 'fill' : 'outline'} onClick={onToggleCompare}>
-            {isCompared ? 'In Compare' : 'Compare'}
-          </Button>
-        </div>
-      </div>
-
-      {/* Equal 2-Column Specs & Longevity Cards (exact v5 Figma) */}
+      {/* Equal 2-Column Specs & Longevity Cards */}
       <div className="dk-product-split">
         <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -170,6 +137,18 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                 header: 'FOUND',
                 render: s => <span style={{ color: 'var(--text-heading)' }}>{s.reality}</span>,
               },
+              {
+                key: 'bars',
+                header: 'DIFF',
+                render: s => (
+                  <ComparisonBars
+                    claimedValue={s.claimedValue}
+                    foundValue={s.foundValue}
+                    verdict={s.verdict}
+                    label={s.label}
+                  />
+                ),
+              },
             ]}
           />
         </section>
@@ -183,7 +162,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         </section>
       </div>
 
-      {/* Verified Owner Reviews (2-column ReviewCard grid) */}
+      {/* Verified Owner Reviews */}
       <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
@@ -196,7 +175,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
               Write a Review
             </Button>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <IconButton
               variant="transparent"
               active={showTierHelp}
@@ -208,12 +187,54 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
             </IconButton>
             <ButtonGroup
               value={tierFilter}
-              onChange={setTierFilter}
+              onChange={val => {
+                setSimilarOnly(false);
+                setTierFilter(val);
+              }}
               options={[
                 { value: 'all', label: 'All Logs' },
                 { value: '1', label: viewerTier === 1 ? 'Your Tier' : 'Tier 1' },
                 { value: '2', label: viewerTier === 2 ? 'Your Tier' : 'Tier 2' },
                 { value: '3', label: viewerTier === 3 ? 'Your Tier' : 'Tier 3' },
+              ]}
+            />
+          </div>
+        </div>
+
+        {/* Review Filters Row: Similar to you · Ownership duration · Photos only · Hide novice errors */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', padding: '10px 12px', background: 'var(--surface-default-secondary)', border: '2px solid var(--border-default)', borderRadius: 'var(--radius-lg)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+            <SwitchLabel
+              checked={similarOnly}
+              onChange={checked => {
+                if (checked && !viewerTier) {
+                  onStartOnboarding();
+                  return;
+                }
+                setSimilarOnly(checked);
+              }}
+              label="Similar to you"
+            />
+            <SwitchLabel
+              checked={photosOnly}
+              onChange={setPhotosOnly}
+              label="Photos only"
+            />
+            <SwitchLabel
+              checked={hideNoviceErrors}
+              onChange={setHideNoviceErrors}
+              label="Hide novice errors"
+            />
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span className="t-caption">Ownership:</span>
+            <ButtonGroup
+              value={ownershipFilter}
+              onChange={v => setOwnershipFilter(v as 'all' | '6m' | '1y')}
+              options={[
+                { value: 'all', label: 'Any' },
+                { value: '6m', label: '6+ mo' },
+                { value: '1y', label: '1+ yr' },
               ]}
             />
           </div>
@@ -250,7 +271,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
           <EmptyState
             type="compact"
             title="No owner logs for this filter yet"
-            description="Be the first verified owner to log durability metrics."
+            description="Try relaxing your filters or be the first verified owner to log durability metrics."
             action={
               <Button variant="outline" onClick={() => onWriteReview(activeVariant?.name || '')}>
                 Write the first review

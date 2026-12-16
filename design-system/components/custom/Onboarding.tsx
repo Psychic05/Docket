@@ -5,8 +5,10 @@ import { Button, CheckboxLabel, DialogShell, InfoCard, ProgressBar, RadioButtonL
 type OnbStep = 'q1' | 'q2a' | 'q2b' | 'q3b' | 'result';
 
 export interface OnboardingProps {
+  isGuest?: boolean;
   onClose: () => void;
   onSaveTier: (tier: ReviewerTier) => void;
+  onCreateAccount?: (tier: ReviewerTier) => void;
 }
 
 const UNLOCKS: Record<ReviewerTier, string[]> = {
@@ -27,7 +29,12 @@ const UNLOCKS: Record<ReviewerTier, string[]> = {
   ],
 };
 
-export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) => {
+export const Onboarding: React.FC<OnboardingProps> = ({
+  isGuest = false,
+  onClose,
+  onSaveTier,
+  onCreateAccount,
+}) => {
   const [step, setStep] = useState<OnbStep>('q1');
   const [q1, setQ1] = useState<'replace' | 'fix'>('fix');
   const [q2a, setQ2a] = useState<'never' | 'quick'>('never');
@@ -227,7 +234,14 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
           </div>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Retake Quiz</Button>
-            <Button variant="fill" onClick={() => onSaveTier(tier)}>Save Tier & Continue</Button>
+            {isGuest && onCreateAccount && (
+              <Button variant="outline" onClick={() => onCreateAccount(tier)}>
+                Create Account
+              </Button>
+            )}
+            <Button variant="fill" onClick={() => onSaveTier(tier)}>
+              {isGuest ? 'Apply Tier' : 'Save Tier & Continue'}
+            </Button>
           </div>
         </>
       )}

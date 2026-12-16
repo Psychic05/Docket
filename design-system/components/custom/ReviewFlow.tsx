@@ -8,6 +8,7 @@ type RevStep = 'variant' | 'metrics' | 'claimed' | 'written' | 'photos' | 'previ
 export interface ReviewFlowProps {
   product: Product;
   initialVariant?: string;
+  initialReview?: ProductReview;
   user: UserProfile;
   onClose: () => void;
   onSubmitReview: (review: ProductReview) => void;
@@ -16,26 +17,37 @@ export interface ReviewFlowProps {
 export const ReviewFlow: React.FC<ReviewFlowProps> = ({
   product,
   initialVariant,
+  initialReview,
   user,
   onClose,
   onSubmitReview,
 }) => {
   const [step, setStep] = useState<RevStep>('variant');
-  const [variantName, setVariantName] = useState(initialVariant || product.variants[0]?.name || 'Base');
-  const [duration, setDuration] = useState('6–12 months');
-  const [scores, setScores] = useState({
-    monetaryRepairValue: 8,
-    fixSpeed: 8,
-    repairSafety: 8,
-    repairSimplicity: 8,
-  });
+  const [variantName, setVariantName] = useState(initialReview?.variantName || initialVariant || product.variants[0]?.name || 'Base');
+  const [duration, setDuration] = useState(initialReview?.ownershipDuration || '6–12 months');
+  const [issueFaced, setIssueFaced] = useState(initialReview?.issueFaced || '');
+  const [repairDifficulty, setRepairDifficulty] = useState<'No repairs yet' | 'Easy DIY' | 'Pro Shop' | 'Glued / Unfixable'>(
+    initialReview?.repairDifficulty || 'No repairs yet'
+  );
+  const [repairCost, setRepairCost] = useState(initialReview?.repairCost || '');
+  const [workload, setWorkload] = useState<'Light use' | 'Daily commute' | 'Heavy workload'>(
+    initialReview?.workload || 'Daily commute'
+  );
+  const [scores, setScores] = useState(
+    initialReview?.scores || {
+      monetaryRepairValue: 8,
+      fixSpeed: 8,
+      repairSafety: 8,
+      repairSimplicity: 8,
+    }
+  );
   const [verdicts, setVerdicts] = useState<Record<string, { verdict: SpecVerdict; note: string }>>(
     Object.fromEntries(product.specs.slice(0, 3).map(s => [s.id, { verdict: s.verdict, note: '' }]))
   );
-  const [pro, setPro] = useState('');
-  const [con, setCon] = useState('');
-  const [body, setBody] = useState('');
-  const [photosCount, setPhotosCount] = useState(0);
+  const [pro, setPro] = useState(initialReview?.pro || '');
+  const [con, setCon] = useState(initialReview?.con || '');
+  const [body, setBody] = useState(initialReview?.body || '');
+  const [photosCount, setPhotosCount] = useState(initialReview?.photosCount || 0);
   const [confirmed, setConfirmed] = useState(true);
 
   const adjustScore = (key: keyof typeof scores, delta: number) => {
@@ -54,7 +66,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
 
   const handlePublish = () => {
     const newRev: ProductReview = {
-      id: 'rev-' + Date.now(),
+      id: initialReview?.id || 'rev-' + Date.now(),
       productId: product.id,
       variantName,
       author: user.name,
@@ -74,7 +86,11 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
         note: verdicts[s.id]?.note || undefined,
       })),
       photosCount,
-      replies: [],
+      issueFaced: issueFaced.trim() || undefined,
+      repairDifficulty,
+      repairCost: repairCost.trim() || undefined,
+      workload,
+      replies: initialReview?.replies || [],
     };
     onSubmitReview(newRev);
     setStep('submit');
@@ -87,9 +103,9 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
           <div className="dk-flow-content">
             <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
             <div className="dk-flow-header">
-              <h2 className="t-h5">Write a review</h2>
+              <h2 className="t-h5">{initialReview ? 'Update your review' : 'Write a review'}</h2>
               <p className="t-body-sm dk-flow-subtitle">
-                Confirm the variant you own and how long you have used it.
+                Confirm the variant you own, how long you've used it, and any issues faced.
               </p>
             </div>
             <div className="dk-flow-body dk-flow-body--12">
@@ -105,18 +121,55 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                 onChange={setVariantName}
                 options={product.variants.map(v => ({ value: v.name, label: `${v.name} (${v.sku})` }))}
               />
-              <Dropdown
-                label="Ownership duration"
-                value={duration}
-                onChange={setDuration}
-                options={[
-                  { value: 'Under 3 months', label: 'Under 3 months' },
-                  { value: '3–6 months', label: '3–6 months' },
-                  { value: '6–12 months', label: '6–12 months' },
-                  { value: '1–2 years', label: '1–2 years' },
-                  { value: '2+ years', label: '2+ years' },
-                ]}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <Dropdown
+                  label="Ownership duration"
+                  value={duration}
+                  onChange={setDuration}
+                  options={[
+                    { value: 'Under 3 months', label: 'Under 3 months' },
+                    { value: '3–6 months', label: '3–6 months' },
+                    { value: '6–12 months', label: '6–12 months' },
+                    { value: '1–2 years', label: '1–2 years' },
+                    { value: '2+ years', label: '2+ years' },
+                  ]}
+                />
+                <Dropdown
+                  label="Workload"
+                  value={workload}
+                  onChange={v => setWorkload(v as 'Light use' | 'Daily commute' | 'Heavy workload')}
+                  options={[
+                    { value: 'Light use', label: 'Light use' },
+                    { value: 'Daily commute', label: 'Daily commute' },
+                    { value: 'Heavy workload', label: 'Heavy workload' },
+                  ]}
+                />
+              </div>
+              <Input
+                label="Issue Faced"
+                value={issueFaced}
+                onChange={setIssueFaced}
+                placeholder="Unexpected problems? (optional — e.g. Hinge crack, Battery swell)"
               />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px', gap: 12 }}>
+                <Dropdown
+                  label="Repair Difficulty"
+                  value={repairDifficulty}
+                  onChange={v => setRepairDifficulty(v as 'No repairs yet' | 'Easy DIY' | 'Pro Shop' | 'Glued / Unfixable')}
+                  options={[
+                    { value: 'No repairs yet', label: 'No repairs yet' },
+                    { value: 'Easy DIY', label: 'Easy DIY' },
+                    { value: 'Pro Shop', label: 'Pro Shop' },
+                    { value: 'Glued / Unfixable', label: 'Glued / Unfixable' },
+                  ]}
+                />
+                <Input
+                  label="Repair Cost"
+                  value={repairCost}
+                  onChange={setRepairCost}
+                  placeholder="e.g. $28"
+                />
+              </div>
             </div>
           </div>
           <div className="dk-dialog__actions">

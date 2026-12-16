@@ -51,7 +51,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {product.name}
             </button>
             <div className="dk-pcard__meta">
-              ${product.price.toLocaleString()} · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+              ${product.price.toLocaleString()} · <strong style={{ fontWeight: 500, color: 'var(--text-body)' }}>{product.trueCostPerYear.split(' (')[0]}</strong>
             </div>
           </div>
           <IconButton
@@ -65,6 +65,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         <ProsCons pro={product.topPro} con={product.topCon} padding="none" />
+
+        <div className="dk-pcard__meta">
+          n = {product.verifiedOwners} verified owners · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+        </div>
 
         <div className="dk-pcard__footer">
           <Button

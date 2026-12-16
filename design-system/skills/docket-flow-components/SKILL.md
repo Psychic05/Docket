@@ -62,7 +62,7 @@ description: >-
 ### 3.4 `Write Review` (`706:11534`, `520×760`) & `.review-items` (`704:1961`)
 - **Code:** `design-system/components/custom/ReviewFlow.tsx` (`flow="review"`).
 - **Steps (`7`, `480×720`):**
-  1. `Type=Variant` (`704:1669`) — Select exact SKU owned + ownership duration.
+  1. `Type=Variant` (`704:1669`) — Select exact SKU owned, ownership duration, workload, optional **Issue Faced**, **Repair Difficulty** (`No repairs yet` / `Easy DIY` / `Pro Shop` / `Glued / Unfixable`), and **Repair Cost**. Also supports pre-filled **Update Review** editing from Profile.
   2. `Type=Metrics` (`704:1723`) — Rate the 4 canonical positive-polarity research metrics (`Monetary Repair Value`, `Fix Speed`, `Repair Safety`, `Repair Simplicity` — where `10` = best/easiest and `1` = worst/hardest) using `.metric-item` + `− / +` `Button Group` steppers (minus left, plus right).
   3. `Type=Claimed vs Reality` (`704:1796`) — 1-click `Button Group` with exact option order: **`Worse` | `Matches` | `Better`** (`Matches` in the middle) + optional context `Field`.
   4. `Type=Written Review` (`704:1855`) — Top Pro, Top Con, and detailed `TextArea`.

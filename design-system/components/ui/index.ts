@@ -6,6 +6,7 @@ export * from './Button';
 export * from './ButtonGroup';
 export * from './Carousel';
 export * from './CheckboxLabel';
+export * from './ComparisonBars';
 export * from './DialogShell';
 export * from './Dropdown';
 export * from './EmptyState';

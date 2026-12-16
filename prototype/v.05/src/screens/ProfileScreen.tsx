@@ -19,12 +19,14 @@ interface ProfileScreenProps {
   compareIds: string[];
   onUpdateProfile: (patch: Partial<UserProfile>) => void;
   onStartOnboarding: () => void;
+  onOpenAuth: (mode: 'login' | 'signup') => void;
   onLogOut: () => void;
   onNavigate: (r: ScreenRoute) => void;
   onLoadComparison: (productIds: string[]) => void;
   onToggleCompare: (id: string) => void;
   onToggleBookmark: (id: string) => void;
   onStartReview: (productId: string) => void;
+  onEditReview: (productId: string, reviewId: string) => void;
   onReplyReview: (productId: string, reviewId: string) => void;
   onReportReview: (productId: string, reviewId: string) => void;
 }
@@ -36,12 +38,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   compareIds,
   onUpdateProfile,
   onStartOnboarding,
+  onOpenAuth,
   onLogOut,
   onNavigate,
   onLoadComparison,
   onToggleCompare,
   onToggleBookmark,
   onStartReview,
+  onEditReview,
   onReplyReview,
   onReportReview,
 }) => {
@@ -66,6 +70,32 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const ownedCount = new Set(displayedReviews.map(r => r.productId)).size;
 
   const bookmarkedProducts = products.filter(p => user.bookmarkedIds.includes(p.id));
+
+  if (!user.loggedIn) {
+    return (
+      <div className="page-container" style={{ paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <EmptyState
+          type="page"
+          title={user.tier ? `Guest Session · ${TIER_META[user.tier].title}` : 'Calibrate your Reviewer Tier without signing up'}
+          description={
+            user.tier
+              ? 'Your repair skill tier is active for this session. Create a free account to sync saved products, comparisons, and ownership logs.'
+              : 'Take the 30-second behavioral skill quiz as a guest so every product page calibrates to your comfort level, or sign in to save your profile.'
+          }
+          secondaryAction={
+            <Button variant="outline" onClick={() => onOpenAuth('signup')}>
+              Create Account / Log In
+            </Button>
+          }
+          action={
+            <Button variant="fill" onClick={onStartOnboarding}>
+              {user.tier ? 'Retake 30s Tier Quiz' : 'Take 30s Tier Quiz'}
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="page-container" style={{ paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -127,6 +157,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     viewerTier={user.tier}
                     productName={prod?.name}
                     onOpenProduct={prod ? () => onNavigate({ name: 'product', productId: prod.id }) : undefined}
+                    onUpdate={() => onEditReview(rev.productId, rev.id)}
                     onReply={() => onReplyReview(rev.productId, rev.id)}
                     onReport={() => onReportReview(rev.productId, rev.id)}
                   />

@@ -29,7 +29,7 @@ import { ProductScreen } from './screens/ProductScreen';
 import { CompareScreen } from './screens/CompareScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 
-const STORAGE_KEY = 'docket_proto_state_v5_1';
+const STORAGE_KEY = 'docket_proto_state_v6';
 
 const DEFAULT_USER: UserProfile = {
   loggedIn: false,
@@ -145,8 +145,11 @@ export const App: React.FC = () => {
   };
 
   const handleSubmitReview = (rev: ProductReview) => {
-    setReviews(prev => [rev, ...prev]);
-    toast('Review published to Product Page');
+    setReviews(prev => {
+      const exists = prev.some(r => r.id === rev.id);
+      return exists ? prev.map(r => (r.id === rev.id ? rev : r)) : [rev, ...prev];
+    });
+    toast('Review saved to Product Page');
   };
 
   const handlePostReply = (reviewId: string, body: string) => {
@@ -204,6 +207,7 @@ export const App: React.FC = () => {
         searchInputRef={searchInputRef}
         onNavigate={navigate}
         onOpenAuth={mode => setDialog({ type: 'auth', mode })}
+        onStartOnboarding={() => setDialog({ type: 'onboarding' })}
         onAddProduct={() => requireAuth(() => setDialog({ type: 'add-product' }))}
       />
 
@@ -251,7 +255,7 @@ export const App: React.FC = () => {
             onAddVariant={() =>
               requireAuth(() => setDialog({ type: 'add-variant', productId: activeProduct.id }))
             }
-            onStartOnboarding={() => requireAuth(() => setDialog({ type: 'onboarding' }))}
+            onStartOnboarding={() => setDialog({ type: 'onboarding' })}
             onReportSpec={() =>
               requireAuth(() => setDialog({ type: 'report-product', productId: activeProduct.id }))
             }
@@ -286,6 +290,7 @@ export const App: React.FC = () => {
               toast('Profile updated');
             }}
             onStartOnboarding={() => setDialog({ type: 'onboarding' })}
+            onOpenAuth={mode => setDialog({ type: 'auth', mode })}
             onLogOut={() => {
               setUser(DEFAULT_USER);
               navigate({ name: 'home' });
@@ -299,6 +304,9 @@ export const App: React.FC = () => {
             onToggleCompare={handleToggleCompare}
             onToggleBookmark={handleToggleBookmark}
             onStartReview={productId => requireAuth(() => setDialog({ type: 'review', productId }))}
+            onEditReview={(productId, editReviewId) =>
+              requireAuth(() => setDialog({ type: 'review', productId, editReviewId }))
+            }
             onReplyReview={(productId, reviewId) =>
               requireAuth(() => setDialog({ type: 'reply', productId, reviewId }))
             }
@@ -353,11 +361,16 @@ export const App: React.FC = () => {
 
       {dialog?.type === 'onboarding' && (
         <OnboardingDialog
+          isGuest={!user.loggedIn}
           onClose={() => setDialog(null)}
           onSaveTier={(tier: ReviewerTier) => {
             setUser(prev => ({ ...prev, tier }));
             setDialog(null);
-            toast(`Saved Reviewer Tier ${tier} to your profile`);
+            toast(user.loggedIn ? `Saved Reviewer Tier ${tier} to your profile` : `Applied Reviewer Tier ${tier} to your session`);
+          }}
+          onCreateAccount={(tier: ReviewerTier) => {
+            setUser(prev => ({ ...prev, tier }));
+            setDialog({ type: 'auth', mode: 'signup' });
           }}
         />
       )}
@@ -394,10 +407,12 @@ export const App: React.FC = () => {
       {dialog?.type === 'review' && (() => {
         const prod = products.find(p => p.id === dialog.productId);
         if (!prod) return null;
+        const existingRev = dialog.editReviewId ? reviews.find(r => r.id === dialog.editReviewId) : undefined;
         return (
           <ReviewDialog
             product={prod}
             initialVariant={dialog.variantName}
+            initialReview={existingRev}
             user={user}
             onClose={() => setDialog(null)}
             onSubmitReview={handleSubmitReview}

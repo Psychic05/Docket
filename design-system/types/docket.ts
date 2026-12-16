@@ -47,6 +47,24 @@ export interface ClaimedSpec {
   reality: string;
   verdict: SpecVerdict;
   ownerReports: number;
+  /** Optional numeric values to scale ComparisonBars proportionally. */
+  claimedValue?: number;
+  foundValue?: number;
+}
+
+export interface ProductProblem {
+  id: string;
+  title: string;
+  timeframe: string;
+  partCost: string;
+  difficulty: 'Easy DIY' | 'Pro Shop' | 'Glued / Unfixable';
+  summary: string;
+}
+
+export interface FailureTimeline {
+  m0to6: number;   // % of reported issues
+  m6to18: number;
+  m18plus: number;
 }
 
 export interface ProductMetric {
@@ -92,6 +110,11 @@ export interface ProductReview {
   body: string;
   claimedNotes?: Array<{ spec: string; verdict: SpecVerdict; note?: string }>;
   photosCount: number;
+  issueFaced?: string;
+  repairDifficulty?: 'No repairs yet' | 'Easy DIY' | 'Pro Shop' | 'Glued / Unfixable';
+  repairCost?: string;
+  workload?: 'Light use' | 'Daily commute' | 'Heavy workload';
+  isSetupError?: boolean;
   replies: ReviewReply[];
 }
 
@@ -106,7 +129,15 @@ export interface Product {
   topPro: string;
   topCon: string;
   trueCostPerYear: string;
+  trueCostPerYearNum?: number;
+  estPartsCost?: number;
+  estLifespanYears?: number;
   warrantyNote: string;
+  fixableByTier?: ReviewerTier;
+  variantTraps?: Record<string, string[]>;
+  defaultTraps?: string[];
+  failureTimeline?: FailureTimeline;
+  commonProblems?: ProductProblem[];
   imageTint: string;
   imageGlyph: string;
   imageUrl?: string;
@@ -131,7 +162,7 @@ export type ActiveDialog =
   | { type: 'onboarding' }
   | { type: 'add-product'; initialName?: string }
   | { type: 'add-variant'; productId: string }
-  | { type: 'review'; productId: string; variantName?: string }
+  | { type: 'review'; productId: string; variantName?: string; editReviewId?: string }
   | { type: 'report-product'; productId: string }
   | { type: 'report-review'; productId: string; reviewId: string }
   | { type: 'reply'; productId: string; reviewId: string };

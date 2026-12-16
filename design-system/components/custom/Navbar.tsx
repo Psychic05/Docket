@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Search, User } from 'lucide-react';
-import { DOCKET_CATEGORIES, ScreenRoute, UserProfile } from '../../types/docket';
+import { DOCKET_CATEGORIES, ScreenRoute, TIER_META, UserProfile } from '../../types/docket';
 import { Button, Dropdown, IconButton, Menu } from '../ui';
 import './CustomComponents.css';
 
@@ -18,6 +18,7 @@ export interface NavbarProps {
   variant?: 'default' | 'home' | 'onboarding';
   onNavigate: (r: ScreenRoute) => void;
   onOpenAuth: (mode: 'login' | 'signup') => void;
+  onStartOnboarding?: () => void;
   onAddProduct: () => void;
 }
 
@@ -39,6 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   variant,
   onNavigate,
   onOpenAuth,
+  onStartOnboarding,
   onAddProduct,
 }) => {
   const [query, setQuery] = useState(route.name === 'search' ? route.query : '');
@@ -137,12 +139,25 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {!user.loggedIn ? (
                 <>
+                  {onStartOnboarding && (
+                    <Button variant="outline" onClick={onStartOnboarding}>
+                      {user.tier ? TIER_META[user.tier].short : 'Find Your Tier'}
+                    </Button>
+                  )}
                   <Button variant="transparent" onClick={() => onOpenAuth('signup')}>
                     Sign Up
                   </Button>
                   <Button variant="fill" onClick={() => onOpenAuth('login')}>
                     Log In
                   </Button>
+                  <IconButton
+                    variant="transparent"
+                    aria-label="Guest Profile"
+                    title="Profile & Tier Settings"
+                    onClick={() => onNavigate({ name: 'profile' })}
+                  >
+                    <User size={20} />
+                  </IconButton>
                 </>
               ) : (
                 <IconButton

@@ -22,18 +22,21 @@ export type BadgeType = 'pill' | 'number' | 'dot' | 'dot-small';
 export interface BadgeProps {
   tone?: BadgeTone;
   type?: BadgeType;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
 export const Badge: React.FC<BadgeProps> = ({
   tone = 'default',
   type = 'pill',
+  style,
   children,
 }) => {
   const isDot = type === 'dot' || type === 'dot-small';
   return (
     <span
       className={`dk-badge dk-badge--${type} dk-badge--${tone}`}
+      style={style}
       aria-hidden={tone === 'skeleton' || isDot ? true : undefined}
     >
       {!isDot && tone !== 'skeleton' ? children : null}

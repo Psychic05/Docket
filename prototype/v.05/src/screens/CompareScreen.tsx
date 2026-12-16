@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, Bookmark, Plus, X } from 'lucide-react';
 import { Product, ScreenRoute } from '@docket/types/docket';
 import {
@@ -6,10 +6,12 @@ import {
   Badge,
   Breadcrumb,
   Button,
+  ComparisonBars,
   Dropdown,
   EmptyState,
   IconButton,
   Link,
+  Tag,
   Thumbnail,
 } from '@docket/components';
 import './Screens.css';
@@ -31,7 +33,9 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
   onSaveComparison,
   onNavigate,
 }) => {
+  const [currentlyOwnedId, setCurrentlyOwnedId] = useState<string | null>(null);
   const availableToAdd = allProducts.filter(p => !comparedProducts.some(c => c.id === p.id));
+  const ownedProduct = comparedProducts.find(p => p.id === currentlyOwnedId) || null;
 
   return (
     <div className="page-container" style={{ paddingTop: 20, display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -86,46 +90,77 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
             <thead>
               <tr>
                 <th />
-                {comparedProducts.map(p => (
-                  <th key={p.id}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                      <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                        <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-heading)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {p.name}
-                        </span>
-                        <IconButton variant="transparent" aria-label={`Remove ${p.name}`} onClick={() => onRemoveFromCompare(p.id)} style={{ width: 24, height: 24 }}>
-                          <X size={13} />
-                        </IconButton>
+                {comparedProducts.map(p => {
+                  const isOwned = currentlyOwnedId === p.id;
+                  return (
+                    <th key={p.id}>
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+                        <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-heading)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {p.name}
+                          </span>
+                          <IconButton variant="transparent" aria-label={`Remove ${p.name}`} onClick={() => onRemoveFromCompare(p.id)} style={{ width: 24, height: 24 }}>
+                            <X size={13} />
+                          </IconButton>
+                        </div>
+
+                        <Thumbnail aspectRatio="16:9" src={p.imageUrl} alt={p.name} glyph={p.imageGlyph} tint={p.imageTint} />
+
+                        <Tag
+                          label={isOwned ? 'Currently Own ✓' : 'Currently Own'}
+                          selected={isOwned}
+                          onClick={() => setCurrentlyOwnedId(isOwned ? null : p.id)}
+                        />
+
+                        <div className="t-h5" style={{ fontWeight: 500 }}>${p.price.toLocaleString()}</div>
+                        <span style={{ fontSize: 11, color: 'var(--text-success)' }}>n = {p.verifiedOwners} verified owners</span>
+                        <Link
+                          variant="action"
+                          href={`#product-${p.id}`}
+                          onClick={e => {
+                            e.preventDefault();
+                            onNavigate({ name: 'product', productId: p.id });
+                          }}
+                        >
+                          Details
+                        </Link>
                       </div>
-
-                      <Thumbnail aspectRatio="16:9" src={p.imageUrl} alt={p.name} glyph={p.imageGlyph} tint={p.imageTint} />
-
-                      <div className="t-h5" style={{ fontWeight: 500 }}>${p.price.toLocaleString()}</div>
-                      <span style={{ fontSize: 11, color: 'var(--text-success)' }}>n = {p.verifiedOwners} verified owners</span>
-                      <Link
-                        variant="action"
-                        href={`#product-${p.id}`}
-                        onClick={e => {
-                          e.preventDefault();
-                          onNavigate({ name: 'product', productId: p.id });
-                        }}
-                      >
-                        Details
-                      </Link>
-                    </div>
-                  </th>
-                ))}
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
               <tr className="dk-compare-group-row">
                 <td colSpan={comparedProducts.length + 1}>
                   <div className="t-h6">Longevity & Durability</div>
-                  <div className="t-caption">4 owner-verified durability scores.</div>
+                  <div className="t-caption">4 owner-verified durability scores and variant-level traps.</div>
                 </td>
+              </tr>
+              <tr>
+                <td>Variant Traps</td>
+                {comparedProducts.map(p => {
+                  const traps = p.defaultTraps || [];
+                  return (
+                    <td key={p.id} style={{ textAlign: 'left' }}>
+                      {traps.length === 0 ? (
+                        <span className="t-caption">None flagged</span>
+                      ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                          {traps.map(t => (
+                            <Badge key={t} tone="error" style={{ justifyContent: 'flex-start', textAlign: 'left', height: 'auto', padding: '4px 8px' }}>
+                              {t}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                  );
+                })}
               </tr>
               {['Monetary Repair Value', 'Fix Speed', 'Repair Safety', 'Repair Simplicity'].map(metricLabel => {
                 const maxScore = Math.max(...comparedProducts.map(p => p.metrics.find(m => m.label === metricLabel)?.score || 0));
+                const ownedScore = ownedProduct?.metrics.find(m => m.label === metricLabel)?.score;
                 return (
                   <tr key={metricLabel}>
                     <td>{metricLabel}</td>
@@ -133,12 +168,14 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                       const m = p.metrics.find(x => x.label === metricLabel);
                       const isBest = m && m.score === maxScore && comparedProducts.length > 1;
                       const isLow = m && m.score < 6.5;
+                      const isRegression = ownedProduct && p.id !== ownedProduct.id && m && typeof ownedScore === 'number' && m.score < ownedScore - 0.5;
                       return (
                         <td key={p.id}>
-                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
                             <span className="t-h5">{m ? `${m.score.toFixed(1)}/10` : '—'}</span>
                             {isBest && <Badge>Best</Badge>}
                             {isLow && <Badge tone="error">Low</Badge>}
+                            {isRegression && <Badge tone="warning">Regression vs owned</Badge>}
                           </div>
                           <div className="t-caption" style={{ marginTop: 4 }}>{m?.summary}</div>
                         </td>
@@ -151,27 +188,37 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
               <tr className="dk-compare-group-row">
                 <td colSpan={comparedProducts.length + 1}>
                   <div className="t-h6">Claimed vs. Reality</div>
-                  <div className="t-caption">Spec sheet claims checked against field logs.</div>
+                  <div className="t-caption">All spec sheet claims checked against field logs with Comparison Bars.</div>
                 </td>
               </tr>
               <tr>
-                <td>Key Spec Check</td>
-                {comparedProducts.map(p => {
-                  const s = p.specs[0];
-                  return (
-                    <td key={p.id}>
-                      {s && (
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                          <Badge tone={s.verdict === 'Overstated' ? 'error' : 'success'}>
-                            {s.verdict}
-                          </Badge>
-                          <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-heading)' }}>{s.reality}</div>
-                          <div className="t-caption">Claimed: {s.claimed}</div>
+                <td>All Verified Specs</td>
+                {comparedProducts.map(p => (
+                  <td key={p.id} style={{ verticalAlign: 'top', textAlign: 'left' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                      {p.specs.map(s => (
+                        <div key={s.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingBottom: 8, borderBottom: '1px solid var(--border-default)' }}>
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                              <span style={{ fontSize: 12, fontWeight: 500, color: s.verdict === 'Overstated' ? 'var(--text-error)' : 'var(--text-success)' }}>
+                                {s.label}
+                              </span>
+                              <Badge tone={s.verdict === 'Overstated' ? 'error' : 'success'}>{s.verdict}</Badge>
+                            </div>
+                            <div style={{ fontSize: 12, color: 'var(--text-heading)', marginTop: 2 }}>{s.reality}</div>
+                            <div className="t-caption">Claimed: {s.claimed}</div>
+                          </div>
+                          <ComparisonBars
+                            claimedValue={s.claimedValue}
+                            foundValue={s.foundValue}
+                            verdict={s.verdict}
+                            label={s.label}
+                          />
                         </div>
-                      )}
-                    </td>
-                  );
-                })}
+                      ))}
+                    </div>
+                  </td>
+                ))}
               </tr>
 
               <tr className="dk-compare-group-row">
@@ -189,7 +236,17 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
               </tr>
               <tr>
                 <td>True Cost / Year</td>
-                {comparedProducts.map(p => <td key={p.id} style={{ fontSize: 13 }}>{p.trueCostPerYear}</td>)}
+                {comparedProducts.map(p => {
+                  const isMoreExpensive = ownedProduct && p.id !== ownedProduct.id && (p.trueCostPerYearNum ?? 0) > (ownedProduct.trueCostPerYearNum ?? 0);
+                  return (
+                    <td key={p.id} style={{ fontSize: 13 }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+                        <span>{p.trueCostPerYear}</span>
+                        {isMoreExpensive && <Badge tone="warning">Higher / yr</Badge>}
+                      </div>
+                    </td>
+                  );
+                })}
               </tr>
               <tr>
                 <td>Reviews Summary</td>

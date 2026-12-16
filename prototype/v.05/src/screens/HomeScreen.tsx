@@ -53,30 +53,68 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     });
   };
 
+  const showcaseProduct = products[0];
+
   return (
     <div className="page-container">
       <section className="dk-hero">
-        <h1 className="t-h1">Buy Once, Buy Right</h1>
+        <div className="dk-hero__left">
+          <h1 className="t-h1">Buy Once, Buy Right</h1>
+          <p className="t-body-lg" style={{ color: 'var(--text-caption)', maxWidth: 520 }}>
+            Real owner durability logs, Claimed vs. Reality spec checks, and True Cost / Year — calibrated to your repair comfort level.
+          </p>
 
-        <form className="dk-hero__search" onSubmit={handleSearch}>
-          <div className="dk-hero__cat">
-            <Dropdown
-              value={selectedCat}
-              placeholder="Category"
-              onChange={setSelectedCat}
-              options={CATEGORIES.map(c => ({ value: c, label: c }))}
-            />
+          <form className="dk-hero__search" onSubmit={handleSearch}>
+            <div className="dk-hero__cat">
+              <Dropdown
+                value={selectedCat}
+                placeholder="Category"
+                onChange={setSelectedCat}
+                options={CATEGORIES.map(c => ({ value: c, label: c }))}
+              />
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <Field
+                value={query}
+                onChange={setQuery}
+                placeholder="Search anything, be conversational"
+                leadingIcon={<Search size={16} />}
+              />
+            </div>
+            <Button type="submit" variant="fill">Search</Button>
+          </form>
+        </div>
+
+        {showcaseProduct && (
+          <div className="dk-hero__showcase" aria-label="How to read a Docket product card">
+            <div style={{ width: 248, flexShrink: 0 }}>
+              <ProductCard
+                product={showcaseProduct}
+                format="grid"
+                isCompared={compareIds.includes(showcaseProduct.id)}
+                isBookmarked={bookmarkedIds.includes(showcaseProduct.id)}
+                reviewCount={reviews.filter(r => r.productId === showcaseProduct.id).length}
+                onOpen={() => onNavigate({ name: 'product', productId: showcaseProduct.id })}
+                onToggleCompare={() => onToggleCompare(showcaseProduct.id)}
+                onToggleBookmark={() => onToggleBookmark(showcaseProduct.id)}
+              />
+            </div>
+            <div className="dk-hero__annotations">
+              <div className="dk-hero__callout">
+                <span className="t-body-sm" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>True Cost / Year</span>
+                <span className="t-caption">Upfront price + parts divided by real owner lifespan.</span>
+              </div>
+              <div className="dk-hero__callout">
+                <span className="t-body-sm" style={{ fontWeight: 500, color: 'var(--text-success)' }}>Owner Pros &amp; Red Dealbreakers</span>
+                <span className="t-caption">Top strengths and recurring failure traps surfaced upfront.</span>
+              </div>
+              <div className="dk-hero__callout">
+                <span className="t-body-sm" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>Verified Sample Size (n=)</span>
+                <span className="t-caption">Always shows how many real owners back the numbers.</span>
+              </div>
+            </div>
           </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <Field
-              value={query}
-              onChange={setQuery}
-              placeholder="Search anything, be conversational"
-              leadingIcon={<Search size={16} />}
-            />
-          </div>
-          <Button type="submit" variant="fill">Search</Button>
-        </form>
+        )}
       </section>
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 12 }}>

@@ -8,6 +8,7 @@ import {
   EmptyState,
   FilterMetricValues,
   Filters,
+  FixableTierFilter,
   ProductCard,
   Tag,
 } from '@docket/components';
@@ -55,6 +56,8 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
   const [category, setCategory] = useState<string>(initialCategory || '');
   const [minPrice, setMinPrice] = useState<number>(0);
   const [maxPrice, setMaxPrice] = useState<number>(3000);
+  const [maxTrueCost, setMaxTrueCost] = useState<number | null>(null);
+  const [fixableTier, setFixableTier] = useState<FixableTierFilter>('any');
   const [metrics, setMetrics] = useState<FilterMetricValues>(DEFAULT_METRICS);
   const [sortBy, setSortBy] = useState<'verified' | 'repairable' | 'price'>('verified');
 
@@ -66,6 +69,8 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
     setCategory('');
     setMinPrice(0);
     setMaxPrice(3000);
+    setMaxTrueCost(null);
+    setFixableTier('any');
     setMetrics(DEFAULT_METRICS);
     onNavigate({ name: 'search', query: '' });
   };
@@ -81,6 +86,8 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
         p.variants.some(v => v.sku.toLowerCase().includes(q) || v.name.toLowerCase().includes(q));
       const matchesCat = !category || category === 'All' || p.category === category;
       const matchesPrice = p.price >= minPrice && p.price <= maxPrice;
+      const matchesTrueCost = !maxTrueCost || (p.trueCostPerYearNum ?? 999) <= maxTrueCost;
+      const matchesTier = fixableTier === 'any' || (p.fixableByTier ?? 2) <= Number(fixableTier);
       const matchesMetrics = (Object.keys(metrics) as Array<keyof FilterMetricValues>).every(key => {
         const threshold = metrics[key];
         if (threshold === 'any') return true;
@@ -88,7 +95,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
         const mapped = p.metrics.find(m => m.label === METRIC_TO_PRODUCT_LABEL[key].productLabel);
         return mapped ? mapped.score >= minScore : true;
       });
-      return matchesQ && matchesCat && matchesPrice && matchesMetrics;
+      return matchesQ && matchesCat && matchesPrice && matchesTrueCost && matchesTier && matchesMetrics;
     })
     .sort((a, b) => {
       if (sortBy === 'price') return a.price - b.price;
@@ -104,7 +111,12 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
     k => metrics[k] !== 'any'
   );
   const hasPriceFilter = minPrice > 0 || maxPrice < 3000;
-  const hasActiveFilters = (!!category && category !== 'All') || hasPriceFilter || activeMetricChips.length > 0;
+  const hasActiveFilters =
+    (!!category && category !== 'All') ||
+    hasPriceFilter ||
+    Boolean(maxTrueCost) ||
+    fixableTier !== 'any' ||
+    activeMetricChips.length > 0;
 
   return (
     <div className="page-container" style={{ paddingTop: 20 }}>
@@ -126,6 +138,10 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
             setMinPrice(min);
             setMaxPrice(max);
           }}
+          maxTrueCost={maxTrueCost}
+          onMaxTrueCostChange={setMaxTrueCost}
+          fixableTier={fixableTier}
+          onFixableTierChange={setFixableTier}
           metrics={metrics}
           onMetricChange={(key, val) => setMetrics(prev => ({ ...prev, [key]: val }))}
           onReset={handleReset}
@@ -162,6 +178,20 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
                   label={`$${minPrice.toLocaleString()} – $${maxPrice.toLocaleString()}`}
                   selected
                   onClick={() => { setMinPrice(0); setMaxPrice(3000); }}
+                />
+              )}
+              {maxTrueCost && (
+                <Tag
+                  label={`True Cost ≤ $${maxTrueCost}/yr`}
+                  selected
+                  onClick={() => setMaxTrueCost(null)}
+                />
+              )}
+              {fixableTier !== 'any' && (
+                <Tag
+                  label={`Fixable by Tier ${fixableTier}`}
+                  selected
+                  onClick={() => setFixableTier('any')}
                 />
               )}
               {activeMetricChips.map(key => (

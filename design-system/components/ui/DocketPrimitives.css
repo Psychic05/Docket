@@ -973,6 +973,33 @@ svg.lucide {
   margin-top: 0;
 }
 
+/* --- COMPARISON BARS (Figma: 845:108 — 2 × 16×32px vertical bars, 8px gap, 2px radius) --- */
+.dk-comp-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--space-sm); /* 8px */
+  height: 32px;
+  flex-shrink: 0;
+}
+.dk-comp-bar {
+  width: 16px;
+  border-radius: var(--radius-md); /* 2px */
+  border: var(--border-width-sm) solid var(--border-default);
+  display: block;
+}
+.dk-comp-bar--default {
+  background: var(--surface-default-secondary);
+  border-color: var(--border-default);
+}
+.dk-comp-bar--more {
+  background: var(--surface-success);
+  border-color: var(--border-success);
+}
+.dk-comp-bar--less {
+  background: var(--surface-error);
+  border-color: var(--border-error);
+}
+
 /* --- DIALOG SHELL (Strictly flat, 8px radius, 2px border) --- */
 .dk-backdrop {
   position: fixed;

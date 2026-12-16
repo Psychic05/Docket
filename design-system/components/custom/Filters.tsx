@@ -12,6 +12,8 @@ export interface FilterMetricValues {
   repairSimplicity: MetricThreshold;
 }
 
+export type FixableTierFilter = 'any' | '1' | '2' | '3';
+
 export interface FiltersProps {
   category: string;
   onCategoryChange: (category: string) => void;
@@ -20,6 +22,10 @@ export interface FiltersProps {
   maxPrice: number;
   priceBounds?: [number, number];
   onPriceChange: (min: number, max: number) => void;
+  maxTrueCost?: number | null;
+  onMaxTrueCostChange?: (val: number | null) => void;
+  fixableTier?: FixableTierFilter;
+  onFixableTierChange?: (tier: FixableTierFilter) => void;
   metrics: FilterMetricValues;
   onMetricChange: (key: keyof FilterMetricValues, value: MetricThreshold) => void;
   onReset: () => void;
@@ -49,6 +55,10 @@ export const Filters: React.FC<FiltersProps> = ({
   maxPrice,
   priceBounds = [0, 3000],
   onPriceChange,
+  maxTrueCost = null,
+  onMaxTrueCostChange,
+  fixableTier = 'any',
+  onFixableTierChange,
   metrics,
   onMetricChange,
   onReset,
@@ -131,6 +141,38 @@ export const Filters: React.FC<FiltersProps> = ({
           />
         </div>
       </div>
+
+      {onMaxTrueCostChange && (
+        <div className="dk-filter-metric">
+          <Label showInfo>Max True Cost / Yr ($)</Label>
+          <Field
+            value={maxTrueCost ? String(maxTrueCost) : ''}
+            placeholder="e.g. 200"
+            inputMode="numeric"
+            aria-label="Maximum true cost per year"
+            onChange={v => {
+              const num = parseInt(v.replace(/[^0-9]/g, ''), 10);
+              onMaxTrueCostChange(Number.isNaN(num) ? null : num);
+            }}
+          />
+        </div>
+      )}
+
+      {onFixableTierChange && (
+        <div className="dk-filter-metric" title="Show products maintainable at or below your repair skill tier">
+          <Label showInfo>Fixable By Tier</Label>
+          <ButtonGroup
+            value={fixableTier}
+            onChange={v => onFixableTierChange(v as FixableTierFilter)}
+            options={[
+              { value: 'any', label: 'Any' },
+              { value: '1', label: 'T1' },
+              { value: '2', label: 'T2' },
+              { value: '3', label: 'T3' },
+            ]}
+          />
+        </div>
+      )}
 
       <div className="dk-filters__metrics">
         {METRIC_FIELDS.map(m => (
