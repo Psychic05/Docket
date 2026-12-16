@@ -945,6 +945,14 @@ export const SpecimenApp: React.FC = () => {
                   </div>
                 </div>
                 <div>
+                  <span className="spec-matrix-label" style={{ display: 'block', marginBottom: 10 }}>Status=Hover (16:9 · 4:3 · 1:1)</span>
+                  <div style={{ display: 'flex', gap: 20, alignItems: 'flex-end', flexWrap: 'wrap' }}>
+                    <div style={{ width: 220 }}><Thumbnail aspectRatio="16:9" status="hover" alt="16:9 hover" glyph="16:9" tint="#E8EDFB" /></div>
+                    <div style={{ width: 180 }}><Thumbnail aspectRatio="4:3" status="hover" alt="4:3 hover" glyph="4:3" tint="#E8EDFB" /></div>
+                    <div style={{ width: 140 }}><Thumbnail aspectRatio="1:1" status="hover" alt="1:1 hover" glyph="1:1" tint="#E8EDFB" /></div>
+                  </div>
+                </div>
+                <div>
                   <span className="spec-matrix-label" style={{ display: 'block', marginBottom: 10 }}>Status=Upload (16:9 · 4:3 · 1:1)</span>
                   <div style={{ display: 'flex', gap: 20, alignItems: 'flex-end', flexWrap: 'wrap' }}>
                     <div style={{ width: 220 }}><Thumbnail aspectRatio="16:9" status="upload" alt="16:9 upload" onUpload={() => {}} /></div>

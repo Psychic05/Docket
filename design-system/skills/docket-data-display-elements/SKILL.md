@@ -118,8 +118,8 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 - **`.avatar-item` Properties:** `↪ Initials#318:6` (`TEXT`, `"CP"`, max 2 chars when no image fill).
 
 ### 3.8 `Thumbnail` (`346:1379` — `COMPONENT_SET`)
-- **Usage:** Responsive image container organized by aspect ratio.
-- **Variants (`Aspect Ratio` — `3`):** `16:9` (default), `1:1`, `4:3`.
+- **Usage:** Responsive image container organized by aspect ratio (`Border Radius/Md`, `2px`). On hover (`Status=Hover`), border transitions from `border/default` to `border/action-hover` (`#173EAD`).
+- **Variants (`Aspect Ratio` × `Status` — `9` total):** `16:9` | `4:3` | `1:1` × `Filled` | `Hover` (`804:11120`, `804:11121`, `804:11122`) | `Empty` (upload button).
 
 ### 3.9 `Pros/Cons` (`561:3953` — `COMPONENT_SET`)
 - **Usage:** Displays product pros and cons inside other components (like `Product Card` / `Review Card`) or standalone. Uses `12px` (`Spacing/md`) vertical gap between the Pro and Con rows across all padding variants.

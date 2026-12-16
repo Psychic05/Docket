@@ -1557,8 +1557,9 @@ svg.lucide {
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
-.dk-thumb.is-clickable { cursor: pointer; }
-.dk-thumb.is-clickable:hover { border-color: var(--border-action); }
+.dk-thumb.is-clickable { cursor: pointer; transition: border-color 0.12s ease; }
+.dk-thumb.is-clickable:hover,
+.dk-thumb.is-hover { border-color: var(--border-action-hover); }
 .dk-thumb__img { width: 100%; height: 100%; object-fit: cover; }
 .dk-thumb__glyph { font-family: var(--font-heading); font-size: var(--body-sm-size); color: var(--text-caption); }
 

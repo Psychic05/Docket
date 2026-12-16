@@ -6,9 +6,9 @@ import './DocketPrimitives.css';
 /**
  * Docket `Thumbnail` (Figma: 346:1379 — COMPONENT_SET)
  *
- * Variants (6):
+ * Variants (9):
  * - `aspectRatio`: `'16:9'` | `'4:3'` | `'1:1'`
- * - `status`: `'filled'` | `'upload'` (centered Outline Button + Upload icon on checkerboard/neutral ground)
+ * - `status`: `'filled'` | `'hover'` (`border/action-hover`) | `'upload'` (centered Outline Button + Upload icon)
  */
 export interface ThumbnailProps {
   src?: string;
@@ -17,7 +17,7 @@ export interface ThumbnailProps {
   tint?: string;
   size?: 'sm' | 'md' | 'lg';
   aspectRatio?: '16:9' | '4:3' | '1:1';
-  status?: 'filled' | 'upload';
+  status?: 'filled' | 'hover' | 'upload';
   uploadLabel?: string;
   onClick?: () => void;
   onUpload?: () => void;
@@ -45,10 +45,11 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
           : `dk-thumb--${size}`;
 
   const isUpload = status === 'upload';
+  const isHover = status === 'hover';
 
   return (
     <div
-      className={`dk-thumb ${ratioClass} ${isUpload ? 'dk-thumb--upload' : ''} ${!isUpload && onClick ? 'is-clickable' : ''}`}
+      className={`dk-thumb ${ratioClass} ${isUpload ? 'dk-thumb--upload' : ''} ${isHover ? 'is-hover' : ''} ${!isUpload && onClick ? 'is-clickable' : ''}`}
       style={tint ? { background: tint } : undefined}
       role={!isUpload && onClick ? 'button' : undefined}
       tabIndex={!isUpload && onClick ? 0 : undefined}

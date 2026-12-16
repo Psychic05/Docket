@@ -6,7 +6,7 @@ description: Hub rules, visual grammar, component pairing matrix, content/access
 # docket-design-system (`Docket_Proto` — System Grammar & Hub)
 
 > **Figma Source:** `Docket_Proto` (`fileKey: 6df8vFHs9fIKwtwpfhfjIG`)
-> **Role:** This is the **Hub** skill for the Docket design system. It defines *how* tokens and components combine into consistent screens. For exact variable IDs, type style values, and component variant specs, route to the 6 spoke skills below.
+> **Role:** This is the **Hub** skill for the Docket design system. It defines *how* tokens and components combine into consistent screens. For exact variable IDs, type style values, and component variant specs, route to the 7 spoke skills below.
 
 ---
 
@@ -21,7 +21,8 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 | Inputs, selects, menus, toggles | `docket-form-elements` | `Label`, `Field`, `Input`, `Menu`, `Dropdown`, `Checkbox`, `Radio Button`, `Switch`, `Text Area`. |
 | CTAs, links, tabs, navbars, pagination, footer | `docket-navigation-elements` | `Button`, `Button Group`, `Icon Button`, `Link`, `Breadcrumb`, `Tab Bar`, `Navbar`, `Pagination Bar`, `Footer`. |
 | Status pills, chips, tables, info cards, media, empty states | `docket-data-display-elements` | `Badge`, `Tag`, `Carousel`, `Progress Bar`, `Info Card` *(formerly `Popup`, 10 variants)*, `Table`, `Avatar`, `Thumbnail`, `Pros/Cons`, `Empty State`. |
-| Domain cards, metrics, filters, dialogs & flows | `docket-custom-components` | `Compare Float`, `Metrics`, `Product Card`, `Review Card`, `Profile-bar`, `Filters` (`→ CUSTOM COMPONENTS`), plus fixed-size `→ FLOWS` (`Signup-Login`, `Onboarding`, `Add product`, `Write Review`, `Add Variant`, `Report Product`, `Report Review`, `Reply`). |
+| Domain cards, metrics, profile bar & filters | `docket-custom-components` | `Compare Float`, `Metrics`, `Product Card`, `Review Card`, `Profile-bar`, `Filters` (`→ CUSTOM COMPONENTS`). |
+| Multi-step modal dialogs & inner `.item` sets | `docket-flow-components` | Fixed-size `→ FLOWS`: `Signup-Login`, `Onboarding`, `Add product`, `Write Review`, `Add Variant`, `Report Product`, `Report Review`, `Reply` + their `.item` step sets. |
 
 ---
 

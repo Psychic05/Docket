@@ -198,12 +198,12 @@
   color: var(--text-caption);
 }
 
-/* --- PRODUCT CARD (Figma: 433:2791 Grid / 459:11817 List / Compact — 16px pad, 16px thumb-header gap, 20px section gaps) --- */
+/* --- PRODUCT CARD (Figma: 433:2791 Grid / 459:11817 List / Compact — 12px Spacing/md pad, 16px thumb-header gap, 20px section gaps) --- */
 .dk-pcard {
   background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
   border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner + 2px border */
-  padding: var(--space-lg); /* 16px (Spacing/lg) */
+  padding: var(--space-md); /* 12px (Spacing/md) */
   display: flex;
   flex-direction: column;
   gap: var(--space-lg); /* 16px (Spacing/lg) between Thumbnail and title/header */
@@ -217,7 +217,7 @@
   flex-direction: row;
   align-items: stretch;
   gap: var(--space-xl); /* 20px (Spacing/xl) */
-  padding: var(--space-lg); /* 16px (Spacing/lg) */
+  padding: var(--space-md); /* 12px (Spacing/md) */
 }
 .dk-pcard__top {
   display: flex;
