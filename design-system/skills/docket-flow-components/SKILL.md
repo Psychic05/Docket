@@ -18,8 +18,8 @@ description: >-
 
 1. **Fixed Dialog Dimensions (Never Jump Size):** Every flow dialog uses a fixed outer `DialogShell` width and height that **never changes between steps**. Only the nested inner `.item` variant swaps inside the shell.
 2. **Outer Shell vs. Inner `.item` Split:**
-   - **Outer Shell (`Public`):** `surface/default-primary` (`#FFFFFF`), `2px` (`Border Width/Md`) `OUTSIDE` stroke (`border/default`), `8px` (`Border Radius/Xl`) inner corner radius, `20px`–`24px` outer padding, `0` drop shadow, top-right close `Icon Button`.
-   - **Inner `.item` Set (`Internal`, dot-prefixed `.`):** Bare `0px`-padding step variants sized to fit inside their parent shell. **Never** place `.item` sets standalone on a page without their outer dialog shell.
+   - **Outer Shell (`Public`):** `surface/default-primary` (`#FFFFFF`), `2px` (`Border Width/Md`) `OUTSIDE` stroke (`border/default`), `8px` (`Border Radius/Xl`) inner corner radius, **`20px` (`Spacing/xl`) outer padding on all 4 sides**, `0` drop shadow, top-right `36×36` close `Icon Button` at `20px` inset.
+   - **Inner `.item` Set (`Internal`, dot-prefixed `.`):** Bare `0px`-padding step variants using `SPACE_BETWEEN` between the top `Content` stack (`44px` gap on Onboarding / Write Review / Add Variant / Report Product / Report Review / Reply; `60px` gap on Add Product) and bottom `Actions` row (`12px` gap, right-aligned). **Never** place `.item` sets standalone on a page without their outer dialog shell.
 3. **Inline Feedback via `Info Card` (`Type=Info`):** Use `Info Card` (`573:4795`, `Type=Info`) inside flow steps for duplicate detection (`Tone=Info`), preview summaries (`Tone=Default`), submission confirmations (`Tone=Success`), and moderation notices (`Tone=Warning`). Never build ad-hoc callout boxes.
 4. **Unified Metric & Category Rules:**
    - All durability metrics use positive polarity (`Monetary Repair Value`, `Fix Speed`, `Repair Safety`, `Repair Simplicity` — higher = better).
@@ -36,7 +36,7 @@ description: >-
 | **`Add product`** | `701:8195` | **`520 × 640`** | `.add-product items` (`701:8128`, `480×600`) | Search empty/not-found state or Navbar `+ Add Product`. |
 | **`Write Review`** *(Figma: `Review`)* | `706:11534` | **`520 × 760`** | `.review-items` (`704:1961`, `480×720`) | Product Page → `Write a Review` (next to Verified Owner Reviews). |
 | **`Add Variant`** | `712:14020` | **`520 × 660`** | `.add-variant-items` (`710:1733`, `480×620`) | Product Page → `+ Add Variant` next to variant selector. |
-| **`Report Product`** | `710:1881` | **`440 × 672`** | `.report-product-items` (`400×632`) | Product Page → `Report` in Specs section. |
+| **`Report Product`** | `712:14018` | **`440 × 672`** | `.report-product-items` (`710:1881`, `400×632`) | Product Page → `Report` in Specs section. |
 | **`Report Review`** | `712:13977` | **`440 × 480`** | `.report-review-items` (`710:1977`, `400×440`) | Review Card → `Report` action. |
 | **`Reply`** | `710:2039` | **`520 × 456`** | `.reply-items` (`480×416`) | Review Card → `Reply` Outline button. |
 

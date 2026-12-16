@@ -75,29 +75,28 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
 
   return (
     <DialogShell flow="onboarding" onClose={onClose}>
-      <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
-
       {step === 'q1' && (
         <>
-          <div>
-            <h2 className="t-h6">When a device stops working, what do you usually do?</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Pick the option closest to your real instinct.
-            </p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <RadioButtonLabel
-              name="q1"
-              checked={q1 === 'replace'}
-              onChange={() => setQ1('replace')}
-              label="Use a workaround, claim warranty, take it to a shop, or replace it"
-            />
-            <RadioButtonLabel
-              name="q1"
-              checked={q1 === 'fix'}
-              onChange={() => setQ1('fix')}
-              label="Look up a fix (YouTube / Reddit) and try fixing it myself"
-            />
+          <div className="dk-flow-content">
+            <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
+            <div className="dk-flow-header">
+              <h2 className="t-h6">When a device stops working, what do you usually do?</h2>
+              <p className="t-body-sm dk-flow-subtitle">Pick the option closest to your real instinct.</p>
+            </div>
+            <div className="dk-flow-body">
+              <RadioButtonLabel
+                name="q1"
+                checked={q1 === 'replace'}
+                onChange={() => setQ1('replace')}
+                label="Use a workaround, claim warranty, take it to a shop, or replace it"
+              />
+              <RadioButtonLabel
+                name="q1"
+                checked={q1 === 'fix'}
+                onChange={() => setQ1('fix')}
+                label="Look up a fix (YouTube / Reddit) and try fixing it myself"
+              />
+            </div>
           </div>
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={() => setStep(q1 === 'replace' ? 'q2a' : 'q2b')}>
@@ -109,25 +108,28 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
 
       {step === 'q2a' && (
         <>
-          <div>
-            <h2 className="t-h6">Have you ever opened a device to swap a part yourself?</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Examples: RAM/SSD upgrade, battery swap, or cabin air filter.
-            </p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <RadioButtonLabel
-              name="q2a"
-              checked={q2a === 'never'}
-              onChange={() => setQ2a('never')}
-              label="No, never — I prefer a shop, warranty, or replacement"
-            />
-            <RadioButtonLabel
-              name="q2a"
-              checked={q2a === 'quick'}
-              onChange={() => setQ2a('quick')}
-              label="Yes, simple swaps under an hour when risk is low"
-            />
+          <div className="dk-flow-content">
+            <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
+            <div className="dk-flow-header">
+              <h2 className="t-h6">Have you ever opened a device to swap a part yourself?</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Examples: RAM/SSD upgrade, battery swap, or cabin air filter.
+              </p>
+            </div>
+            <div className="dk-flow-body">
+              <RadioButtonLabel
+                name="q2a"
+                checked={q2a === 'never'}
+                onChange={() => setQ2a('never')}
+                label="No, never — I prefer a shop, warranty, or replacement"
+              />
+              <RadioButtonLabel
+                name="q2a"
+                checked={q2a === 'quick'}
+                onChange={() => setQ2a('quick')}
+                label="Yes, simple swaps under an hour when risk is low"
+              />
+            </div>
           </div>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Back</Button>
@@ -140,25 +142,28 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
 
       {step === 'q2b' && (
         <>
-          <div>
-            <h2 className="t-h6">Which of these tools do you own and have used?</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>Select all that apply.</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {[
-              ['basic', 'Basic screwdrivers, Allen keys, pliers, or tape'],
-              ['precision', 'Precision electronics kit or pry tools'],
-              ['solder', 'Soldering iron, heat gun, or multimeter'],
-              ['mech', 'Car jack, torque wrench, or mechanical tools'],
-              ['none', 'None of these'],
-            ].map(([id, label]) => (
-              <CheckboxLabel
-                key={id}
-                checked={tools.includes(id)}
-                onChange={() => toggleItem(tools, setTools, id)}
-                label={label}
-              />
-            ))}
+          <div className="dk-flow-content">
+            <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
+            <div className="dk-flow-header">
+              <h2 className="t-h6">Which of these tools do you own and have used?</h2>
+              <p className="t-body-sm dk-flow-subtitle">Select all that apply.</p>
+            </div>
+            <div className="dk-flow-body">
+              {[
+                ['basic', 'Basic screwdrivers, Allen keys, pliers, or tape'],
+                ['precision', 'Precision electronics kit or pry tools'],
+                ['solder', 'Soldering iron, heat gun, or multimeter'],
+                ['mech', 'Car jack, torque wrench, or mechanical tools'],
+                ['none', 'None of these'],
+              ].map(([id, label]) => (
+                <CheckboxLabel
+                  key={id}
+                  checked={tools.includes(id)}
+                  onChange={() => toggleItem(tools, setTools, id)}
+                  label={label}
+                />
+              ))}
+            </div>
           </div>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Back</Button>
@@ -169,24 +174,27 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
 
       {step === 'q3b' && (
         <>
-          <div>
-            <h2 className="t-h6">Which repairs have you actually completed yourself?</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>Select all that apply.</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {[
-              ['sw', 'Software / driver troubleshooting or OS resets'],
-              ['plug', 'Cleaning fans or swapping plug-and-play parts (RAM, SSD)'],
-              ['sealed', 'Opening glued/sealed devices or swapping internal screens'],
-              ['solder', 'Multi-part diagnostics or soldering components'],
-            ].map(([id, label]) => (
-              <CheckboxLabel
-                key={id}
-                checked={repairs.includes(id)}
-                onChange={() => toggleItem(repairs, setRepairs, id)}
-                label={label}
-              />
-            ))}
+          <div className="dk-flow-content">
+            <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
+            <div className="dk-flow-header">
+              <h2 className="t-h6">Which repairs have you actually completed yourself?</h2>
+              <p className="t-body-sm dk-flow-subtitle">Select all that apply.</p>
+            </div>
+            <div className="dk-flow-body">
+              {[
+                ['sw', 'Software / driver troubleshooting or OS resets'],
+                ['plug', 'Cleaning fans or swapping plug-and-play parts (RAM, SSD)'],
+                ['sealed', 'Opening glued/sealed devices or swapping internal screens'],
+                ['solder', 'Multi-part diagnostics or soldering components'],
+              ].map(([id, label]) => (
+                <CheckboxLabel
+                  key={id}
+                  checked={repairs.includes(id)}
+                  onChange={() => toggleItem(repairs, setRepairs, id)}
+                  label={label}
+                />
+              ))}
+            </div>
           </div>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q2b')}>Back</Button>
@@ -197,23 +205,26 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onClose, onSaveTier }) =
 
       {step === 'result' && (
         <>
-          <div>
-            <h2 className="t-h5">{TIER_META[tier].title}</h2>
-            <p className="t-body-sm" style={{ marginTop: 6, color: 'var(--text-caption)' }}>
-              {TIER_META[tier].desc}
-            </p>
+          <div className="dk-flow-content">
+            <ProgressBar label={progressMap[step].label} percent={progressMap[step].pct} />
+            <div className="dk-flow-header">
+              <h2 className="t-h5">{TIER_META[tier].title}</h2>
+              <p className="t-body-sm dk-flow-subtitle">{TIER_META[tier].desc}</p>
+            </div>
+            <div className="dk-flow-body dk-flow-body--8">
+              <InfoCard
+                inline
+                type="info"
+                tone="info"
+                title="What this unlocks on Docket"
+                pillLabel={TIER_META[tier].short}
+              >
+                {UNLOCKS[tier].map(line => (
+                  <span key={line} className="t-body-sm">• {line}</span>
+                ))}
+              </InfoCard>
+            </div>
           </div>
-          <InfoCard
-            inline
-            type="info"
-            tone="info"
-            title="What this unlocks on Docket"
-            pillLabel={TIER_META[tier].short}
-          >
-            {UNLOCKS[tier].map(line => (
-              <span key={line} className="t-body-sm">• {line}</span>
-            ))}
-          </InfoCard>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Retake Quiz</Button>
             <Button variant="fill" onClick={() => onSaveTier(tier)}>Save Tier & Continue</Button>

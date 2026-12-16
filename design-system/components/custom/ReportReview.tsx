@@ -17,29 +17,31 @@ export const ReportReview: React.FC<ReportReviewProps> = ({ review, onClose, onS
     <DialogShell flow="report-review" onClose={onClose}>
       {step === 'reason' && (
         <>
-          <div>
-            <h2 className="t-h6">Report review</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Why are you flagging this review?
-            </p>
-          </div>
-          <InfoCard
-            inline
-            type="info"
-            tone="default"
-            title={`Review by ${review.handle}`}
-            message={`"${review.body.slice(0, 88)}${review.body.length > 88 ? '…' : ''}"`}
-          />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {['Not firsthand ownership', 'Spam or promotional content', 'Harassment or abusive language', 'Wrong product / off-topic'].map(r => (
-              <RadioButtonLabel
-                key={r}
-                name="rev-reason"
-                checked={reason === r}
-                onChange={() => setReason(r)}
-                label={r}
+          <div className="dk-flow-content">
+            <div className="dk-flow-header dk-flow-header--tight">
+              <h2 className="t-h6">Report review</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Why are you flagging this review?
+              </p>
+            </div>
+            <div className="dk-flow-body">
+              <InfoCard
+                inline
+                type="info"
+                tone="default"
+                title={`Review by ${review.handle}`}
+                message={`"${review.body.slice(0, 88)}${review.body.length > 88 ? '…' : ''}"`}
               />
-            ))}
+              {['Not firsthand ownership', 'Spam or promotional content', 'Harassment or abusive language', 'Wrong product / off-topic'].map(r => (
+                <RadioButtonLabel
+                  key={r}
+                  name="rev-reason"
+                  checked={reason === r}
+                  onChange={() => setReason(r)}
+                  label={r}
+                />
+              ))}
+            </div>
           </div>
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={() => setStep('context')}>Continue</Button>
@@ -48,13 +50,17 @@ export const ReportReview: React.FC<ReportReviewProps> = ({ review, onClose, onS
       )}
       {step === 'context' && (
         <>
-          <div>
-            <h2 className="t-h6">Additional context</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Optional note to help moderators review your report.
-            </p>
+          <div className="dk-flow-content">
+            <div className="dk-flow-header dk-flow-header--tight">
+              <h2 className="t-h6">Additional context</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Optional note to help moderators review your report.
+              </p>
+            </div>
+            <div className="dk-flow-body dk-flow-body--12">
+              <TextArea label="Details (optional)" value={note} onChange={setNote} placeholder="Share why this review violates Docket guidelines..." rows={4} />
+            </div>
           </div>
-          <TextArea label="Details (optional)" value={note} onChange={setNote} placeholder="Share why this review violates Docket guidelines..." rows={4} />
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('reason')}>Back</Button>
             <Button variant="fill" onClick={() => { setStep('done'); onSubmitted(); }}>Submit Report</Button>
@@ -63,21 +69,25 @@ export const ReportReview: React.FC<ReportReviewProps> = ({ review, onClose, onS
       )}
       {step === 'done' && (
         <>
-          <div>
-            <h2 className="t-h5">Report submitted</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Thank you for helping keep Docket reviews trustworthy.
-            </p>
+          <div className="dk-flow-content">
+            <div className="dk-flow-header dk-flow-header--tight">
+              <h2 className="t-h5">Report submitted</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Thank you for helping keep Docket reviews trustworthy.
+              </p>
+            </div>
+            <div className="dk-flow-body dk-flow-body--12">
+              <InfoCard
+                inline
+                type="info"
+                tone="warning"
+                title="Flagged review queued"
+                pillLabel="Under Review"
+                pillTone="warning"
+                message="Our moderation queue will inspect this review shortly."
+              />
+            </div>
           </div>
-          <InfoCard
-            inline
-            type="info"
-            tone="warning"
-            title="Flagged review queued"
-            pillLabel="Under Review"
-            pillTone="warning"
-            message="Our moderation queue will inspect this review shortly."
-          />
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={onClose}>Done</Button>
           </div>

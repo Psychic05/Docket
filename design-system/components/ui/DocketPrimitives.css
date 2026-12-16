@@ -991,18 +991,19 @@ svg.lucide {
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  padding: var(--layout-gap); /* 24px */
+  padding: var(--space-xl); /* 20px — exact Figma flow shell padding */
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl); /* 20px */
+  justify-content: space-between;
+  gap: var(--space-lg); /* 16px */
 }
 .dk-dialog--sm { max-width: 400px; }
 .dk-dialog--md { max-width: 480px; }
 .dk-dialog--lg { max-width: 560px; }
 
 /* Fixed Figma flow dialog dimensions (never jump size between steps) */
-.dk-dialog--flow-signup         { width: 360px; max-width: calc(100vw - 32px); height: 572px; }
+.dk-dialog--flow-signup         { width: 360px; max-width: calc(100vw - 32px); height: 572px; justify-content: center; }
 .dk-dialog--flow-onboarding     { width: 420px; max-width: calc(100vw - 32px); height: 510px; }
 .dk-dialog--flow-add-product    { width: 520px; max-width: calc(100vw - 32px); height: 640px; }
 .dk-dialog--flow-review         { width: 520px; max-width: calc(100vw - 32px); height: 760px; }
@@ -1013,17 +1014,55 @@ svg.lucide {
 
 .dk-dialog__close {
   position: absolute;
-  top: var(--space-lg);
-  right: var(--space-lg);
+  top: var(--space-xl);
+  right: var(--space-xl);
+  z-index: 2;
 }
 .dk-dialog__actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-md);
-  margin-top: auto;
-  padding-top: var(--space-sm);
+  gap: var(--space-md); /* 12px */
+  flex-shrink: 0;
 }
+
+/* 1:1 Figma flow step layout primitives */
+.dk-flow-content {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  min-height: 0;
+}
+.dk-flow-content--lg { gap: 60px; }
+.dk-flow-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md); /* 12px */
+  padding-right: 40px; /* clear top-right close IconButton */
+}
+.dk-flow-header--sm { gap: 6px; }
+.dk-flow-header--tight { gap: var(--space-xs); /* 4px */ }
+.dk-flow-subtitle {
+  color: var(--text-caption);
+  margin: 0;
+}
+.dk-flow-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg); /* 16px */
+}
+.dk-flow-body--8  { gap: var(--space-sm); }
+.dk-flow-body--10 { gap: 10px; }
+.dk-flow-body--12 { gap: var(--space-md); }
+.dk-flow-body--14 { gap: 14px; }
+.dk-flow-body--20 { gap: var(--space-xl); }
+.dk-flow-body--24 { gap: var(--layout-gap); }
+.dk-signup-step {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.dk-signup-step--success { gap: 48px; }
 
 /* --- INFO CARD / POPUP (Figma: 573:4795 — Type=Snackbar | Info × Tone=Default | Info | Error | Success | Warning) --- */
 .dk-popup {

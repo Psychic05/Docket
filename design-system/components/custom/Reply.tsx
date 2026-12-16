@@ -22,14 +22,18 @@ export const Reply: React.FC<ReplyProps> = ({ review, onClose, onPostReply }) =>
     <DialogShell flow="reply" onClose={onClose}>
       {!posted ? (
         <>
-          <div>
-            <h2 className="t-h6">Reply to {review.handle}</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Ask a follow-up question or share a related ownership tip.
-            </p>
+          <div className="dk-flow-content">
+            <div className="dk-flow-header dk-flow-header--tight">
+              <h2 className="t-h6">Reply to {review.handle}</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Ask a follow-up question or share a related ownership tip.
+              </p>
+            </div>
+            <div className="dk-flow-body">
+              <InfoCard inline type="info" tone="default" message={`"${review.pro}"`} />
+              <TextArea label="Your reply" value={body} onChange={setBody} placeholder="Write a helpful follow-up or question..." />
+            </div>
           </div>
-          <InfoCard inline type="info" tone="default" message={`"${review.pro}"`} />
-          <TextArea label="Your reply" value={body} onChange={setBody} placeholder="Write a helpful follow-up or question..." />
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={onClose}>Cancel</Button>
             <Button variant="fill" disabled={!body.trim()} onClick={handleSubmit}>Post Reply</Button>
@@ -37,10 +41,14 @@ export const Reply: React.FC<ReplyProps> = ({ review, onClose, onPostReply }) =>
         </>
       ) : (
         <>
-          <h2 className="t-h5">Reply posted</h2>
-          <p className="t-body-sm" style={{ color: 'var(--text-caption)' }}>
-            Your reply is now live under {review.handle}'s review.
-          </p>
+          <div className="dk-flow-content">
+            <div className="dk-flow-header dk-flow-header--tight">
+              <h2 className="t-h5">Reply posted</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Your reply is now live under {review.handle}'s review.
+              </p>
+            </div>
+          </div>
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={onClose}>Done</Button>
           </div>

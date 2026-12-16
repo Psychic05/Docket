@@ -88,60 +88,61 @@ export const AddProduct: React.FC<AddProductProps> = ({
     setStep('success');
   };
 
+  const progressLabel =
+    step === 'name'
+      ? 'Step 1 of 3 · 33%'
+      : step === 'specs'
+      ? 'Step 2 of 3 · 66%'
+      : step === 'preview'
+      ? 'Step 3 of 3 · 100%'
+      : 'Complete · 100%';
+  const progressPct = step === 'name' ? 33 : step === 'specs' ? 66 : 100;
+
   return (
     <DialogShell flow="add-product" onClose={onClose}>
-      <ProgressBar
-        label={
-          step === 'name'
-            ? 'Step 1 of 3 · 33%'
-            : step === 'specs'
-            ? 'Step 2 of 3 · 66%'
-            : step === 'preview'
-            ? 'Step 3 of 3 · 100%'
-            : 'Complete · 100%'
-        }
-        percent={step === 'name' ? 33 : step === 'specs' ? 66 : 100}
-      />
-
       {step === 'name' && (
         <>
-          <div>
-            <h2 className="t-h6">Add a product</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Enter the full model name so we can check if it is already listed on Docket.
-            </p>
+          <div className="dk-flow-content dk-flow-content--lg">
+            <ProgressBar label={progressLabel} percent={progressPct} />
+            <div className="dk-flow-header dk-flow-header--sm">
+              <h2 className="t-h5">Add a product</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Enter the full model name so we can check if it is already listed on Docket.
+              </p>
+            </div>
+            <div className="dk-flow-body dk-flow-body--24">
+              <Input
+                label="Product name"
+                value={name}
+                onChange={setName}
+                placeholder="e.g. Bose QuietComfort Ultra or Dell XPS 14"
+                hint="Include brand and exact model number."
+                error={error}
+              />
+
+              {duplicate && (
+                <InfoCard inline type="info" tone="info">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>Already on Docket: {duplicate.name}</span>
+                    <Badge>{duplicate.category}</Badge>
+                  </div>
+                  <span className="t-body-sm">Open the existing listing instead of creating a duplicate.</span>
+                  <div style={{ marginTop: 4 }}>
+                    <Button variant="fill" onClick={() => onOpenProduct(duplicate.id)}>
+                      Open Product Page
+                    </Button>
+                  </div>
+                </InfoCard>
+              )}
+
+              <Dropdown
+                label="Category"
+                value={category}
+                onChange={v => setCategory(v as DocketCategory)}
+                options={DOCKET_CATEGORIES.map(c => ({ value: c, label: c }))}
+              />
+            </div>
           </div>
-
-          <Input
-            label="Product name"
-            value={name}
-            onChange={setName}
-            placeholder="e.g. Bose QuietComfort Ultra or Dell XPS 14"
-            hint="Include brand and exact model number."
-            error={error}
-          />
-
-          {duplicate && (
-            <InfoCard inline type="info" tone="info">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>Already on Docket: {duplicate.name}</span>
-                <Badge>{duplicate.category}</Badge>
-              </div>
-              <span className="t-body-sm">Open the existing listing instead of creating a duplicate.</span>
-              <div style={{ marginTop: 4 }}>
-                <Button variant="fill" onClick={() => onOpenProduct(duplicate.id)}>
-                  Open Product Page
-                </Button>
-              </div>
-            </InfoCard>
-          )}
-
-          <Dropdown
-            label="Category"
-            value={category}
-            onChange={v => setCategory(v as DocketCategory)}
-            options={DOCKET_CATEGORIES.map(c => ({ value: c, label: c }))}
-          />
 
           <div className="dk-dialog__actions">
             <Button variant="fill" onClick={handleContinueFromName}>Continue</Button>
@@ -151,27 +152,31 @@ export const AddProduct: React.FC<AddProductProps> = ({
 
       {step === 'specs' && (
         <>
-          <div>
-            <h2 className="t-h6">Enter product details</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Add the baseline manufacturer specs so owners can verify them.
-            </p>
+          <div className="dk-flow-content dk-flow-content--lg">
+            <ProgressBar label={progressLabel} percent={progressPct} />
+            <div className="dk-flow-header dk-flow-header--sm">
+              <h2 className="t-h5">Confirm product specs</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Add the baseline manufacturer specs so owners can verify them.
+              </p>
+            </div>
+            <div className="dk-flow-body dk-flow-body--24">
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                <Input label="Brand" value={brand} onChange={setBrand} placeholder="e.g. Dell" />
+                <Input label="Launch price (MSRP)" value={price} onChange={setPrice} placeholder="e.g. 1299" />
+              </div>
+
+              <Input label="Base Model / SKU (optional)" value={sku} onChange={setSku} placeholder="e.g. XPS14-9440" />
+
+              <TextArea
+                label="Key claimed specs"
+                value={claimedSpecs}
+                onChange={setClaimedSpecs}
+                placeholder="Battery life, weight, display, replaceable parts, warranty..."
+                hint="Manufacturer-claimed specs so owners can rate Claimed vs. Reality."
+              />
+            </div>
           </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            <Input label="Brand" value={brand} onChange={setBrand} placeholder="e.g. Dell" />
-            <Input label="Launch price (USD)" value={price} onChange={setPrice} placeholder="e.g. 1299" />
-          </div>
-
-          <Input label="Base Model / SKU (optional)" value={sku} onChange={setSku} placeholder="e.g. XPS14-9440" />
-
-          <TextArea
-            label="Claimed specs"
-            value={claimedSpecs}
-            onChange={setClaimedSpecs}
-            placeholder="Battery life, weight, display, replaceable parts, warranty..."
-            hint="Manufacturer-claimed specs so owners can rate Claimed vs. Reality."
-          />
 
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('name')}>Back</Button>
@@ -182,27 +187,31 @@ export const AddProduct: React.FC<AddProductProps> = ({
 
       {step === 'preview' && (
         <>
-          <div>
-            <h2 className="t-h6">Preview & publish</h2>
-            <p className="t-body-sm" style={{ marginTop: 4, color: 'var(--text-caption)' }}>
-              Confirm the listing details before publishing to Docket.
-            </p>
-          </div>
-
-          <InfoCard inline type="info" tone="default">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="t-body-lg" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</span>
-              <Badge>{category}</Badge>
+          <div className="dk-flow-content dk-flow-content--lg">
+            <ProgressBar label={progressLabel} percent={progressPct} />
+            <div className="dk-flow-header dk-flow-header--sm">
+              <h2 className="t-h5">Preview & publish</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Confirm the listing details before publishing to Docket.
+              </p>
             </div>
-            <span className="t-body-sm">Brand: {brand} · Launch MSRP: ${price} · SKU: {sku || 'STD-2026'}</span>
-            <span className="t-body-sm">Specs: {claimedSpecs || 'Standard factory specification'}</span>
-          </InfoCard>
+            <div className="dk-flow-body dk-flow-body--14">
+              <InfoCard inline type="info" tone="default">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="t-body-lg" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</span>
+                  <Badge>{category}</Badge>
+                </div>
+                <span className="t-body-sm">Brand: {brand} · Launch MSRP: ${price} · SKU: {sku || 'STD-2026'}</span>
+                <span className="t-body-sm">Specs: {claimedSpecs || 'Standard factory specification'}</span>
+              </InfoCard>
 
-          <CheckboxLabel
-            checked={confirmed}
-            onChange={setConfirmed}
-            label="I confirm these specs match the manufacturer's listing."
-          />
+              <CheckboxLabel
+                checked={confirmed}
+                onChange={setConfirmed}
+                label="I confirm these specs match the manufacturer's listing."
+              />
+            </div>
+          </div>
 
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('specs')}>Back</Button>
@@ -213,21 +222,27 @@ export const AddProduct: React.FC<AddProductProps> = ({
 
       {step === 'success' && (
         <>
-          <div>
-            <h2 className="t-h5">Product added to Docket</h2>
-            <p className="t-body-sm" style={{ marginTop: 6, color: 'var(--text-caption)' }}>
-              Your listing is live. Open the product page or post the first firsthand review.
-            </p>
-          </div>
-          <InfoCard inline type="info" tone="success">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <div>
-                <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</div>
-                <div className="t-body-sm">{category} · Ready for owner reviews</div>
-              </div>
-              <Badge tone="success">Published</Badge>
+          <div className="dk-flow-content dk-flow-content--lg">
+            <ProgressBar label={progressLabel} percent={progressPct} />
+            <div className="dk-flow-header dk-flow-header--sm">
+              <h2 className="t-h5">Product added to Docket</h2>
+              <p className="t-body-sm dk-flow-subtitle">
+                Your listing is live. Open the product page or post the first firsthand review.
+              </p>
             </div>
-          </InfoCard>
+            <div className="dk-flow-body dk-flow-body--14">
+              <InfoCard inline type="info" tone="success">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <div>
+                    <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</div>
+                    <div className="t-body-sm">{category} · Ready for owner reviews</div>
+                  </div>
+                  <Badge tone="success">Published</Badge>
+                </div>
+              </InfoCard>
+            </div>
+          </div>
+
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => onOpenProduct(createdId)}>Open Product Page</Button>
             <Button variant="fill" onClick={() => onStartReview(createdId)}>Write First Review</Button>
