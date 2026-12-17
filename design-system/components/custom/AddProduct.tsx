@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DOCKET_CATEGORIES, DocketCategory, Product } from '../../types/docket';
-import { Badge, Button, CheckboxLabel, DialogShell, Dropdown, InfoCard, Input, ProgressBar, TextArea } from '../ui';
+import { Badge, Button, CheckboxLabel, DialogShell, Dropdown, InfoCard, Input, ProgressBar } from '../ui';
 
 type AddStep = 'name' | 'specs' | 'preview' | 'success';
 
@@ -25,8 +25,9 @@ export const AddProduct: React.FC<AddProductProps> = ({
   const [name, setName] = useState(initialName);
   const [brand, setBrand] = useState('');
   const [category, setCategory] = useState<DocketCategory>('Laptops');
-  const [price, setPrice] = useState('999');
-  const [sku, setSku] = useState('');
+  const [releaseYear, setReleaseYear] = useState('2024');
+  const [variantName, setVariantName] = useState('14"');
+  const [price, setPrice] = useState('1199');
   const [claimedSpecs, setClaimedSpecs] = useState('');
   const [confirmed, setConfirmed] = useState(true);
   const [createdId, setCreatedId] = useState('');
@@ -54,7 +55,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
       name: name.trim(),
       brand: brand.trim() || name.trim().split(' ')[0],
       category,
-      releaseYear: 2026,
+      releaseYear: parseInt(releaseYear, 10) || 2026,
       price: numPrice,
       verifiedOwners: 1,
       topPro: 'Newly listed — awaiting firsthand owner pros',
@@ -64,7 +65,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
       imageTint: '#F4F4F5',
       imageGlyph: (brand || name).slice(0, 4).toUpperCase(),
       variants: [
-        { id: `${id}-base`, name: 'Base Configuration', sku: sku.trim() || 'STD-2026', price: numPrice },
+        { id: `${id}-base`, name: variantName.trim() || 'Base Configuration', sku: 'STD-2026', price: numPrice },
       ],
       metrics: [
         { label: 'Monetary Repair Value', score: 8.0, summary: 'Awaiting 6+ month ownership logs' },
@@ -157,23 +158,25 @@ export const AddProduct: React.FC<AddProductProps> = ({
             <div className="dk-flow-header dk-flow-header--sm">
               <h2 className="t-h5">Confirm product specs</h2>
               <p className="t-body-sm dk-flow-subtitle">
-                Add the baseline manufacturer specs so owners can verify them.
+                We pre-filled known specs for this model. Edit anything that looks off.
               </p>
             </div>
             <div className="dk-flow-body dk-flow-body--24">
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                <Input label="Brand" value={brand} onChange={setBrand} placeholder="e.g. Dell" />
-                <Input label="Launch price (MSRP)" value={price} onChange={setPrice} placeholder="e.g. 1299" />
+                <Input label="Brand" value={brand} onChange={setBrand} placeholder="ProBook" />
+                <Input label="Release year" value={releaseYear} onChange={setReleaseYear} placeholder="2024" />
               </div>
 
-              <Input label="Base Model / SKU (optional)" value={sku} onChange={setSku} placeholder="e.g. XPS14-9440" />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+                <Input label="Variant" value={variantName} onChange={setVariantName} placeholder='14"' />
+                <Input label="Launch price (MSRP)" value={price} onChange={setPrice} placeholder="$1,199" />
+              </div>
 
-              <TextArea
+              <Input
                 label="Key claimed specs"
                 value={claimedSpecs}
                 onChange={setClaimedSpecs}
-                placeholder="Battery life, weight, display, replaceable parts, warranty..."
-                hint="Manufacturer-claimed specs so owners can rate Claimed vs. Reality."
+                placeholder='14" OLED · 16GB RAM · 512GB SSD · 1.2kg'
               />
             </div>
           </div>
@@ -201,7 +204,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
                   <span className="t-body-lg" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</span>
                   <Badge>{category}</Badge>
                 </div>
-                <span className="t-body-sm">Brand: {brand} · Launch MSRP: ${price} · SKU: {sku || 'STD-2026'}</span>
+                <span className="t-body-sm">Brand: {brand} · {releaseYear} · Variant: {variantName || 'Base'} · Launch MSRP: ${price}</span>
                 <span className="t-body-sm">Specs: {claimedSpecs || 'Standard factory specification'}</span>
               </InfoCard>
 

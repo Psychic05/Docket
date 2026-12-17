@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         )}
 
-        {/* Right: Onboarding -> Exit to Home | Guest -> Compare, Sign Up, Log In | Logged In -> Compare, User IconButton */}
+        {/* Right: Onboarding -> Exit to Home | Home Guest -> Find My Tier, Compare, Sign Up, Log In | Default Guest -> Compare, Sign Up, Log In | Logged In -> Compare, User IconButton */}
         <nav className="dk-nav__actions" aria-label="Main navigation">
           {isOnboarding ? (
             <Button variant="transparent" onClick={() => onNavigate({ name: 'home' })}>
@@ -133,31 +133,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             </Button>
           ) : (
             <>
+              {!user.loggedIn && resolvedVariant === 'home' && onStartOnboarding && (
+                <Button variant="transparent" onClick={onStartOnboarding}>
+                  {user.tier ? TIER_META[user.tier].short : 'Find My Tier'}
+                </Button>
+              )}
+
               <Button variant="transparent" onClick={() => onNavigate({ name: 'compare' })}>
                 Compare{compareCount > 0 ? ` (${compareCount})` : ''}
               </Button>
 
               {!user.loggedIn ? (
                 <>
-                  {onStartOnboarding && (
-                    <Button variant="outline" onClick={onStartOnboarding}>
-                      {user.tier ? TIER_META[user.tier].short : 'Find My Tier'}
-                    </Button>
-                  )}
                   <Button variant="transparent" onClick={() => onOpenAuth('signup')}>
                     Sign Up
                   </Button>
                   <Button variant="fill" onClick={() => onOpenAuth('login')}>
                     Log In
                   </Button>
-                  <IconButton
-                    variant="transparent"
-                    aria-label="Guest Profile"
-                    title="Profile & Tier Settings"
-                    onClick={() => onNavigate({ name: 'profile' })}
-                  >
-                    <User size={20} />
-                  </IconButton>
                 </>
               ) : (
                 <IconButton

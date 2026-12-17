@@ -1086,7 +1086,20 @@ svg.lucide {
   flex-direction: column;
   gap: 40px;
 }
-.dk-signup-step--success { gap: 60px; }
+.dk-signup-step--anchored {
+  height: 100%;
+  justify-content: space-between;
+  padding-top: 51px;
+  gap: 20px;
+}
+.dk-signup-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.dk-signup-step__body--success {
+  gap: 60px;
+}
 
 /* --- INFO CARD / POPUP (Figma: 573:4795 — Type=Snackbar | Info × Tone=Default | Info | Error | Success | Warning) --- */
 .dk-popup {

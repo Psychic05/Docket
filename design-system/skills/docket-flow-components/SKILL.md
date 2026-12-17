@@ -46,7 +46,7 @@ description: >-
 
 ### 3.1 `Signup-Login` (`622:10644`, `360×572`) & `.signup-login-item` (`664:8154`)
 - **Code:** `design-system/components/custom/SignupLogin.tsx` (`flow="signup"`).
-- **Spacing:** `20px` outer shell padding; inner `.signup-login-item` (`320px`) uses **`40px`** vertical gap between major groups on `SignUp`, `LogIn`, `Verify-Number`, `Verify-Email`, `Password`, `Username`, and **`60px`** on `Success`; `20px` gap inside OAuth/input groups, `12px` gap on `OR` divider.
+- **Spacing:** `20px` outer shell padding; inner `.signup-login-item` (`320px`) uses **`40px`** vertical gap on `SignUp` & `LogIn` (placeholder-only `36px` inputs, no separate labels above) and `51px` top spacer + `SPACE_BETWEEN` bottom-anchored actions (`10px` gap) on `Verify-Number`, `Verify-Email`, `Password`, `Username` (`40px` body gap) and `Success` (`60px` body gap, `Home` + `Continue to Onboarding`).
 - **Steps (`7`):** `Type=SignUp` (`664:8148`), `Type=LogIn` (`664:8153`), `Type=Verify-Number` (`664:8149`), `Type=Verify-Email` (`664:8151`), `Type=Password` (`664:8147`), `Type=Username` (`664:8150`), `Type=Success` (`664:8152`).
 - **Deprecated (do not use):** Legacy `520×900` full-page Onboarding auth variants (`622:10642`, `622:10643`, `623:11326`).
 
@@ -57,7 +57,7 @@ description: >-
 
 ### 3.3 `Add product` (`701:8195`, `520×640`) & `.add-product items` (`701:8128`)
 - **Code:** `design-system/components/custom/AddProduct.tsx` (`flow="add-product"`).
-- **Steps (`3`, `480×600`):** `Type=Specs` (`701:8125`), `Type=Preview` (`701:8126`), `Type=Success` (`701:8127`).
+- **Steps (`3`, `480×600`):** `Type=Specs` (`701:8125` — Row 1: `Brand` + `Release year`, Row 2: `Variant` + `Launch price (MSRP)`, Row 3: single-line `Key claimed specs` `Input`), `Type=Preview` (`701:8126`), `Type=Success` (`701:8127`).
 - **Info Card usage:** Duplicate product alert (`Tone=Info`), listing preview card (`Tone=Default`), and created confirmation (`Tone=Success`).
 
 ### 3.4 `Write Review` (`706:11534`, `520×760`) & `.review-items` (`704:1961`)

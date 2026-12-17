@@ -106,10 +106,10 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - **Do:** Always use the built-in `Navbar` variants as designed.
   - **Don't:** Detach or invent ad-hoc navigation bars or custom icons.
 - **`Navbar` Variants (`5` — all `60px` height):**
-  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare, `Find My Tier` (guest Onboarding quiz), Sign Up, Log In, Guest Profile icon.
+  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare, Sign Up, Log In.
   - `Type=Default, Status=Logged In` (`430:2217`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare + User `Icon Button`.
   - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding header: Docket wordmark | `Exit to Home` transparent `Button`.
-  - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | Compare, `Find My Tier`, Sign Up, Log In, Guest Profile icon.
+  - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | `Find My Tier` (`Transparent`), Compare (`Transparent`), Sign Up (`Transparent`), Log In (`Fill`).
   - `Type=Home, Status=Logged In` (`627:5685`) — Authenticated Home landing (no inline search bar): Menu + Docket | Compare + User `Icon Button`.
 - **`.navbar-search` Variants (`2`):** `Type=Default` (`432:2287`, compact icon to conserve space), `Type=Expanded` (`432:2289`, open search field).
 

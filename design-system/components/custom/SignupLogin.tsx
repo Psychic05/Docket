@@ -85,17 +85,18 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
     <DialogShell flow="signup" onClose={onClose}>
       {step === 'entry' && (
         <div className="dk-signup-step">
-          <div className="dk-flow-header">
-            <h2 className="t-h4">{mode === 'signup' ? 'Join Docket' : 'Log In'}</h2>
-            <TabBar
-              value={mode}
-              onChange={v => { setMode(v as 'signup' | 'login'); setError(''); }}
-              tabs={[
-                { value: 'signup', label: 'Create Account' },
-                { value: 'login', label: 'Log In' },
-              ]}
-            />
-          </div>
+          <h2 className="t-h4" style={{ paddingRight: 40 }}>
+            {mode === 'signup' ? 'Join Docket' : 'Log In'}
+          </h2>
+
+          <TabBar
+            value={mode}
+            onChange={v => { setMode(v as 'signup' | 'login'); setError(''); }}
+            tabs={[
+              { value: 'signup', label: 'Create Account' },
+              { value: 'login', label: 'Log In' },
+            ]}
+          />
 
           <div className="dk-flow-body dk-flow-body--20">
             <Button variant="outline" fullWidth onClick={() => handleOAuth('Google')}>
@@ -112,33 +113,41 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
             <div style={{ flex: 1, height: 2, background: 'var(--border-default)' }} />
           </div>
 
-          <div className="dk-flow-body dk-flow-body--20">
-            <Input
-              label={mode === 'signup' ? 'Email or phone number' : 'Email, phone, or username'}
-              value={contact}
-              onChange={setContact}
-              placeholder={mode === 'signup' ? 'you@example.com' : 'you@example.com or @handle'}
-              error={error}
-            />
-            {mode === 'login' && (
+          {mode === 'signup' ? (
+            <>
               <Input
-                label="Password"
-                type="password"
-                value={password}
-                onChange={setPassword}
-                placeholder="Enter password"
+                value={contact}
+                onChange={setContact}
+                placeholder="Email or Number"
+                aria-label="Email or Number"
+                error={error}
               />
-            )}
-            {mode === 'signup' && (
               <CheckboxLabel
                 checked={agreed}
                 onChange={setAgreed}
-                label="I agree to post honest, firsthand reviews."
+                label="I agree to post honest, firsthand reviews"
               />
-            )}
-          </div>
+            </>
+          ) : (
+            <div className="dk-flow-body dk-flow-body--20">
+              <Input
+                value={contact}
+                onChange={setContact}
+                placeholder="Email or number or username"
+                aria-label="Email or number or username"
+                error={error}
+              />
+              <Input
+                type="password"
+                value={password}
+                onChange={setPassword}
+                placeholder="Password"
+                aria-label="Password"
+              />
+            </div>
+          )}
 
-          <div className="dk-dialog__actions">
+          <div className="dk-dialog__actions" style={{ gap: 10 }}>
             <Button variant="fill" onClick={handleEntrySubmit}>
               {mode === 'signup' ? 'Create Account' : 'Log In'}
             </Button>
@@ -147,20 +156,20 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
       )}
 
       {step === 'verify' && (
-        <div className="dk-signup-step">
-          <div className="dk-flow-header">
+        <div className="dk-signup-step dk-signup-step--anchored">
+          <div className="dk-signup-step__body">
             <h2 className="t-h6">Verification</h2>
             <p className="t-body-md dk-flow-subtitle">
-              A verification code has been sent to your {isEmail ? 'email' : 'number'} ({contact}).
+              A verification code has been sent to your {isEmail ? 'email' : 'number'}.
             </p>
+            <div className="dk-flow-body dk-flow-body--10">
+              <Input value={code} onChange={setCode} placeholder="6-digit code" aria-label="Verification code" />
+              <Button variant="transparent" style={{ alignSelf: 'flex-start' }} onClick={() => setCode('482910')}>
+                Resend Code
+              </Button>
+            </div>
           </div>
-          <div className="dk-flow-body dk-flow-body--12">
-            <Input label="Verification code" value={code} onChange={setCode} placeholder="6-digit code" />
-            <Button variant="transparent" style={{ alignSelf: 'flex-start' }} onClick={() => setCode('482910')}>
-              Resend Code
-            </Button>
-          </div>
-          <div className="dk-dialog__actions">
+          <div className="dk-dialog__actions" style={{ gap: 10 }}>
             <Button variant="outline" onClick={() => setStep('entry')}>Back</Button>
             <Button variant="fill" onClick={() => setStep('password')}>Confirm Code</Button>
           </div>
@@ -168,18 +177,18 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
       )}
 
       {step === 'password' && (
-        <div className="dk-signup-step">
-          <div className="dk-flow-header">
+        <div className="dk-signup-step dk-signup-step--anchored">
+          <div className="dk-signup-step__body">
             <h2 className="t-h6">Choose a password</h2>
             <p className="t-body-md dk-flow-subtitle">
               Password must be at least 8 characters, including 1 letter and 1 number.
             </p>
+            <div className="dk-flow-body dk-flow-body--20">
+              <Input type="password" value={password} onChange={setPassword} placeholder="Password" aria-label="Password" error={error} />
+              <Input type="password" value={confirmPassword} onChange={setConfirmPassword} placeholder="Confirm password" aria-label="Confirm password" />
+            </div>
           </div>
-          <div className="dk-flow-body dk-flow-body--20">
-            <Input label="Password" type="password" value={password} onChange={setPassword} placeholder="Enter password" error={error} />
-            <Input label="Confirm password" type="password" value={confirmPassword} onChange={setConfirmPassword} placeholder="Re-enter password" />
-          </div>
-          <div className="dk-dialog__actions">
+          <div className="dk-dialog__actions" style={{ gap: 10 }}>
             <Button variant="outline" onClick={() => setStep('verify')}>Back</Button>
             <Button variant="fill" onClick={handlePasswordSubmit}>Confirm Password</Button>
           </div>
@@ -187,17 +196,17 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
       )}
 
       {step === 'username' && (
-        <div className="dk-signup-step">
-          <div className="dk-flow-header">
+        <div className="dk-signup-step dk-signup-step--anchored">
+          <div className="dk-signup-step__body">
             <h2 className="t-h6">Choose a username</h2>
             <p className="t-body-md dk-flow-subtitle">
-              Shown on your reviews, replies, and profile.
+              Will be shown on your reviews and profile.
             </p>
+            <div className="dk-flow-body dk-flow-body--20">
+              <Input value={username} onChange={setUsername} placeholder="e.g. alex_chen" aria-label="Username" error={error} />
+            </div>
           </div>
-          <div className="dk-flow-body dk-flow-body--20">
-            <Input label="Username" value={username} onChange={setUsername} placeholder="e.g. alex_chen" error={error} />
-          </div>
-          <div className="dk-dialog__actions">
+          <div className="dk-dialog__actions" style={{ gap: 10 }}>
             <Button variant="outline" onClick={() => setStep('entry')}>Back</Button>
             <Button variant="fill" onClick={handleUsernameSubmit}>Confirm Username</Button>
           </div>
@@ -205,14 +214,14 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
       )}
 
       {step === 'success' && (
-        <div className="dk-signup-step dk-signup-step--success">
-          <div className="dk-flow-header">
+        <div className="dk-signup-step dk-signup-step--anchored">
+          <div className="dk-signup-step__body dk-signup-step__body--success">
             <h2 className="t-h5">Your account has been created</h2>
             <p className="t-body-md dk-flow-subtitle">
-              Set up your Reviewer Tier now so product pages match your repair comfort level, or jump straight into Docket.
+              Now you can start a quick onboarding to get your tier or jump straight to home.
             </p>
           </div>
-          <div className="dk-dialog__actions">
+          <div className="dk-dialog__actions" style={{ gap: 10 }}>
             <Button
               variant="outline"
               onClick={() =>
@@ -224,7 +233,7 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
                 })
               }
             >
-              Skip for now
+              Home
             </Button>
             <Button
               variant="fill"
@@ -237,7 +246,7 @@ export const SignupLogin: React.FC<SignupLoginProps> = ({ initialMode, onClose, 
                 })
               }
             >
-              Start Onboarding
+              Continue to Onboarding
             </Button>
           </div>
         </div>
