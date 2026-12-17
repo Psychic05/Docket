@@ -1,6 +1,6 @@
 import React from 'react';
 import { DOCKET_CATEGORIES } from '../../types/docket';
-import { Button, ButtonGroup, Dropdown, Field, Label } from '../ui';
+import { Button, ButtonGroup, Dropdown, Field, Label, SwitchLabel } from '../ui';
 import './CustomComponents.css';
 
 export type MetricThreshold = 'any' | '6' | '8';
@@ -13,8 +13,10 @@ export interface FilterMetricValues {
 }
 
 export type FixableTierFilter = 'any' | '1' | '2' | '3';
+export type OwnershipFilter = 'any' | '6m' | '1y';
 
-export interface FiltersProps {
+export interface SearchFiltersProps {
+  type?: 'search';
   category: string;
   onCategoryChange: (category: string) => void;
   categories?: string[];
@@ -22,14 +24,31 @@ export interface FiltersProps {
   maxPrice: number;
   priceBounds?: [number, number];
   onPriceChange: (min: number, max: number) => void;
-  maxTrueCost?: number | null;
-  onMaxTrueCostChange?: (val: number | null) => void;
+  minTrueCost?: number;
+  maxTrueCost?: number;
+  trueCostBounds?: [number, number];
+  onTrueCostChange?: (min: number, max: number) => void;
   fixableTier?: FixableTierFilter;
   onFixableTierChange?: (tier: FixableTierFilter) => void;
   metrics: FilterMetricValues;
   onMetricChange: (key: keyof FilterMetricValues, value: MetricThreshold) => void;
   onReset: () => void;
 }
+
+export interface ReviewFiltersProps {
+  type: 'reviews' | 'reviews-vertical';
+  similarOnly: boolean;
+  onSimilarOnlyChange: (v: boolean) => void;
+  similarDisabled?: boolean;
+  photosOnly: boolean;
+  onPhotosOnlyChange: (v: boolean) => void;
+  hideNoviceErrors: boolean;
+  onHideNoviceErrorsChange: (v: boolean) => void;
+  ownership: OwnershipFilter;
+  onOwnershipChange: (v: OwnershipFilter) => void;
+}
+
+export type FiltersProps = SearchFiltersProps | ReviewFiltersProps;
 
 const METRIC_FIELDS: Array<{ key: keyof FilterMetricValues; label: string; hint: string }> = [
   { key: 'monetaryRepairValue', label: 'Monetary Repair Value', hint: 'Repair cost relative to replacement cost' },
@@ -38,37 +57,164 @@ const METRIC_FIELDS: Array<{ key: keyof FilterMetricValues; label: string; hint:
   { key: 'repairSimplicity', label: 'Repair Simplicity', hint: 'Tooling and skill complexity required' },
 ];
 
-/**
- * Docket `Filters` (Figma: 773:8866 — COMPONENT, Page 770:8321)
- *
- * Composes:
- * - Header: "Filters" (H6) + "Reset Filters" (`Button` transparent)
- * - `Dropdown` (Category)
- * - Price range: `Field` (Min/Max) + dual-thumb `.price-slider`
- * - 4 × `.filter-metric`: `Label` (with info icon) + `ButtonGroup` (`Any | 6+ | 8+`)
- */
-export const Filters: React.FC<FiltersProps> = ({
-  category,
-  onCategoryChange,
-  categories = ['All', ...DOCKET_CATEGORIES],
-  minPrice,
-  maxPrice,
-  priceBounds = [0, 3000],
-  onPriceChange,
-  maxTrueCost = null,
-  onMaxTrueCostChange,
-  fixableTier = 'any',
-  onFixableTierChange,
-  metrics,
-  onMetricChange,
-  onReset,
+interface DualRangeControlProps {
+  label: string;
+  minVal: number;
+  maxVal: number;
+  bounds: [number, number];
+  step: number;
+  ariaPrefix: string;
+  onChange: (min: number, max: number) => void;
+}
+
+const DualRangeControl: React.FC<DualRangeControlProps> = ({
+  label,
+  minVal,
+  maxVal,
+  bounds,
+  step,
+  ariaPrefix,
+  onChange,
 }) => {
-  const [boundMin, boundMax] = priceBounds;
-  const clampedMin = Math.max(boundMin, Math.min(minPrice, maxPrice));
-  const clampedMax = Math.min(boundMax, Math.max(maxPrice, clampedMin));
+  const [boundMin, boundMax] = bounds;
+  const clampedMin = Math.max(boundMin, Math.min(minVal, maxVal));
+  const clampedMax = Math.min(boundMax, Math.max(maxVal, clampedMin));
   const span = Math.max(1, boundMax - boundMin);
   const leftPct = ((clampedMin - boundMin) / span) * 100;
   const rightPct = 100 - ((clampedMax - boundMin) / span) * 100;
+
+  return (
+    <div className="dk-filters__price">
+      <Label>{label}</Label>
+      <div className="dk-filters__price-inputs">
+        <Field
+          value={clampedMin > boundMin ? String(clampedMin) : ''}
+          placeholder="Min"
+          inputMode="numeric"
+          aria-label={`Minimum ${ariaPrefix}`}
+          onChange={v => {
+            const num = parseInt(v.replace(/[^0-9]/g, ''), 10);
+            onChange(Number.isNaN(num) ? boundMin : Math.min(num, clampedMax), clampedMax);
+          }}
+        />
+        <Field
+          value={clampedMax < boundMax ? String(clampedMax) : ''}
+          placeholder="Max"
+          inputMode="numeric"
+          aria-label={`Maximum ${ariaPrefix}`}
+          onChange={v => {
+            const num = parseInt(v.replace(/[^0-9]/g, ''), 10);
+            onChange(clampedMin, Number.isNaN(num) ? boundMax : Math.max(num, clampedMin));
+          }}
+        />
+      </div>
+
+      {/* .price-slider (Figma: 773:8713) */}
+      <div className="dk-price-slider">
+        <div className="dk-price-slider__track">
+          <div
+            className="dk-price-slider__range"
+            style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
+          />
+        </div>
+        <input
+          type="range"
+          min={boundMin}
+          max={boundMax}
+          step={step}
+          value={clampedMin}
+          aria-label={`Minimum ${ariaPrefix} slider`}
+          className="dk-price-slider__input"
+          onChange={e => onChange(Math.min(Number(e.target.value), clampedMax - step), clampedMax)}
+        />
+        <input
+          type="range"
+          min={boundMin}
+          max={boundMax}
+          step={step}
+          value={clampedMax}
+          aria-label={`Maximum ${ariaPrefix} slider`}
+          className="dk-price-slider__input"
+          onChange={e => onChange(clampedMin, Math.max(Number(e.target.value), clampedMin + step))}
+        />
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Docket `Filters` (Figma: 856:8909 — COMPONENT_SET, Page 770:8321)
+ *
+ * Variants (3):
+ * - `type="search"` (773:8866): Left sidebar with Category, Upfront Cost slider, True Cost slider,
+ *   4 durability `.filter-metric` controls, and Fixable By Tier `.filter-metric`.
+ * - `type="reviews"` (856:8910): Horizontal borderless bar with 3 SwitchLabels
+ *   (`Similar to you`, `Photos only`, `Hide novice errors`) + `"Owned for"` + ButtonGroup (`Any | 6+ mo | 1+ yr`).
+ * - `type="reviews-vertical"` (856:9170): Vertical stacked variant for narrow containers/mobile.
+ */
+export const Filters: React.FC<FiltersProps> = props => {
+  if (props.type === 'reviews' || props.type === 'reviews-vertical') {
+    const isVertical = props.type === 'reviews-vertical';
+    return (
+      <div
+        className={`dk-review-filters ${isVertical ? 'dk-review-filters--vertical' : ''}`}
+        aria-label="Review Filters"
+      >
+        <div className="dk-review-filters__switches">
+          <SwitchLabel
+            checked={props.similarOnly}
+            onChange={props.onSimilarOnlyChange}
+            disabled={props.similarDisabled}
+            label="Similar to you"
+          />
+          <SwitchLabel
+            checked={props.photosOnly}
+            onChange={props.onPhotosOnlyChange}
+            label="Photos only"
+          />
+          <SwitchLabel
+            checked={props.hideNoviceErrors}
+            onChange={props.onHideNoviceErrorsChange}
+            label="Hide novice errors"
+          />
+        </div>
+
+        <div className="dk-review-filters__owned">
+          <span className="t-body-md" style={{ color: 'var(--text-body)', whiteSpace: 'nowrap' }}>
+            Owned for
+          </span>
+          <ButtonGroup
+            value={props.ownership}
+            onChange={v => props.onOwnershipChange(v as OwnershipFilter)}
+            options={[
+              { value: 'any', label: 'Any' },
+              { value: '6m', label: '6+ mo' },
+              { value: '1y', label: '1+ yr' },
+            ]}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const {
+    category,
+    onCategoryChange,
+    categories = ['All', ...DOCKET_CATEGORIES],
+    minPrice,
+    maxPrice,
+    priceBounds = [0, 3000],
+    onPriceChange,
+    minTrueCost = 0,
+    maxTrueCost = 600,
+    trueCostBounds = [0, 600],
+    onTrueCostChange,
+    fixableTier = 'any',
+    onFixableTierChange,
+    metrics,
+    onMetricChange,
+    onReset,
+  } = props as SearchFiltersProps;
 
   return (
     <aside className="dk-filters" aria-label="Product Filters">
@@ -86,92 +232,26 @@ export const Filters: React.FC<FiltersProps> = ({
         options={categories.map(c => ({ value: c, label: c }))}
       />
 
-      <div className="dk-filters__price">
-        <Label>Price</Label>
-        <div className="dk-filters__price-inputs">
-          <Field
-            value={clampedMin > boundMin ? String(clampedMin) : ''}
-            placeholder="Min"
-            inputMode="numeric"
-            aria-label="Minimum price"
-            onChange={v => {
-              const num = parseInt(v.replace(/[^0-9]/g, ''), 10);
-              onPriceChange(Number.isNaN(num) ? boundMin : Math.min(num, clampedMax), clampedMax);
-            }}
-          />
-          <Field
-            value={clampedMax < boundMax ? String(clampedMax) : ''}
-            placeholder="Max"
-            inputMode="numeric"
-            aria-label="Maximum price"
-            onChange={v => {
-              const num = parseInt(v.replace(/[^0-9]/g, ''), 10);
-              onPriceChange(clampedMin, Number.isNaN(num) ? boundMax : Math.max(num, clampedMin));
-            }}
-          />
-        </div>
+      <DualRangeControl
+        label="Upfront Cost"
+        minVal={minPrice}
+        maxVal={maxPrice}
+        bounds={priceBounds}
+        step={50}
+        ariaPrefix="upfront cost"
+        onChange={onPriceChange}
+      />
 
-        {/* .price-slider (Figma: 773:8713) */}
-        <div className="dk-price-slider">
-          <div className="dk-price-slider__track">
-            <div
-              className="dk-price-slider__range"
-              style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
-            />
-          </div>
-          <input
-            type="range"
-            min={boundMin}
-            max={boundMax}
-            step={50}
-            value={clampedMin}
-            aria-label="Minimum price slider"
-            className="dk-price-slider__input"
-            onChange={e => onPriceChange(Math.min(Number(e.target.value), clampedMax - 50), clampedMax)}
-          />
-          <input
-            type="range"
-            min={boundMin}
-            max={boundMax}
-            step={50}
-            value={clampedMax}
-            aria-label="Maximum price slider"
-            className="dk-price-slider__input"
-            onChange={e => onPriceChange(clampedMin, Math.max(Number(e.target.value), clampedMin + 50))}
-          />
-        </div>
-      </div>
-
-      {onMaxTrueCostChange && (
-        <div className="dk-filter-metric">
-          <Label showInfo>Max True Cost / Yr ($)</Label>
-          <Field
-            value={maxTrueCost ? String(maxTrueCost) : ''}
-            placeholder="e.g. 200"
-            inputMode="numeric"
-            aria-label="Maximum true cost per year"
-            onChange={v => {
-              const num = parseInt(v.replace(/[^0-9]/g, ''), 10);
-              onMaxTrueCostChange(Number.isNaN(num) ? null : num);
-            }}
-          />
-        </div>
-      )}
-
-      {onFixableTierChange && (
-        <div className="dk-filter-metric" title="Show products maintainable at or below your repair skill tier">
-          <Label showInfo>Fixable By Tier</Label>
-          <ButtonGroup
-            value={fixableTier}
-            onChange={v => onFixableTierChange(v as FixableTierFilter)}
-            options={[
-              { value: 'any', label: 'Any' },
-              { value: '1', label: 'T1' },
-              { value: '2', label: 'T2' },
-              { value: '3', label: 'T3' },
-            ]}
-          />
-        </div>
+      {onTrueCostChange && (
+        <DualRangeControl
+          label="True Cost"
+          minVal={minTrueCost}
+          maxVal={maxTrueCost}
+          bounds={trueCostBounds}
+          step={25}
+          ariaPrefix="true cost per year"
+          onChange={onTrueCostChange}
+        />
       )}
 
       <div className="dk-filters__metrics">
@@ -189,6 +269,22 @@ export const Filters: React.FC<FiltersProps> = ({
             />
           </div>
         ))}
+
+        {onFixableTierChange && (
+          <div className="dk-filter-metric" title="Show products maintainable at or below your repair skill tier">
+            <Label showInfo>Fixable By Tier</Label>
+            <ButtonGroup
+              value={fixableTier}
+              onChange={v => onFixableTierChange(v as FixableTierFilter)}
+              options={[
+                { value: 'any', label: 'Any' },
+                { value: '1', label: 'T1' },
+                { value: '2', label: 'T2' },
+                { value: '3', label: 'T3' },
+              ]}
+            />
+          </div>
+        )}
       </div>
     </aside>
   );

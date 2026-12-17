@@ -56,7 +56,8 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
   const [category, setCategory] = useState<string>(initialCategory || '');
   const [minPrice, setMinPrice] = useState<number>(0);
   const [maxPrice, setMaxPrice] = useState<number>(3000);
-  const [maxTrueCost, setMaxTrueCost] = useState<number | null>(null);
+  const [minTrueCost, setMinTrueCost] = useState<number>(0);
+  const [maxTrueCost, setMaxTrueCost] = useState<number>(600);
   const [fixableTier, setFixableTier] = useState<FixableTierFilter>('any');
   const [metrics, setMetrics] = useState<FilterMetricValues>(DEFAULT_METRICS);
   const [sortBy, setSortBy] = useState<'verified' | 'repairable' | 'price'>('verified');
@@ -69,7 +70,8 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
     setCategory('');
     setMinPrice(0);
     setMaxPrice(3000);
-    setMaxTrueCost(null);
+    setMinTrueCost(0);
+    setMaxTrueCost(600);
     setFixableTier('any');
     setMetrics(DEFAULT_METRICS);
     onNavigate({ name: 'search', query: '' });
@@ -86,7 +88,8 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
         p.variants.some(v => v.sku.toLowerCase().includes(q) || v.name.toLowerCase().includes(q));
       const matchesCat = !category || category === 'All' || p.category === category;
       const matchesPrice = p.price >= minPrice && p.price <= maxPrice;
-      const matchesTrueCost = !maxTrueCost || (p.trueCostPerYearNum ?? 999) <= maxTrueCost;
+      const tc = p.trueCostPerYearNum ?? 0;
+      const matchesTrueCost = (minTrueCost === 0 && maxTrueCost === 600) || (tc >= minTrueCost && tc <= maxTrueCost);
       const matchesTier = fixableTier === 'any' || (p.fixableByTier ?? 2) <= Number(fixableTier);
       const matchesMetrics = (Object.keys(metrics) as Array<keyof FilterMetricValues>).every(key => {
         const threshold = metrics[key];
@@ -111,10 +114,11 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
     k => metrics[k] !== 'any'
   );
   const hasPriceFilter = minPrice > 0 || maxPrice < 3000;
+  const hasTrueCostFilter = minTrueCost > 0 || maxTrueCost < 600;
   const hasActiveFilters =
     (!!category && category !== 'All') ||
     hasPriceFilter ||
-    Boolean(maxTrueCost) ||
+    hasTrueCostFilter ||
     fixableTier !== 'any' ||
     activeMetricChips.length > 0;
 
@@ -138,8 +142,13 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
             setMinPrice(min);
             setMaxPrice(max);
           }}
+          minTrueCost={minTrueCost}
           maxTrueCost={maxTrueCost}
-          onMaxTrueCostChange={setMaxTrueCost}
+          trueCostBounds={[0, 600]}
+          onTrueCostChange={(min, max) => {
+            setMinTrueCost(min);
+            setMaxTrueCost(max);
+          }}
           fixableTier={fixableTier}
           onFixableTierChange={setFixableTier}
           metrics={metrics}
@@ -180,11 +189,11 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
                   onClick={() => { setMinPrice(0); setMaxPrice(3000); }}
                 />
               )}
-              {maxTrueCost && (
+              {hasTrueCostFilter && (
                 <Tag
-                  label={`True Cost ≤ $${maxTrueCost}/yr`}
+                  label={`True Cost $${minTrueCost} – $${maxTrueCost}/yr`}
                   selected
-                  onClick={() => setMaxTrueCost(null)}
+                  onClick={() => { setMinTrueCost(0); setMaxTrueCost(600); }}
                 />
               )}
               {fixableTier !== 'any' && (

@@ -158,15 +158,29 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
 
       {review.replies.length > 0 && (
         <div className="dk-rcard__replies">
-          {review.replies.map(rep => (
-            <div key={rep.id} className="dk-reply-item">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontWeight: 500, fontSize: 12, color: 'var(--text-heading)' }}>{rep.handle}</span>
-                <span className="t-caption">{rep.date}</span>
+          {review.replies.map(rep => {
+            const repTierDiff = viewerTier ? Math.abs(viewerTier - rep.tier) : 0;
+            const repBarTier: ProfileBarTier =
+              repTierDiff === 0 ? 'same' : repTierDiff === 1 ? 'one-diff' : 'two-diff';
+            const repInitials = rep.author
+              .split(' ')
+              .map(p => p[0])
+              .join('')
+              .slice(0, 2);
+            return (
+              <div key={rep.id} className="dk-reply-item">
+                <ProfileBar
+                  handle={rep.handle}
+                  initials={repInitials}
+                  subtitle={rep.date}
+                  tier={repBarTier}
+                  type="transparent"
+                  tierLabel={TIER_META[rep.tier].short}
+                />
+                <p className="t-body-md dk-reply-item__body">{rep.body}</p>
               </div>
-              <p className="t-body-sm">{rep.body}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </article>

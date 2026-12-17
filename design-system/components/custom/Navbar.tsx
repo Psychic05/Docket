@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <>
                   {onStartOnboarding && (
                     <Button variant="outline" onClick={onStartOnboarding}>
-                      {user.tier ? TIER_META[user.tier].short : 'Find Your Tier'}
+                      {user.tier ? TIER_META[user.tier].short : 'Find My Tier'}
                     </Button>
                   )}
                   <Button variant="transparent" onClick={() => onOpenAuth('signup')}>

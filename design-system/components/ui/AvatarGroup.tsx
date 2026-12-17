@@ -11,7 +11,7 @@ export interface AvatarGroupProps {
   maxVisible?: number;
 }
 
-export const AvatarGroup: React.FC<AvatarGroupProps> = ({ items, maxVisible = 4 }) => {
+export const AvatarGroup: React.FC<AvatarGroupProps> = ({ items, maxVisible = 8 }) => {
   const visible = items.slice(0, maxVisible);
   const overflow = Math.max(0, items.length - maxVisible);
 
@@ -27,8 +27,12 @@ export const AvatarGroup: React.FC<AvatarGroupProps> = ({ items, maxVisible = 4 
         </span>
       ))}
       {overflow > 0 && (
-        <span className="dk-avatar-group__item dk-avatar-group__item--more">
-          +{overflow}
+        <span
+          className="dk-avatar-group__item dk-avatar-group__item--more"
+          title={`+${overflow} more`}
+          aria-label={`${overflow} more`}
+        >
+          ...
         </span>
       )}
     </div>

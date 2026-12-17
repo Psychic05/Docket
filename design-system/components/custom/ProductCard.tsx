@@ -67,7 +67,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <ProsCons pro={product.topPro} con={product.topCon} padding="none" />
 
         <div className="dk-pcard__meta">
-          n = {product.verifiedOwners} verified owners · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+          {product.verifiedOwners} verified reviews
         </div>
 
         <div className="dk-pcard__footer">

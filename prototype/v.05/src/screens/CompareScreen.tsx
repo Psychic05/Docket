@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Bookmark, Plus, X } from 'lucide-react';
+import { ArrowRight, Bookmark, Plus } from 'lucide-react';
 import { Product, ScreenRoute } from '@docket/types/docket';
 import {
   AvatarGroup,
@@ -7,12 +7,10 @@ import {
   Breadcrumb,
   Button,
   ComparisonBars,
+  ComparisonHeader,
   Dropdown,
   EmptyState,
-  IconButton,
   Link,
-  Tag,
-  Thumbnail,
 } from '@docket/components';
 import './Screens.css';
 
@@ -94,37 +92,19 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                   const isOwned = currentlyOwnedId === p.id;
                   return (
                     <th key={p.id}>
-                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                        <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-heading)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {p.name}
-                          </span>
-                          <IconButton variant="transparent" aria-label={`Remove ${p.name}`} onClick={() => onRemoveFromCompare(p.id)} style={{ width: 24, height: 24 }}>
-                            <X size={13} />
-                          </IconButton>
-                        </div>
-
-                        <Thumbnail aspectRatio="16:9" src={p.imageUrl} alt={p.name} glyph={p.imageGlyph} tint={p.imageTint} />
-
-                        <Tag
-                          label={isOwned ? 'Currently Own ✓' : 'Currently Own'}
-                          selected={isOwned}
-                          onClick={() => setCurrentlyOwnedId(isOwned ? null : p.id)}
-                        />
-
-                        <div className="t-h5" style={{ fontWeight: 500 }}>${p.price.toLocaleString()}</div>
-                        <span style={{ fontSize: 11, color: 'var(--text-success)' }}>n = {p.verifiedOwners} verified owners</span>
-                        <Link
-                          variant="action"
-                          href={`#product-${p.id}`}
-                          onClick={e => {
-                            e.preventDefault();
-                            onNavigate({ name: 'product', productId: p.id });
-                          }}
-                        >
-                          Details
-                        </Link>
-                      </div>
+                      <ComparisonHeader
+                        name={p.name}
+                        variantName={p.variants[0]?.name || p.category}
+                        price={p.price}
+                        reviewCount={p.verifiedOwners}
+                        imageUrl={p.imageUrl}
+                        imageGlyph={p.imageGlyph}
+                        imageTint={p.imageTint}
+                        isOwned={isOwned}
+                        onToggleOwned={() => setCurrentlyOwnedId(isOwned ? null : p.id)}
+                        onRemove={() => onRemoveFromCompare(p.id)}
+                        onOpen={() => onNavigate({ name: 'product', productId: p.id })}
+                      />
                     </th>
                   );
                 })}

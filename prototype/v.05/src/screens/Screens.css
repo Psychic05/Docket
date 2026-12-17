@@ -9,57 +9,95 @@
   padding: 24px;
 }
 
-/* Home Hero — 2-Column Split (Left: Tagline + Search | Right: Annotated Example Product Card) */
+/* Home Hero — 2-Column Split (Narrower Left: Tagline + Search | Wider Right: Centered Card + Left/Right Plain Text Pointer Lines) */
 .dk-hero {
-  padding: 48px 0 40px;
+  padding: 40px 0 36px;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: 40px;
+  gap: 32px;
 }
-@media (max-width: 960px) {
-  .dk-hero { grid-template-columns: 1fr; padding: 36px 0 32px; }
+@media (max-width: 1080px) {
+  .dk-hero { grid-template-columns: 1fr; padding: 32px 0 28px; }
 }
 .dk-hero__left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  gap: 16px;
+  gap: 14px;
 }
 .dk-hero__search {
   width: 100%;
-  max-width: 620px;
+  max-width: 480px;
   display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 4px;
 }
 .dk-hero__cat {
-  width: 160px;
+  width: 136px;
   flex-shrink: 0;
   text-align: left;
 }
 .dk-hero__showcase {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 248px minmax(120px, 1fr);
+  align-items: center;
+  gap: 0;
 }
-.dk-hero__annotations {
+@media (max-width: 720px) {
+  .dk-hero__showcase {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dk-hero__line { display: none; }
+}
+.dk-hero__card-slot {
+  width: 248px;
+  justify-self: center;
+}
+.dk-hero__notes {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  flex: 1;
-  min-width: 170px;
+  justify-content: space-between;
+  gap: 56px;
+  padding-top: 84px;
 }
-.dk-hero__callout {
-  background: var(--surface-default-secondary);
-  border: var(--border-width-md) solid var(--border-default);
-  border-radius: calc(var(--radius-lg) + var(--border-width-md));
-  padding: 10px 12px;
+.dk-hero__notes--right {
+  padding-top: 104px;
+}
+.dk-hero__note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dk-hero__note--left {
+  justify-content: flex-end;
+  text-align: right;
+}
+.dk-hero__note--right {
+  justify-content: flex-start;
+  text-align: left;
+}
+.dk-hero__note-copy {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  max-width: 160px;
+}
+.dk-hero__line {
+  width: 28px;
+  height: 2px;
+  background: var(--border-default);
+  flex-shrink: 0;
+}
+.dk-saved-compare-card {
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+.dk-saved-compare-card:hover {
+  border-color: var(--border-active);
 }
 .dk-grid-4 {
   display: grid;

@@ -114,7 +114,7 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 
 ### 3.7 `Avatar Label` (`318:2163`), `Avatar Group` (`318:2158`) & `.avatar-item` (`318:2133`)
 - **`Avatar Label` Properties:** `↪ Label#603:16` (`TEXT`, `"Name"`, `body-md`), `Label#603:17` (`BOOLEAN`, `true`), **`Captions#824:20`** (`BOOLEAN`, `true`) / **`↪Captions#824:23`** (`TEXT`, `"Captions"`, `body-sm` 12px/16px, `4px` `Spacing/xs` below name). Propagates automatically into `Profile-bar` and `Review Card`.
-- **`Avatar Group`:** Max 8 items; use 9th overflow item with dots (`...`) when >8.
+- **`Avatar Group` (`318:2158`):** Max **8 items** overlapping at `-16px` (`32×32` white circles with `2px` `--border-default` stroke); when there are >8 items, render the 9th circle with **`...`** (dots, never `+N`).
 - **`.avatar-item` Properties:** `↪ Initials#318:6` (`TEXT`, `"CP"`, max 2 chars when no image fill).
 
 ### 3.8 `Thumbnail` (`346:1379` — `COMPONENT_SET`)

@@ -70,9 +70,9 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`), `Icon Right#311:7` (`BOOLEAN`, `true`), `↪ Icon Right#311:9` (`INSTANCE_SWAP`).
 
 ### 3.2 `Button Group` (`316:6105`) & `.button-group-item` (`316:5911`)
-- **Usage:** Displays multiple related buttons/choices in the same category (e.g., SKU variant selector, Grid/List mode toggle). Never use `.button-group-item` standalone.
-  - **Do:** Use for local display mode switches or in-place filters (**2–4 options**).
-  - **Don't:** Use for top-level view switching (use `Tab Bar`) or 5+ options (use `Dropdown`).
+- **Usage:** Used to filter the same type of content (e.g., SKU variant selector, Grid/List mode toggle, Tier/Ownership filter). Never use `.button-group-item` standalone.
+  - **Do:** Use for switching local display modes or in-place filters (**2–4 options**, e.g. Grid/List).
+  - **Don't:** Use for top-level page/view switching (use `Tab Bar`) or 5+ choices (use `Dropdown`).
 - **`Button Group` Variants (`2`):** `Type=Default` (`316:6067`), `Type=Icon` (`316:6106`).
 - **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover` *(uses `surface/action-hover`, `border/action-hover`, `text/on-action-hover` — applies on inactive items only; keep `Selected` items in their consistent active tint on hover/click)*, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `text/active`, `icon/active`, no extra inner border)*; `Type`: `Default`, `Icon`. Canonical height: `36px`.
 - **`.button-group-item` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon#311:6` (`BOOLEAN`, `true`), `↪ Icon#311:8` (`INSTANCE_SWAP`).
@@ -95,9 +95,9 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **`.breadcrumb-items` Properties:** `Label#313:41` (`TEXT`, `"Link"`), `Icon Right#313:42` (`BOOLEAN`, `true` — **set `false` on the last item**), `↪ Icon Right#313:43` (`INSTANCE_SWAP`).
 
 ### 3.6 `Tab Bar` (`315:5637`) & `.tab-items` (`315:5235`)
-- **Usage:** Displays section/page tabs to switch views. Flexible item count (**2–5 tabs recommended**, max 8). Never use `.tab-items` standalone.
-  - **Do:** Use for top-level view/section switching.
-  - **Don't:** Use for local mode toggles (use `Button Group`) or form inputs (use `Dropdown`).
+- **Usage:** Used to change content type and switch top-level sections/views. Flexible item count (**2–5 tabs recommended**, max 8). Never use `.tab-items` standalone.
+  - **Do:** Use for switching top-level views/sections (2–5 tabs recommended, max 8).
+  - **Don't:** Use for local display mode toggles (use `Button Group`) or form inputs (use `Dropdown`).
 - **`.tab-items` Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default` (inactive), `Selected` (active, uses `border/active`, `text/active`, `icon/active`).
 - **`.tab-items` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`).
 
@@ -106,10 +106,10 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - **Do:** Always use the built-in `Navbar` variants as designed.
   - **Don't:** Detach or invent ad-hoc navigation bars or custom icons.
 - **`Navbar` Variants (`5` — all `60px` height):**
-  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare, `Find Your Tier` (guest Onboarding quiz), Sign Up, Log In, Guest Profile icon.
+  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare, `Find My Tier` (guest Onboarding quiz), Sign Up, Log In, Guest Profile icon.
   - `Type=Default, Status=Logged In` (`430:2217`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare + User `Icon Button`.
   - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding header: Docket wordmark | `Exit to Home` transparent `Button`.
-  - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | Compare, `Find Your Tier`, Sign Up, Log In, Guest Profile icon.
+  - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | Compare, `Find My Tier`, Sign Up, Log In, Guest Profile icon.
   - `Type=Home, Status=Logged In` (`627:5685`) — Authenticated Home landing (no inline search bar): Menu + Docket | Compare + User `Icon Button`.
 - **`.navbar-search` Variants (`2`):** `Type=Default` (`432:2287`, compact icon to conserve space), `Type=Expanded` (`432:2289`, open search field).
 

@@ -115,6 +115,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         ]}
         onSettings={() => setTab('settings')}
         onFlag={onStartOnboarding}
+        onRetakeQuiz={onStartOnboarding}
         onLogOut={onLogOut}
       />
 
@@ -218,12 +219,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {user.savedComparisons.map(sc => (
-                <div key={sc.id} className="dk-section" style={{ padding: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div
+                  key={sc.id}
+                  role="button"
+                  tabIndex={0}
+                  className="dk-section dk-saved-compare-card"
+                  style={{ padding: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                  onClick={() => onLoadComparison(sc.productIds)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onLoadComparison(sc.productIds);
+                    }
+                  }}
+                >
                   <div>
                     <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{sc.title}</div>
                     <div className="t-caption">{sc.productIds.length} products · Saved {sc.savedAt}</div>
                   </div>
-                  <Button variant="outline" onClick={() => onLoadComparison(sc.productIds)}>Open Compare</Button>
                 </div>
               ))}
             </div>

@@ -46,6 +46,7 @@ description: >-
 
 ### 3.1 `Signup-Login` (`622:10644`, `360×572`) & `.signup-login-item` (`664:8154`)
 - **Code:** `design-system/components/custom/SignupLogin.tsx` (`flow="signup"`).
+- **Spacing:** `20px` outer shell padding; inner `.signup-login-item` (`320px`) uses **`40px`** vertical gap between major groups on `SignUp`, `LogIn`, `Verify-Number`, `Verify-Email`, `Password`, `Username`, and **`60px`** on `Success`; `20px` gap inside OAuth/input groups, `12px` gap on `OR` divider.
 - **Steps (`7`):** `Type=SignUp` (`664:8148`), `Type=LogIn` (`664:8153`), `Type=Verify-Number` (`664:8149`), `Type=Verify-Email` (`664:8151`), `Type=Password` (`664:8147`), `Type=Username` (`664:8150`), `Type=Success` (`664:8152`).
 - **Deprecated (do not use):** Legacy `520×900` full-page Onboarding auth variants (`622:10642`, `622:10643`, `623:11326`).
 

@@ -7,12 +7,13 @@ import {
   ButtonGroup,
   ComparisonBars,
   EmptyState,
+  Filters,
   IconButton,
   InfoCard,
   Metrics,
+  OwnershipFilter,
   ProductInfo,
   ReviewCard,
-  SwitchLabel,
   Table,
 } from '@docket/components';
 import './Screens.css';
@@ -58,7 +59,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id || '');
   const [tierFilter, setTierFilter] = useState<string>(viewerTier ? String(viewerTier) : 'all');
   const [similarOnly, setSimilarOnly] = useState(false);
-  const [ownershipFilter, setOwnershipFilter] = useState<'all' | '6m' | '1y'>('all');
+  const [ownershipFilter, setOwnershipFilter] = useState<OwnershipFilter>('any');
   const [photosOnly, setPhotosOnly] = useState(false);
   const [hideNoviceErrors, setHideNoviceErrors] = useState(true);
   const [showTierHelp, setShowTierHelp] = useState(false);
@@ -133,11 +134,6 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                 render: s => <span style={{ color: 'var(--text-caption)' }}>{s.claimed}</span>,
               },
               {
-                key: 'found',
-                header: 'FOUND',
-                render: s => <span style={{ color: 'var(--text-heading)' }}>{s.reality}</span>,
-              },
-              {
                 key: 'bars',
                 header: 'DIFF',
                 render: s => (
@@ -148,6 +144,11 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                     label={s.label}
                   />
                 ),
+              },
+              {
+                key: 'found',
+                header: 'FOUND',
+                render: s => <span style={{ color: 'var(--text-heading)' }}>{s.reality}</span>,
               },
             ]}
           />
@@ -176,15 +177,6 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
             </Button>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <IconButton
-              variant="transparent"
-              active={showTierHelp}
-              aria-label="What do reviewer tiers mean?"
-              title="What do reviewer tiers mean?"
-              onClick={() => setShowTierHelp(s => !s)}
-            >
-              <HelpCircle size={18} />
-            </IconButton>
             <ButtonGroup
               value={tierFilter}
               onChange={val => {
@@ -198,47 +190,36 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                 { value: '3', label: viewerTier === 3 ? 'Your Tier' : 'Tier 3' },
               ]}
             />
+            <IconButton
+              variant="transparent"
+              active={showTierHelp}
+              aria-label="What do reviewer tiers mean?"
+              title="What do reviewer tiers mean?"
+              onClick={() => setShowTierHelp(s => !s)}
+            >
+              <HelpCircle size={18} />
+            </IconButton>
           </div>
         </div>
 
-        {/* Review Filters Row: Similar to you · Ownership duration · Photos only · Hide novice errors */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', padding: '10px 12px', background: 'var(--surface-default-secondary)', border: '2px solid var(--border-default)', borderRadius: 'var(--radius-lg)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-            <SwitchLabel
-              checked={similarOnly}
-              onChange={checked => {
-                if (checked && !viewerTier) {
-                  onStartOnboarding();
-                  return;
-                }
-                setSimilarOnly(checked);
-              }}
-              label="Similar to you"
-            />
-            <SwitchLabel
-              checked={photosOnly}
-              onChange={setPhotosOnly}
-              label="Photos only"
-            />
-            <SwitchLabel
-              checked={hideNoviceErrors}
-              onChange={setHideNoviceErrors}
-              label="Hide novice errors"
-            />
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className="t-caption">Ownership:</span>
-            <ButtonGroup
-              value={ownershipFilter}
-              onChange={v => setOwnershipFilter(v as 'all' | '6m' | '1y')}
-              options={[
-                { value: 'all', label: 'Any' },
-                { value: '6m', label: '6+ mo' },
-                { value: '1y', label: '1+ yr' },
-              ]}
-            />
-          </div>
-        </div>
+        {/* Review Filters Component (Figma 856:8910 Type=Reviews) */}
+        <Filters
+          type="reviews"
+          similarOnly={similarOnly}
+          onSimilarOnlyChange={checked => {
+            if (checked && !viewerTier) {
+              onStartOnboarding();
+              return;
+            }
+            setSimilarOnly(checked);
+          }}
+          photosOnly={photosOnly}
+          onPhotosOnlyChange={setPhotosOnly}
+          hideNoviceErrors={hideNoviceErrors}
+          onHideNoviceErrorsChange={setHideNoviceErrors}
+          ownership={ownershipFilter}
+          onOwnershipChange={setOwnershipFilter}
+        />
 
         {showTierHelp && (
           <InfoCard

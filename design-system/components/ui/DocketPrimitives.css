@@ -984,20 +984,17 @@ svg.lucide {
 .dk-comp-bar {
   width: 16px;
   border-radius: var(--radius-md); /* 2px */
-  border: var(--border-width-sm) solid var(--border-default);
+  border: none;
   display: block;
 }
 .dk-comp-bar--default {
   background: var(--surface-default-secondary);
-  border-color: var(--border-default);
 }
 .dk-comp-bar--more {
   background: var(--surface-success);
-  border-color: var(--border-success);
 }
 .dk-comp-bar--less {
   background: var(--surface-error);
-  border-color: var(--border-error);
 }
 
 /* --- DIALOG SHELL (Strictly flat, 8px radius, 2px border) --- */
@@ -1087,9 +1084,9 @@ svg.lucide {
 .dk-signup-step {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 40px;
 }
-.dk-signup-step--success { gap: 48px; }
+.dk-signup-step--success { gap: 60px; }
 
 /* --- INFO CARD / POPUP (Figma: 573:4795 — Type=Snackbar | Info × Tone=Default | Info | Error | Success | Warning) --- */
 .dk-popup {
@@ -1643,7 +1640,7 @@ svg.lucide {
   justify-content: center;
   font-size: var(--body-sm-size);
   font-weight: 400;
-  margin-left: -8px;
+  margin-left: -16px;
 }
 .dk-avatar-group__item:first-child {
   margin-left: 0;
