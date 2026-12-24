@@ -1036,10 +1036,10 @@ svg.lucide {
 .dk-dialog--flow-report-review  { width: 440px; max-width: calc(100vw - 32px); height: 480px; }
 .dk-dialog--flow-reply          { width: 520px; max-width: calc(100vw - 32px); height: 456px; }
 
-.dk-dialog__close {
+.dk-dialog > .dk-dialog__close {
   position: absolute;
-  top: var(--space-xl);
-  right: var(--space-xl);
+  top: 16px;
+  right: 16px;
   z-index: 2;
 }
 .dk-dialog__actions {
@@ -1056,6 +1056,9 @@ svg.lucide {
   flex-direction: column;
   gap: 44px;
   min-height: 0;
+}
+.dk-flow-content > .dk-progress {
+  padding-right: 48px; /* clear top-right close IconButton */
 }
 .dk-flow-content--lg { gap: 60px; }
 .dk-flow-header {
