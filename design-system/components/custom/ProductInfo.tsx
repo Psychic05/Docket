@@ -147,7 +147,7 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
           ) : (
             <div className="dk-prod-info__traps-list">
               {traps.map(t => (
-                <Badge key={t} tone="error" style={{ height: 'auto', padding: '4px 8px', textAlign: 'left' }}>
+                <Badge key={t} tone="error" style={{ width: '100%', height: 'auto', padding: '4px 8px', textAlign: 'left', alignItems: 'flex-start' }}>
                   {t}
                 </Badge>
               ))}
