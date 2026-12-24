@@ -134,10 +134,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         )}
       </section>
 
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+      <section className="dk-home-section">
+        <div className="dk-home-section__header">
           <h2 className="t-h5">Trending Products</h2>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div className="dk-home-section__controls">
             <ButtonGroup
               value={viewMode}
               onChange={val => setViewMode(val as 'grid' | 'list')}

@@ -106,22 +106,24 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         ]}
       />
 
-      {/* Custom Product Info Component (Figma 847:6791) */}
-      <ProductInfo
-        product={productWithDerived}
-        activeVariant={activeVariant}
-        selectedVariantId={selectedVariantId}
-        viewerTier={viewerTier}
-        isCompared={isCompared}
-        onSelectVariant={setSelectedVariantId}
-        onAddVariant={onAddVariant}
-        onToggleCompare={onToggleCompare}
-      />
+      {/* Custom Product Info Component (Figma 855:7017) */}
+      <div className="dk-product-overview">
+        <ProductInfo
+          product={productWithDerived}
+          activeVariant={activeVariant}
+          selectedVariantId={selectedVariantId}
+          viewerTier={viewerTier}
+          isCompared={isCompared}
+          onSelectVariant={setSelectedVariantId}
+          onAddVariant={onAddVariant}
+          onToggleCompare={onToggleCompare}
+        />
+      </div>
 
       {/* Equal 2-Column Specs & Longevity Cards */}
       <div className="dk-product-split">
-        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="dk-section__head">
             <h2 className="t-h6">Specs: Claimed vs. Reality</h2>
             <span className="t-caption">n = {ownerCount}</span>
           </div>
@@ -168,8 +170,8 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
           />
         </section>
 
-        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="dk-section__head">
             <h2 className="t-h6">Longevity & Durability</h2>
             <span className="t-caption">
               {hasReviews ? `avg · n = ${metricReviewCount}` : 'n = 0'}
@@ -180,8 +182,8 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
       </div>
 
       {/* Verified Owner Reviews */}
-      <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+      <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div className="dk-section__head" style={{ flexWrap: 'wrap', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <h2 className="t-h6">Verified Owner Reviews</h2>
             <Button

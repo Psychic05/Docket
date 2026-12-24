@@ -36,7 +36,7 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
   const ownedProduct = comparedProducts.find(p => p.id === currentlyOwnedId) || null;
 
   return (
-    <div className="page-container" style={{ paddingTop: 20, display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div className="page-container dk-compare-page">
       <Breadcrumb
         items={[
           { label: 'Home', onClick: () => onNavigate({ name: 'home' }) },
@@ -44,8 +44,11 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
         ]}
       />
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <h1 className="t-h4">Compare Models</h1>
+      <div className="dk-compare-header">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <h1 className="t-h4">Compare Models</h1>
+          <span className="t-caption">Side-by-side durability scores, verified specs, and real ownership costs.</span>
+        </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           {comparedProducts.length > 3 && (
