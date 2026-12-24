@@ -73,7 +73,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
   if (!user.loggedIn) {
     return (
-      <div className="page-container dk-profile-page">
+      <div className="page-container" style={{ paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 24 }}>
         <EmptyState
           type="page"
           title={user.tier ? `Guest Session · ${TIER_META[user.tier].title}` : 'Calibrate your Reviewer Tier without signing up'}
@@ -98,7 +98,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   }
 
   return (
-    <div className="page-container dk-profile-page">
+    <div className="page-container" style={{ paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 24 }}>
       {/* Top Profile Info Card (Row variant — Figma 824:18653) */}
       <ProfileInfo
         type="row"
@@ -224,6 +224,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   role="button"
                   tabIndex={0}
                   className="dk-section dk-saved-compare-card"
+                  style={{ padding: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
                   onClick={() => onLoadComparison(sc.productIds)}
                   onKeyDown={e => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -233,7 +234,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   }}
                 >
                   <div>
-                    <div style={{ color: 'var(--text-heading)' }}>{sc.title}</div>
+                    <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{sc.title}</div>
                     <div className="t-caption">{sc.productIds.length} products · Saved {sc.savedAt}</div>
                   </div>
                 </div>

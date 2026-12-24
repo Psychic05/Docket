@@ -123,7 +123,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
     activeMetricChips.length > 0;
 
   return (
-    <div className="page-container dk-search-page">
+    <div className="page-container" style={{ paddingTop: 20 }}>
       <Breadcrumb
         items={[
           { label: 'Home', onClick: () => onNavigate({ name: 'home' }) },
@@ -157,9 +157,9 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
         />
 
         {/* Right Results Column */}
-        <section className="dk-search-results">
-          <div className="dk-search-header">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+            <div>
               <h1 className="t-h4">{query ? `Results for "${query}"` : 'Browse All Dossiers'}</h1>
               <span className="t-caption">Showing {filtered.length} verified dossiers matching your filters</span>
             </div>

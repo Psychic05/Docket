@@ -3,7 +3,6 @@ import { HelpCircle, PenLine } from 'lucide-react';
 import { Product, ProductReview, ReviewerTier, ScreenRoute, TIER_META } from '@docket/types/docket';
 import {
   Breadcrumb,
-  Badge,
   Button,
   ButtonGroup,
   ComparisonBars,
@@ -17,12 +16,6 @@ import {
   ReviewCard,
   Table,
 } from '@docket/components';
-import {
-  computeProductMetrics,
-  computeProductSpecs,
-  computeTierDisagreement,
-  computeTopProsCons,
-} from '../lib/metrics';
 import './Screens.css';
 
 interface ProductScreenProps {
@@ -89,19 +82,6 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
   });
 
   const ownerCount = product.verifiedOwners;
-  const metricOpts = { excludeSetupErrors: hideNoviceErrors };
-  const { metrics: averagedMetrics, reviewCount: metricReviewCount, hasReviews } =
-    computeProductMetrics(product, reviews, metricOpts);
-  const { topPro: derivedTopPro, topCon: derivedTopCon } =
-    computeTopProsCons(product, reviews, metricOpts);
-  const derivedSpecs = computeProductSpecs(product, reviews, metricOpts);
-  const tierDisagreement = computeTierDisagreement(reviews, metricOpts);
-  const productWithDerived: Product = {
-    ...product,
-    topPro: derivedTopPro,
-    topCon: derivedTopCon,
-    specs: derivedSpecs,
-  };
 
   return (
     <div className="page-container dk-product-top">
@@ -113,31 +93,29 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         ]}
       />
 
-      {/* Custom Product Info Component (Figma 855:7017) */}
-      <div className="dk-product-overview">
-        <ProductInfo
-          product={productWithDerived}
-          activeVariant={activeVariant}
-          selectedVariantId={selectedVariantId}
-          viewerTier={viewerTier}
-          isCompared={isCompared}
-          onSelectVariant={setSelectedVariantId}
-          onAddVariant={onAddVariant}
-          onToggleCompare={onToggleCompare}
-        />
-      </div>
+      {/* Custom Product Info Component (Figma 847:6791) */}
+      <ProductInfo
+        product={product}
+        activeVariant={activeVariant}
+        selectedVariantId={selectedVariantId}
+        viewerTier={viewerTier}
+        isCompared={isCompared}
+        onSelectVariant={setSelectedVariantId}
+        onAddVariant={onAddVariant}
+        onToggleCompare={onToggleCompare}
+      />
 
       {/* Equal 2-Column Specs & Longevity Cards */}
       <div className="dk-product-split">
-        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div className="dk-section__head">
+        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h2 className="t-h6">Specs: Claimed vs. Reality</h2>
             <span className="t-caption">n = {ownerCount}</span>
           </div>
 
           <Table
             rowKey={s => s.id}
-            rows={derivedSpecs}
+            rows={product.specs}
             columns={[
               {
                 key: 'category',
@@ -147,7 +125,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                     s.verdict === 'Overstated'
                       ? 'var(--text-error)'
                       : 'var(--text-success)';
-                  return <span style={{ color: catColor }}>{s.label}</span>;
+                  return <span style={{ fontWeight: 500, color: catColor }}>{s.label}</span>;
                 },
               },
               {
@@ -164,7 +142,6 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                     foundValue={s.foundValue}
                     verdict={s.verdict}
                     label={s.label}
-                    lowerIsBetter={s.lowerIsBetter}
                   />
                 ),
               },
@@ -177,20 +154,18 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
           />
         </section>
 
-        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div className="dk-section__head">
+        <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h2 className="t-h6">Longevity & Durability</h2>
-            <span className="t-caption">
-              {hasReviews ? `avg · n = ${metricReviewCount}` : 'n = 0'}
-            </span>
+            <span className="t-caption">n = {ownerCount}</span>
           </div>
-          <Metrics metrics={averagedMetrics} />
+          <Metrics metrics={product.metrics} />
         </section>
       </div>
 
       {/* Verified Owner Reviews */}
-      <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <div className="dk-section__head" style={{ flexWrap: 'wrap', gap: 16 }}>
+      <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <h2 className="t-h6">Verified Owner Reviews</h2>
             <Button
@@ -255,13 +230,13 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
             onDismiss={() => setShowTierHelp(false)}
           >
             <span className="t-body-sm">
-              {TIER_META[1].short}: {TIER_META[1].desc}
+              <strong>{TIER_META[1].short}:</strong> {TIER_META[1].desc}
             </span>
             <span className="t-body-sm">
-              {TIER_META[2].short}: {TIER_META[2].desc}
+              <strong>{TIER_META[2].short}:</strong> {TIER_META[2].desc}
             </span>
             <span className="t-body-sm">
-              {TIER_META[3].short}: {TIER_META[3].desc}
+              <strong>{TIER_META[3].short}:</strong> {TIER_META[3].desc}
             </span>
             {!viewerTier && (
               <div style={{ marginTop: 4 }}>
@@ -270,59 +245,6 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                 </Button>
               </div>
             )}
-          </InfoCard>
-        )}
-
-        {tierDisagreement && (
-          <InfoCard
-            inline
-            type="info"
-            tone={tierDisagreement.hasDisagreement ? 'warning' : 'success'}
-            title={
-              tierDisagreement.hasDisagreement
-                ? 'Tier Disagreement Detected'
-                : 'Strong Agreement Across Tiers'
-            }
-            pillLabel={`${tierDisagreement.maxSpread.toFixed(1)} pt max gap`}
-          >
-            <span className="t-body-sm" style={{ color: 'var(--text-body)' }}>
-              {tierDisagreement.hasDisagreement
-                ? `Largest split on ${tierDisagreement.widestMetricLabel}: Tier ${tierDisagreement.widestLowTier} averages ${tierDisagreement.widestLowScore.toFixed(1)}/10 vs. Tier ${tierDisagreement.widestHighTier} at ${tierDisagreement.widestHighScore.toFixed(1)}/10.`
-                : `Reviewers across ${tierDisagreement.tierCount} tiers rate this product consistently (widest gap: ${tierDisagreement.widestMetricLabel}, ${tierDisagreement.maxSpread.toFixed(1)} pts).`}
-            </span>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4 }}>
-              {tierDisagreement.tiers.map(t => {
-                const isSelected = !similarOnly && tierFilter === String(t.tier);
-                return (
-                  <button
-                    key={t.tier}
-                    type="button"
-                    onClick={() => {
-                      setSimilarOnly(false);
-                      setTierFilter(isSelected ? 'all' : String(t.tier));
-                    }}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 8,
-                      padding: '8px 12px',
-                      borderRadius: 'var(--radius-lg)',
-                      border: `var(--border-width-md) solid ${isSelected ? 'var(--border-action)' : 'var(--border-default)'}`,
-                      background: 'var(--surface-default-primary)',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <span className="t-body-sm" style={{ color: 'var(--text-heading)' }}>
-                      {TIER_META[t.tier].short}
-                    </span>
-                    <Badge tone={t.overallAvg >= 8 ? 'success' : t.overallAvg >= 6.5 ? 'warning' : 'error'}>
-                      {t.overallAvg.toFixed(1)}/10
-                    </Badge>
-                    <span className="t-caption">n = {t.count}</span>
-                  </button>
-                );
-              })}
-            </div>
           </InfoCard>
         )}
 
