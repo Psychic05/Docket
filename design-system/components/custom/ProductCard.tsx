@@ -51,7 +51,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {product.name}
             </button>
             <div className="dk-pcard__meta">
-              ${product.price.toLocaleString()} · <strong style={{ fontWeight: 500, color: 'var(--text-body)' }}>{product.trueCostPerYear.split(' (')[0]}</strong>
+              ${product.price.toLocaleString()} · <span style={{ color: 'var(--text-body)' }}>{product.trueCostPerYear.split(' (')[0]}</span>
             </div>
           </div>
           <IconButton

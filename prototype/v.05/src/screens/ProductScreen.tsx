@@ -138,7 +138,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                     s.verdict === 'Overstated'
                       ? 'var(--text-error)'
                       : 'var(--text-success)';
-                  return <span style={{ fontWeight: 500, color: catColor }}>{s.label}</span>;
+                  return <span style={{ color: catColor }}>{s.label}</span>;
                 },
               },
               {

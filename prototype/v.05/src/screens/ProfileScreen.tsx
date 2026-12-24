@@ -234,7 +234,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{sc.title}</div>
+                    <div style={{ color: 'var(--text-heading)' }}>{sc.title}</div>
                     <div className="t-caption">{sc.productIds.length} products · Saved {sc.savedAt}</div>
                   </div>
                 </div>

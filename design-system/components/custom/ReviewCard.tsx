@@ -72,13 +72,13 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
             <button
               type="button"
               className="dk-footer__link"
-              style={{ color: 'var(--text-action)', fontWeight: 500, fontSize: 13 }}
+              style={{ color: 'var(--text-action)', fontSize: 12 }}
               onClick={onOpenProduct}
             >
               {productName}
             </button>
           ) : (
-            <span style={{ fontWeight: 500, fontSize: 13, color: 'var(--text-heading)' }}>{productName}</span>
+            <span style={{ fontSize: 12, color: 'var(--text-heading)' }}>{productName}</span>
           )}
           <span className="t-caption">{review.date}</span>
         </div>
@@ -95,7 +95,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       {/* Figma Review Card Frame 7: Owned for + Repairs/Costs + Right Badge */}
       <div className="dk-rcard__meta-row">
         <div className="dk-rcard__meta-stack">
-          <span className="t-body-sm" style={{ color: 'var(--text-heading)', fontWeight: 500 }}>
+          <span className="t-body-sm" style={{ color: 'var(--text-heading)' }}>
             Owned for: {review.ownershipDuration}
           </span>
           <span className="t-caption">

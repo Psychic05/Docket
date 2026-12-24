@@ -175,29 +175,45 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                 <td>All Verified Specs</td>
                 {comparedProducts.map(p => (
                   <td key={p.id} style={{ verticalAlign: 'top', textAlign: 'left' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                      {p.specs.map(s => (
-                        <div key={s.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingBottom: 8, borderBottom: '1px solid var(--border-default)' }}>
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                              <span style={{ fontSize: 12, fontWeight: 500, color: s.verdict === 'Overstated' ? 'var(--text-error)' : 'var(--text-success)' }}>
-                                {s.label}
-                              </span>
-                              <Badge tone={s.verdict === 'Overstated' ? 'error' : 'success'}>{s.verdict}</Badge>
+                    {p.specs.length === 0 ? (
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, padding: '8px 0' }}>
+                        <span className="t-caption">No details yet for this product.</span>
+                        <Link
+                          variant="action"
+                          href={`#add-specs-${p.id}`}
+                          onClick={e => {
+                            e.preventDefault();
+                            onNavigate({ name: 'product', productId: p.id });
+                          }}
+                        >
+                          + Add details
+                        </Link>
+                      </div>
+                    ) : (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                        {p.specs.map(s => (
+                          <div key={s.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingBottom: 8, borderBottom: '1px solid var(--border-default)', minWidth: 0 }}>
+                            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                                <span className="t-body-sm" style={{ color: s.verdict === 'Overstated' ? 'var(--text-error)' : 'var(--text-success)' }}>
+                                  {s.label}
+                                </span>
+                                <Badge tone={s.verdict === 'Overstated' ? 'error' : 'success'}>{s.verdict}</Badge>
+                              </div>
+                              <div className="t-body-sm" style={{ color: 'var(--text-heading)', marginTop: 2 }}>{s.reality}</div>
+                              <div className="t-caption">Claimed: {s.claimed}</div>
                             </div>
-                            <div style={{ fontSize: 12, color: 'var(--text-heading)', marginTop: 2 }}>{s.reality}</div>
-                            <div className="t-caption">Claimed: {s.claimed}</div>
+                            <ComparisonBars
+                              claimedValue={s.claimedValue}
+                              foundValue={s.foundValue}
+                              verdict={s.verdict}
+                              label={s.label}
+                              lowerIsBetter={s.lowerIsBetter}
+                            />
                           </div>
-                          <ComparisonBars
-                            claimedValue={s.claimedValue}
-                            foundValue={s.foundValue}
-                            verdict={s.verdict}
-                            label={s.label}
-                            lowerIsBetter={s.lowerIsBetter}
-                          />
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+                    )}
                   </td>
                 ))}
               </tr>
@@ -209,11 +225,51 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
               </tr>
               <tr>
                 <td>Pros</td>
-                {comparedProducts.map(p => <td key={p.id} style={{ textAlign: 'left', fontSize: 13 }}>• {p.topPro}</td>)}
+                {comparedProducts.map(p => (
+                  <td key={p.id} style={{ textAlign: 'left' }} className="t-body-sm">
+                    {p.topPro?.trim() && !p.topPro.toLowerCase().includes('awaiting') ? (
+                      <span>• {p.topPro}</span>
+                    ) : (
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+                        <span className="t-caption">No details yet.</span>
+                        <Link
+                          variant="action"
+                          href={`#add-pro-${p.id}`}
+                          onClick={e => {
+                            e.preventDefault();
+                            onNavigate({ name: 'product', productId: p.id });
+                          }}
+                        >
+                          + Add details
+                        </Link>
+                      </div>
+                    )}
+                  </td>
+                ))}
               </tr>
               <tr>
                 <td>Cons</td>
-                {comparedProducts.map(p => <td key={p.id} style={{ textAlign: 'left', fontSize: 13 }}>• {p.topCon}</td>)}
+                {comparedProducts.map(p => (
+                  <td key={p.id} style={{ textAlign: 'left' }} className="t-body-sm">
+                    {p.topCon?.trim() && !p.topCon.toLowerCase().includes('no recurring') ? (
+                      <span>• {p.topCon}</span>
+                    ) : (
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+                        <span className="t-caption">No details yet.</span>
+                        <Link
+                          variant="action"
+                          href={`#add-con-${p.id}`}
+                          onClick={e => {
+                            e.preventDefault();
+                            onNavigate({ name: 'product', productId: p.id });
+                          }}
+                        >
+                          + Add details
+                        </Link>
+                      </div>
+                    )}
+                  </td>
+                ))}
               </tr>
               <tr>
                 <td>True Cost / Year</td>

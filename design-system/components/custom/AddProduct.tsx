@@ -124,7 +124,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
               {duplicate && (
                 <InfoCard inline type="info" tone="info">
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                    <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>Already on Docket: {duplicate.name}</span>
+                    <span style={{ color: 'var(--text-heading)' }}>Already on Docket: {duplicate.name}</span>
                     <Badge>{duplicate.category}</Badge>
                   </div>
                   <span className="t-body-sm">Open the existing listing instead of creating a duplicate.</span>
@@ -201,7 +201,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
             <div className="dk-flow-body dk-flow-body--14">
               <InfoCard inline type="info" tone="default">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="t-body-lg" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</span>
+                  <span className="t-body-lg" style={{ color: 'var(--text-heading)' }}>{name}</span>
                   <Badge>{category}</Badge>
                 </div>
                 <span className="t-body-sm">Brand: {brand} · {releaseYear} · Variant: {variantName || 'Base'} · Launch MSRP: ${price}</span>
@@ -237,7 +237,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
               <InfoCard inline type="info" tone="success">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                   <div>
-                    <div style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{name}</div>
+                    <div style={{ color: 'var(--text-heading)' }}>{name}</div>
                     <div className="t-body-sm">{category} · Ready for owner reviews</div>
                   </div>
                   <Badge tone="success">Published</Badge>

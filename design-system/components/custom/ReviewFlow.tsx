@@ -111,7 +111,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
             <div className="dk-flow-body dk-flow-body--12">
               <InfoCard inline type="info" tone="default">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name}</span>
+                  <span style={{ color: 'var(--text-heading)' }}>{product.name}</span>
                   <Badge>{product.category}</Badge>
                 </div>
               </InfoCard>
@@ -212,7 +212,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                 >
                   <div>
                     <div className="t-caption" title={hint}>{label}</div>
-                    <div className="t-h6" style={{ fontWeight: 500 }}>{scores[key]}/10</div>
+                    <div className="t-h6">{scores[key]}/10</div>
                   </div>
                   <div className="dk-btn-group">
                     <button type="button" className="dk-btn-group__item" aria-label={`Decrease ${label}`} onClick={() => adjustScore(key, -1)}>
@@ -260,7 +260,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontWeight: 500, fontSize: 14, color: 'var(--text-heading)' }}>{sp.label}</span>
+                      <span className="t-body-sm" style={{ color: 'var(--text-heading)' }}>{sp.label}</span>
                       <span className="t-caption">Claimed: {sp.claimed}</span>
                     </div>
                     <ButtonGroup
@@ -376,7 +376,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
             <div className="dk-flow-body dk-flow-body--20">
               <InfoCard inline type="info" tone="default">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name} · {variantName}</span>
+                  <span style={{ color: 'var(--text-heading)' }}>{product.name} · {variantName}</span>
                 </div>
                 <span className="t-body-sm">
                   Value {scores.monetaryRepairValue}/10 · Speed {scores.fixSpeed}/10 · Safety {scores.repairSafety}/10 · Simplicity {scores.repairSimplicity}/10
@@ -412,7 +412,7 @@ export const ReviewFlow: React.FC<ReviewFlowProps> = ({
             <div className="dk-flow-body dk-flow-body--12">
               <InfoCard inline type="info" tone="success">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 500, color: 'var(--text-heading)' }}>{product.name}</span>
+                  <span style={{ color: 'var(--text-heading)' }}>{product.name}</span>
                   <Badge tone="success">Published</Badge>
                 </div>
               </InfoCard>

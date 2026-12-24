@@ -59,10 +59,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     <div className="page-container">
       <section className="dk-hero">
         <div className="dk-hero__left">
-          <h1 className="t-h2">Buy Once, Buy Right</h1>
-          <p className="t-body-md" style={{ color: 'var(--text-caption)', maxWidth: 440 }}>
-            Real owner durability logs, Claimed vs. Reality spec checks, and True Cost / Year — calibrated to your repair comfort level.
-          </p>
+          <h1 className="t-h2">Buy Once,<br />Buy Right</h1>
 
           <form className="dk-hero__search" onSubmit={handleSearch}>
             <div className="dk-hero__cat">
@@ -90,14 +87,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <div className="dk-hero__notes dk-hero__notes--left">
               <div className="dk-hero__note dk-hero__note--left">
                 <div className="dk-hero__note-copy">
-                  <span className="t-body-sm" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>True Cost / Year</span>
+                  <span className="t-body-sm" style={{ color: 'var(--text-heading)' }}>True Cost / Year</span>
                   <span className="t-caption">Upfront price + parts divided by real owner lifespan.</span>
                 </div>
                 <span className="dk-hero__line" aria-hidden="true" />
               </div>
               <div className="dk-hero__note dk-hero__note--left">
                 <div className="dk-hero__note-copy">
-                  <span className="t-body-sm" style={{ fontWeight: 500, color: 'var(--text-heading)' }}>Verified Reviews</span>
+                  <span className="t-body-sm" style={{ color: 'var(--text-heading)' }}>Verified Reviews</span>
                   <span className="t-caption">Real owners backing every score and claim.</span>
                 </div>
                 <span className="dk-hero__line" aria-hidden="true" />
@@ -121,14 +118,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <div className="dk-hero__note dk-hero__note--right">
                 <span className="dk-hero__line" aria-hidden="true" />
                 <div className="dk-hero__note-copy">
-                  <span className="t-body-sm" style={{ fontWeight: 500, color: 'var(--text-success)' }}>Owner Pros</span>
+                  <span className="t-body-sm" style={{ color: 'var(--text-success)' }}>Owner Pros</span>
                   <span className="t-caption">Top firsthand strengths after months of use.</span>
                 </div>
               </div>
               <div className="dk-hero__note dk-hero__note--right">
                 <span className="dk-hero__line" aria-hidden="true" />
                 <div className="dk-hero__note-copy">
-                  <span className="t-body-sm" style={{ fontWeight: 500, color: 'var(--text-error)' }}>Red Dealbreakers</span>
+                  <span className="t-body-sm" style={{ color: 'var(--text-error)' }}>Red Dealbreakers</span>
                   <span className="t-caption">Recurring failure traps surfaced upfront.</span>
                 </div>
               </div>
@@ -139,7 +136,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
-          <h2 className="t-h5" style={{ fontWeight: 500 }}>Trending Products</h2>
+          <h2 className="t-h5">Trending Products</h2>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <ButtonGroup
               value={viewMode}
