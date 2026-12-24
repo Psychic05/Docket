@@ -50,6 +50,8 @@ export interface ClaimedSpec {
   /** Optional numeric values to scale ComparisonBars proportionally. */
   claimedValue?: number;
   foundValue?: number;
+  /** True when a lower numeric value is better (e.g., weight, heat-up time). */
+  lowerIsBetter?: boolean;
 }
 
 export interface ProductProblem {
