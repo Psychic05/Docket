@@ -64,7 +64,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     specs: [
       { id: 'fw-s1', label: 'Battery life', claimed: '12 hrs', reality: '8.5–9.5 hrs real-world browsing (2.8K panel)', verdict: 'Overstated', ownerReports: 64, claimedValue: 12, foundValue: 9 },
       { id: 'fw-s2', label: 'RAM & SSD upgrade', claimed: 'Dual SO-DIMM + M.2', reality: '5-minute swap with included screwdriver', verdict: 'Matches', ownerReports: 89, claimedValue: 10, foundValue: 10 },
-      { id: 'fw-s3', label: 'Weight', claimed: '1.3 kg', reality: '1.31 kg measured with 4 expansion cards', verdict: 'Matches', ownerReports: 41, claimedValue: 1.3, foundValue: 1.31 },
+      { id: 'fw-s3', label: 'Weight', claimed: '1.3 kg', reality: '1.31 kg measured with 4 expansion cards', verdict: 'Matches', ownerReports: 41, claimedValue: 1.3, foundValue: 1.31, lowerIsBetter: true },
       { id: 'fw-s4', label: 'Display brightness', claimed: '500 nits (2.8K)', reality: '515 nits measured outdoors, crisp matte coat', verdict: 'Exceeds', ownerReports: 37, claimedValue: 500, foundValue: 515 },
     ],
   },
@@ -112,7 +112,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     specs: [
       { id: 'x1-s1', label: 'Battery life', claimed: '15 hrs', reality: '10.5 hrs on IPS; ~7.5 hrs on 120Hz OLED', verdict: 'Overstated', ownerReports: 52, claimedValue: 15, foundValue: 9 },
-      { id: 'x1-s2', label: 'Weight', claimed: '1.09 kg', reality: '1.08 kg measured — noticeably lighter than rivals', verdict: 'Exceeds', ownerReports: 48, claimedValue: 1.08, foundValue: 1.09 },
+      { id: 'x1-s2', label: 'Weight', claimed: '1.09 kg', reality: '1.08 kg measured — noticeably lighter than rivals', verdict: 'Exceeds', ownerReports: 48, claimedValue: 1.09, foundValue: 1.08, lowerIsBetter: true },
       { id: 'x1-s3', label: 'Thermal noise', claimed: 'Dual-fan quiet', reality: 'Quiet under office work; audible whine on charging', verdict: 'Matches', ownerReports: 31, claimedValue: 10, foundValue: 9 },
       { id: 'x1-s4', label: 'SSD replacement', claimed: 'M.2 2280 slot', reality: '5 Phillips screws on bottom cover, zero glue', verdict: 'Matches', ownerReports: 44, claimedValue: 10, foundValue: 10 },
     ],
@@ -160,7 +160,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { label: 'Monetary Repair Value', score: 8.8, summary: 'Holds 55%+ resale value at year 3' },
     ],
     specs: [
-      { id: 'mba-s1', label: 'Battery life', claimed: '18 hrs video', reality: '13.5–15 hrs real mixed work & Slack', verdict: 'Matches', ownerReports: 118, claimedValue: 18, foundValue: 15 },
+      { id: 'mba-s1', label: 'Battery life', claimed: '18 hrs video', reality: '13.5–15 hrs real mixed work & Slack', verdict: 'Overstated', ownerReports: 118, claimedValue: 18, foundValue: 15 },
       { id: 'mba-s2', label: 'Sustained thermals', claimed: 'Fanless silent', reality: 'Throttles ~15% after 10 min video export', verdict: 'Overstated', ownerReports: 62, claimedValue: 100, foundValue: 85 },
       { id: 'mba-s3', label: 'MagSafe durability', claimed: 'Breakaway magnet', reality: 'Saved multiple trip falls; braided cable frays slowly', verdict: 'Exceeds', ownerReports: 74, claimedValue: 8, foundValue: 10 },
     ],
@@ -245,7 +245,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     specs: [
       { id: 'bes-s1', label: 'Brew pressure', claimed: '15-bar Italian pump', reality: 'Runs 12–14 bar stock; OPV mod brings it to 9 bar', verdict: 'Overstated', ownerReports: 77, claimedValue: 15, foundValue: 9 },
-      { id: 'bes-s2', label: 'Heat-up time', claimed: 'Under 60 sec', reality: '45 sec thermocoil ready; portafilter needs 5 min warm-up', verdict: 'Matches', ownerReports: 65, claimedValue: 60, foundValue: 45 },
+      { id: 'bes-s2', label: 'Heat-up time', claimed: 'Under 60 sec', reality: '45 sec thermocoil ready; portafilter needs 5 min warm-up', verdict: 'Matches', ownerReports: 65, claimedValue: 60, foundValue: 45, lowerIsBetter: true },
       { id: 'bes-s3', label: 'Gasket serviceability', claimed: 'Standard 54mm', reality: '5-minute $12 silicone upgrade stops steam leaks', verdict: 'Exceeds', ownerReports: 51, claimedValue: 8, foundValue: 10 },
     ],
   },

@@ -193,6 +193,7 @@ export const CompareScreen: React.FC<CompareScreenProps> = ({
                             foundValue={s.foundValue}
                             verdict={s.verdict}
                             label={s.label}
+                            lowerIsBetter={s.lowerIsBetter}
                           />
                         </div>
                       ))}

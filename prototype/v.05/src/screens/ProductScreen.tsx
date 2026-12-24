@@ -16,6 +16,7 @@ import {
   ReviewCard,
   Table,
 } from '@docket/components';
+import { computeProductMetrics, computeProductSpecs, computeTopProsCons } from '../lib/metrics';
 import './Screens.css';
 
 interface ProductScreenProps {
@@ -82,6 +83,18 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
   });
 
   const ownerCount = product.verifiedOwners;
+  const metricOpts = { excludeSetupErrors: hideNoviceErrors };
+  const { metrics: averagedMetrics, reviewCount: metricReviewCount, hasReviews } =
+    computeProductMetrics(product, reviews, metricOpts);
+  const { topPro: derivedTopPro, topCon: derivedTopCon } =
+    computeTopProsCons(product, reviews, metricOpts);
+  const derivedSpecs = computeProductSpecs(product, reviews, metricOpts);
+  const productWithDerived: Product = {
+    ...product,
+    topPro: derivedTopPro,
+    topCon: derivedTopCon,
+    specs: derivedSpecs,
+  };
 
   return (
     <div className="page-container dk-product-top">
@@ -95,7 +108,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
 
       {/* Custom Product Info Component (Figma 847:6791) */}
       <ProductInfo
-        product={product}
+        product={productWithDerived}
         activeVariant={activeVariant}
         selectedVariantId={selectedVariantId}
         viewerTier={viewerTier}
@@ -115,7 +128,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
 
           <Table
             rowKey={s => s.id}
-            rows={product.specs}
+            rows={derivedSpecs}
             columns={[
               {
                 key: 'category',
@@ -142,6 +155,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                     foundValue={s.foundValue}
                     verdict={s.verdict}
                     label={s.label}
+                    lowerIsBetter={s.lowerIsBetter}
                   />
                 ),
               },
@@ -157,9 +171,11 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
         <section className="dk-section" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h2 className="t-h6">Longevity & Durability</h2>
-            <span className="t-caption">n = {ownerCount}</span>
+            <span className="t-caption">
+              {hasReviews ? `avg · n = ${metricReviewCount}` : 'n = 0'}
+            </span>
           </div>
-          <Metrics metrics={product.metrics} />
+          <Metrics metrics={averagedMetrics} />
         </section>
       </div>
 
