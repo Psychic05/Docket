@@ -71,7 +71,7 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
               <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
                 Upfront Cost: ${upfront.toLocaleString()}
               </span>
-              <span className="t-body-md" style={{ color: 'var(--text-action)' }}>
+              <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
                 True Cost: {product.trueCostPerYear}
               </span>
             </div>
