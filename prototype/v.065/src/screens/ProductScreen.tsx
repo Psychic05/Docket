@@ -3,6 +3,7 @@ import { HelpCircle, PenLine } from 'lucide-react';
 import { Product, ProductReview, ReviewerTier, ScreenRoute, TIER_META } from '@docket/types/docket';
 import {
   Breadcrumb,
+  Badge,
   Button,
   ButtonGroup,
   ComparisonBars,
@@ -16,7 +17,12 @@ import {
   ReviewCard,
   Table,
 } from '@docket/components';
-import { computeProductMetrics, computeProductSpecs, computeTopProsCons } from '../lib/metrics';
+import {
+  computeProductMetrics,
+  computeProductSpecs,
+  computeTierDisagreement,
+  computeTopProsCons,
+} from '../lib/metrics';
 import './Screens.css';
 
 interface ProductScreenProps {
@@ -89,6 +95,7 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
   const { topPro: derivedTopPro, topCon: derivedTopCon } =
     computeTopProsCons(product, reviews, metricOpts);
   const derivedSpecs = computeProductSpecs(product, reviews, metricOpts);
+  const tierDisagreement = computeTierDisagreement(reviews, metricOpts);
   const productWithDerived: Product = {
     ...product,
     topPro: derivedTopPro,
@@ -248,13 +255,13 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
             onDismiss={() => setShowTierHelp(false)}
           >
             <span className="t-body-sm">
-              <strong>{TIER_META[1].short}:</strong> {TIER_META[1].desc}
+              {TIER_META[1].short}: {TIER_META[1].desc}
             </span>
             <span className="t-body-sm">
-              <strong>{TIER_META[2].short}:</strong> {TIER_META[2].desc}
+              {TIER_META[2].short}: {TIER_META[2].desc}
             </span>
             <span className="t-body-sm">
-              <strong>{TIER_META[3].short}:</strong> {TIER_META[3].desc}
+              {TIER_META[3].short}: {TIER_META[3].desc}
             </span>
             {!viewerTier && (
               <div style={{ marginTop: 4 }}>
@@ -263,6 +270,59 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                 </Button>
               </div>
             )}
+          </InfoCard>
+        )}
+
+        {tierDisagreement && (
+          <InfoCard
+            inline
+            type="info"
+            tone={tierDisagreement.hasDisagreement ? 'warning' : 'success'}
+            title={
+              tierDisagreement.hasDisagreement
+                ? 'Tier Disagreement Detected'
+                : 'Strong Agreement Across Tiers'
+            }
+            pillLabel={`${tierDisagreement.maxSpread.toFixed(1)} pt max gap`}
+          >
+            <span className="t-body-sm" style={{ color: 'var(--text-body)' }}>
+              {tierDisagreement.hasDisagreement
+                ? `Largest split on ${tierDisagreement.widestMetricLabel}: Tier ${tierDisagreement.widestLowTier} averages ${tierDisagreement.widestLowScore.toFixed(1)}/10 vs. Tier ${tierDisagreement.widestHighTier} at ${tierDisagreement.widestHighScore.toFixed(1)}/10.`
+                : `Reviewers across ${tierDisagreement.tierCount} tiers rate this product consistently (widest gap: ${tierDisagreement.widestMetricLabel}, ${tierDisagreement.maxSpread.toFixed(1)} pts).`}
+            </span>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4 }}>
+              {tierDisagreement.tiers.map(t => {
+                const isSelected = !similarOnly && tierFilter === String(t.tier);
+                return (
+                  <button
+                    key={t.tier}
+                    type="button"
+                    onClick={() => {
+                      setSimilarOnly(false);
+                      setTierFilter(isSelected ? 'all' : String(t.tier));
+                    }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '8px 12px',
+                      borderRadius: 'var(--radius-lg)',
+                      border: `var(--border-width-md) solid ${isSelected ? 'var(--border-action)' : 'var(--border-default)'}`,
+                      background: 'var(--surface-default-primary)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span className="t-body-sm" style={{ color: 'var(--text-heading)' }}>
+                      {TIER_META[t.tier].short}
+                    </span>
+                    <Badge tone={t.overallAvg >= 8 ? 'success' : t.overallAvg >= 6.5 ? 'warning' : 'error'}>
+                      {t.overallAvg.toFixed(1)}/10
+                    </Badge>
+                    <span className="t-caption">n = {t.count}</span>
+                  </button>
+                );
+              })}
+            </div>
           </InfoCard>
         )}
 

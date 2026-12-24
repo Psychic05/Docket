@@ -172,3 +172,104 @@ export function computeProductSpecs(
     };
   });
 }
+
+export interface TierSummary {
+  tier: 1 | 2 | 3;
+  count: number;
+  overallAvg: number;
+  metricAvgs: Record<keyof ProductReview['scores'], number>;
+}
+
+export interface TierDisagreementSummary {
+  tierCount: number;
+  hasDisagreement: boolean;
+  maxSpread: number;
+  widestMetricLabel: string;
+  widestLowTier: 1 | 2 | 3;
+  widestLowScore: number;
+  widestHighTier: 1 | 2 | 3;
+  widestHighScore: number;
+  tiers: TierSummary[];
+}
+
+/**
+ * Compares average metric scores across Reviewer Tiers (1, 2, 3) to surface
+ * where Casual buyers, Everyday DIYers, and Tinkerers disagree on the same product.
+ */
+export function computeTierDisagreement(
+  reviews: ProductReview[],
+  options?: { excludeSetupErrors?: boolean }
+): TierDisagreementSummary | null {
+  const valid = options?.excludeSetupErrors
+    ? reviews.filter(r => !r.isSetupError)
+    : reviews;
+
+  const tiers: TierSummary[] = ([1, 2, 3] as const)
+    .map(tier => {
+      const group = valid.filter(r => r.tier === tier);
+      if (group.length === 0) return null;
+
+      const metricAvgs = {
+        repairSafety:
+          Math.round((group.reduce((s, r) => s + r.scores.repairSafety, 0) / group.length) * 10) / 10,
+        fixSpeed:
+          Math.round((group.reduce((s, r) => s + r.scores.fixSpeed, 0) / group.length) * 10) / 10,
+        repairSimplicity:
+          Math.round((group.reduce((s, r) => s + r.scores.repairSimplicity, 0) / group.length) * 10) / 10,
+        monetaryRepairValue:
+          Math.round((group.reduce((s, r) => s + r.scores.monetaryRepairValue, 0) / group.length) * 10) / 10,
+      };
+      const overallAvg =
+        Math.round(
+          ((metricAvgs.repairSafety +
+            metricAvgs.fixSpeed +
+            metricAvgs.repairSimplicity +
+            metricAvgs.monetaryRepairValue) /
+            4) *
+            10
+        ) / 10;
+
+      return { tier, count: group.length, overallAvg, metricAvgs };
+    })
+    .filter((t): t is TierSummary => t !== null);
+
+  if (tiers.length < 2) return null;
+
+  let maxSpread = 0;
+  let widestMetricLabel = METRIC_DEFS[0].label;
+  let widestLowTier: 1 | 2 | 3 = tiers[0].tier;
+  let widestLowScore = tiers[0].overallAvg;
+  let widestHighTier: 1 | 2 | 3 = tiers[0].tier;
+  let widestHighScore = tiers[0].overallAvg;
+
+  for (const def of METRIC_DEFS) {
+    let low = tiers[0];
+    let high = tiers[0];
+    for (const t of tiers) {
+      if (t.metricAvgs[def.key] < low.metricAvgs[def.key]) low = t;
+      if (t.metricAvgs[def.key] > high.metricAvgs[def.key]) high = t;
+    }
+    const spread = Math.round((high.metricAvgs[def.key] - low.metricAvgs[def.key]) * 10) / 10;
+    if (spread >= maxSpread) {
+      maxSpread = spread;
+      widestMetricLabel = def.label;
+      widestLowTier = low.tier;
+      widestLowScore = low.metricAvgs[def.key];
+      widestHighTier = high.tier;
+      widestHighScore = high.metricAvgs[def.key];
+    }
+  }
+
+  return {
+    tierCount: tiers.length,
+    hasDisagreement: maxSpread >= 1.5,
+    maxSpread,
+    widestMetricLabel,
+    widestLowTier,
+    widestLowScore,
+    widestHighTier,
+    widestHighScore,
+    tiers,
+  };
+}
+
