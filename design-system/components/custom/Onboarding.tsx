@@ -33,7 +33,6 @@ export const Onboarding: React.FC<OnboardingProps> = ({
   isGuest = false,
   onClose,
   onSaveTier,
-  onCreateAccount,
 }) => {
   const [step, setStep] = useState<OnbStep>('q1');
   const [q1, setQ1] = useState<'replace' | 'fix'>('fix');
@@ -234,11 +233,6 @@ export const Onboarding: React.FC<OnboardingProps> = ({
           </div>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Retake Quiz</Button>
-            {isGuest && onCreateAccount && (
-              <Button variant="outline" onClick={() => onCreateAccount(tier)}>
-                Create Account
-              </Button>
-            )}
             <Button variant="fill" onClick={() => onSaveTier(tier)}>
               {isGuest ? 'Apply Tier' : 'Save Tier & Continue'}
             </Button>
