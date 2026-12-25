@@ -14,8 +14,8 @@ export interface OnboardingProps {
 const UNLOCKS: Record<ReviewerTier, string[]> = {
   1: [
     'Product pages default to your Tier 1 perspective anytime.',
-    'Highlights True Cost / Year, warranty reliability, and service scores.',
-    'Flags complex internal repairs upfront as Pro-Shop Recommended.',
+    'Prioritizes Part Cost Ratio, Bricking Risk, and SKU Variant Alerts.',
+    'Enables 1-click Hide Novice Setup Errors in review feeds.',
   ],
   2: [
     'Product pages default to your Tier 2 perspective anytime.',
@@ -24,8 +24,8 @@ const UNLOCKS: Record<ReviewerTier, string[]> = {
   ],
   3: [
     'Product pages default to your Tier 3 perspective anytime.',
-    'Prioritizes Part Cost Ratio, Bricking Risk, and SKU Variant Alerts.',
-    'Enables 1-click Hide Novice Setup Errors in review feeds.',
+    'Highlights True Cost / Year, warranty reliability, and service scores.',
+    'Flags complex internal repairs upfront as Pro-Shop Recommended.',
   ],
 };
 
@@ -53,10 +53,10 @@ export const Onboarding: React.FC<OnboardingProps> = ({
 
   const handleQ2BNext = () => {
     if (tools.length === 0 || tools.includes('none')) {
-      setTier(1);
+      setTier(3);
       setStep('result');
     } else if (tools.includes('solder') || tools.includes('mech')) {
-      setTier(3);
+      setTier(1);
       setStep('result');
     } else {
       setStep('q3b');
@@ -65,7 +65,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
 
   const handleQ3BNext = () => {
     if (repairs.includes('sealed') || repairs.includes('solder')) {
-      setTier(3);
+      setTier(1);
     } else {
       setTier(2);
     }
@@ -140,7 +140,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
           </div>
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Back</Button>
-            <Button variant="fill" onClick={() => { setTier(q2a === 'never' ? 1 : 2); setStep('result'); }}>
+            <Button variant="fill" onClick={() => { setTier(q2a === 'never' ? 3 : 2); setStep('result'); }}>
               See My Tier
             </Button>
           </div>

@@ -15,9 +15,9 @@ export type ReviewerTier = 1 | 2 | 3;
 
 export const TIER_META: Record<ReviewerTier, { short: string; title: string; desc: string }> = {
   1: {
-    short: 'Tier 1 · Casual',
-    title: 'Tier 1: Casual / Hands-Off',
-    desc: 'You prefer products that work reliably out of the box with strong warranties and zero DIY.',
+    short: 'Tier 1 · Tinkerer',
+    title: 'Tier 1: Tinkerer / Pro',
+    desc: 'You own precision or diagnostic tools and value deep repairability, parts availability, and low bricking risk.',
   },
   2: {
     short: 'Tier 2 · DIYer',
@@ -25,9 +25,9 @@ export const TIER_META: Record<ReviewerTier, { short: string; title: string; des
     desc: 'You are comfortable with quick screw-and-swap fixes like RAM, SSDs, batteries, and filters.',
   },
   3: {
-    short: 'Tier 3 · Tinkerer',
-    title: 'Tier 3: Tinkerer / Pro',
-    desc: 'You own precision or diagnostic tools and value deep repairability, parts availability, and low bricking risk.',
+    short: 'Tier 3 · Casual',
+    title: 'Tier 3: Casual / Hands-Off',
+    desc: 'You prefer products that work reliably out of the box with strong warranties and zero DIY.',
   },
 };
 
