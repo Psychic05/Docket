@@ -67,25 +67,27 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             />
           </div>
           <div className="dk-prod-info__title-col">
-            <h1 className="t-h5">{product.name}</h1>
-            <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
-              {product.verifiedOwners} verified reviews
-            </span>
-            <AvatarGroup
-              maxVisible={8}
-              items={[
-                { name: 'Maya K', initials: 'MK' },
-                { name: 'Hannah L', initials: 'HL' },
-                { name: 'Marco V', initials: 'MV' },
-                { name: 'Priya N', initials: 'PN' },
-                { name: 'Daniel B', initials: 'DB' },
-                { name: 'Tariq Z', initials: 'TZ' },
-                { name: 'Alex C', initials: 'AC' },
-                { name: 'Sam R', initials: 'SR' },
-                { name: 'Jordan P', initials: 'JP' },
-                { name: 'Elena W', initials: 'EW' },
-              ]}
-            />
+            <h1 className="t-h6">{product.name}</h1>
+            <div className="dk-prod-info__reviews-stack">
+              <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
+                {product.verifiedOwners} verified reviews
+              </span>
+              <AvatarGroup
+                maxVisible={8}
+                items={[
+                  { name: 'Maya K', initials: 'MK' },
+                  { name: 'Hannah L', initials: 'HL' },
+                  { name: 'Marco V', initials: 'MV' },
+                  { name: 'Priya N', initials: 'PN' },
+                  { name: 'Daniel B', initials: 'DB' },
+                  { name: 'Tariq Z', initials: 'TZ' },
+                  { name: 'Alex C', initials: 'AC' },
+                  { name: 'Sam R', initials: 'SR' },
+                  { name: 'Jordan P', initials: 'JP' },
+                  { name: 'Elena W', initials: 'EW' },
+                ]}
+              />
+            </div>
           </div>
         </div>
 
@@ -161,7 +163,7 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
               <Badge
                 key={t}
                 tone="error"
-                style={{ width: '100%', height: 'auto', padding: '4px 8px', textAlign: 'left', alignItems: 'flex-start' }}
+                style={{ width: '100%', height: 'auto', padding: '4px 8px', textAlign: 'left', justifyContent: 'flex-start', alignItems: 'flex-start' }}
               >
                 {t}
               </Badge>
@@ -170,9 +172,9 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
         )}
       </div>
 
-      {/* Row 5: Full-Width Breakage Timeline */}
+      {/* Row 5: Full-Width Bordered Breakage Timeline Card */}
       {problems.length > 0 && activeProblem && (
-        <div className="dk-prod-info__section">
+        <div className="dk-prod-info__timeline-card">
           <span className="t-body-md" style={{ color: 'var(--text-body)' }}>
             Breakage Timeline
           </span>
