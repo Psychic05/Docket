@@ -206,8 +206,8 @@
   --surface-default-primary: var(--grey-950);
   --surface-default-secondary: var(--grey-900);
   --surface-default: var(--grey-900);
-  --surface-action: var(--indigo-500);
-  --surface-action-hover: var(--indigo-400);
+  --surface-action: var(--indigo-400);
+  --surface-action-hover: var(--indigo-500);
   --surface-action-hover-light: var(--indigo-800);
   --surface-active: var(--indigo-900);
   --surface-success: var(--green-900);
@@ -222,7 +222,7 @@
   --border-default: var(--grey-900);
   --border-default-secondary: var(--grey-800);
   --border-action: var(--indigo-400);
-  --border-action-hover: var(--indigo-400);
+  --border-action-hover: var(--indigo-500);
   --border-active: var(--indigo-500);
   --border-active-fill: var(--indigo-800);
   --border-success: var(--green-600);
