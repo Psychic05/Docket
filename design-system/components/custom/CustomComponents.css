@@ -769,11 +769,11 @@
   gap: var(--space-md); /* 12px */
 }
 
-/* --- PRODUCT INFO (Figma: 855:7017 — Custom Component, 40px vertical gap, flat/borderless) --- */
+/* --- PRODUCT INFO (Figma: 855:7017 — Custom Component, 32px vertical gap) --- */
 .dk-prod-info {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px;
   padding: 0;
   background: transparent;
   border: none;
@@ -782,19 +782,19 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 40px;
+  gap: 32px;
   flex-wrap: wrap;
 }
 .dk-prod-info__identity {
   display: flex;
   align-items: flex-start;
   gap: var(--space-xl); /* 20px */
-  flex: 1 1 320px;
+  flex: 1 1 340px;
   min-width: 0;
 }
 .dk-prod-info__thumb {
-  width: 100px;
-  height: 100px;
+  width: 112px;
+  height: 112px;
   flex-shrink: 0;
 }
 .dk-prod-info__title-col {
@@ -804,69 +804,48 @@
   flex: 1;
   min-width: 0;
 }
-.dk-prod-info__costs {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm); /* 8px */
-}
-.dk-prod-info__variant-col {
+.dk-prod-info__controls {
   display: flex;
   align-items: flex-end;
   gap: var(--space-md); /* 12px */
-  flex: 0 1 448px;
   flex-wrap: wrap;
-}
-.dk-prod-info__variant-dropdown {
-  flex: 1 1 316px;
-  max-width: 316px;
-  min-width: 240px;
-}
-.dk-prod-info__compare-col {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
   flex-shrink: 0;
 }
-.dk-prod-info__row2 {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 40px;
-  flex-wrap: wrap;
+.dk-prod-info__variant-dropdown {
+  width: 316px;
+  max-width: 100%;
 }
-.dk-prod-info__reviews-col {
+.dk-prod-info__kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-xl); /* 8px */
+  background: var(--surface-default-secondary);
+  overflow: hidden;
+}
+.dk-prod-info__kpi-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--space-md); /* 12px */
+  border-right: var(--border-width-sm) solid var(--border-default);
+  min-width: 0;
+}
+.dk-prod-info__kpi-cell:last-child {
+  border-right: none;
+}
+.dk-prod-info__proscons-row .dk-proscons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md); /* 12px */
+}
+.dk-prod-info__section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-sm); /* 8px */
-  flex: 0 0 auto;
-  min-width: 150px;
-}
-.dk-prod-info__fixable-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm); /* 8px */
-  flex: 0 0 auto;
-  min-width: 125px;
-}
-.dk-prod-info__proscons-col {
-  flex: 1 0 0;
-  min-width: 260px;
-}
-.dk-prod-info__row3 {
-  display: flex;
-  align-items: stretch;
-  gap: 80px;
-  flex-wrap: wrap;
-}
-.dk-prod-info__traps-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm); /* 8px */
-  flex: 1 0 0;
-  min-width: 240px;
+  width: 100%;
 }
 .dk-prod-info__traps-list {
   display: flex;
@@ -874,19 +853,12 @@
   gap: 6px;
   width: 100%;
 }
-.dk-prod-info__timeline-col {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm); /* 8px */
-  flex: 1 0 0;
-  min-width: 280px;
-}
 .dk-prod-info__timeline-stack {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: flex-start;
   gap: var(--space-sm);
-  flex: 1;
+  width: 100%;
   min-width: 0;
 }
 .dk-prod-info__triage-inline {
@@ -894,6 +866,22 @@
   align-items: center;
   gap: var(--space-sm);
   flex-wrap: wrap;
+}
+@media (max-width: 768px) {
+  .dk-prod-info__kpi-strip,
+  .dk-prod-info__proscons-row .dk-proscons {
+    grid-template-columns: 1fr;
+  }
+  .dk-prod-info__kpi-cell {
+    border-right: none;
+    border-bottom: var(--border-width-sm) solid var(--border-default);
+  }
+  .dk-prod-info__kpi-cell:last-child {
+    border-bottom: none;
+  }
+  .dk-prod-info__variant-dropdown {
+    width: 100%;
+  }
 }
 
 /* --- COMPARISON HEADER (Figma: 856:9973 — 269×303, 28px vertical gap) --- */
