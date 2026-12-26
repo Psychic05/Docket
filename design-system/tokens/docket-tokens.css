@@ -91,8 +91,9 @@
   --surface-warning-secondary: var(--amber-400);
   --surface-disabled: var(--grey-100);
 
-  /* --- SEMANTIC: BORDERS (11 tokens) --- */
+  /* --- SEMANTIC: BORDERS (12 tokens) --- */
   --border-default: var(--grey-100);
+  --border-default-secondary: var(--grey-500);
   --border-action: var(--indigo-500);
   --border-action-hover: var(--indigo-600);
   --border-active: var(--indigo-200);
@@ -107,8 +108,8 @@
   /* --- SEMANTIC: TEXT (13 tokens) --- */
   --text-heading: var(--grey-900);
   --text-body: var(--grey-700);
-  --text-caption: var(--grey-500);
-  --text-placeholder: var(--grey-400);
+  --text-caption: var(--grey-600);
+  --text-placeholder: var(--grey-600);
   --text-on-action: var(--white);
   --text-on-action-hover: var(--white);
   --text-action: var(--indigo-500);
@@ -122,7 +123,7 @@
   /* --- SEMANTIC: ICONS (12 tokens) --- */
   --icon-default: var(--grey-700);
   --icon-caption: var(--grey-500);
-  --icon-placeholder: var(--grey-400);
+  --icon-placeholder: var(--grey-500);
   --icon-on-action: var(--white);
   --icon-on-action-hover: var(--white);
   --icon-action: var(--indigo-500);
@@ -130,7 +131,7 @@
   --icon-active: var(--indigo-500);
   --icon-success: var(--green-600);
   --icon-error: var(--red-500);
-  --icon-warning: var(--amber-500);
+  --icon-warning: var(--amber-600);
   --icon-disabled: var(--grey-400);
 
   /* --- ALIAS: BORDER WIDTH --- */
@@ -190,6 +191,6 @@
     --h5-size: 24px; --h5-lh: 28px; --h5-ps: 8px;
     --h6-size: 20px; --h6-lh: 24px; --h6-ps: 8px;
     --body-lg-size: 16px; --body-lg-lh: 20px; --body-lg-ps: 8px;
-    --body-md-size: 12px; --body-md-lh: 16px; --body-md-ps: 8px;
+    --body-md-size: 14px; --body-md-lh: 20px; --body-md-ps: 8px;
   }
 }

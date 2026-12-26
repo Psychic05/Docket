@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { FieldStatus } from './Field';
 import { Label } from './Label';
 import './DocketPrimitives.css';
@@ -34,6 +34,9 @@ export const TextArea: React.FC<TextAreaProps> = ({
   disabled = false,
   status = 'default',
 }) => {
+  const areaId = useId();
+  const hintId = useId();
+
   if (status === 'skeleton') {
     return (
       <div className="dk-field-wrap">
@@ -48,13 +51,15 @@ export const TextArea: React.FC<TextAreaProps> = ({
 
   return (
     <div className="dk-field-wrap">
-      {label && <Label required={required} showInfo={showInfo} disabled={isDisabled}>{label}</Label>}
-      {hint && <span className="dk-hint">{hint}</span>}
+      {label && <Label htmlFor={areaId} required={required} showInfo={showInfo} disabled={isDisabled}>{label}</Label>}
+      {hint && <span id={hintId} className="dk-hint">{hint}</span>}
       <textarea
+        id={areaId}
         className={`dk-textarea ${statusClass} ${isDisabled ? 'is-disabled' : ''}`.trim()}
         rows={rows}
         value={value}
         disabled={isDisabled}
+        aria-describedby={hint ? hintId : undefined}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
       />

@@ -701,7 +701,7 @@ svg.lucide {
 .dk-textarea {
   width: 100%;
   border-radius: calc(var(--radius-md) + var(--border-width-md));
-  border: var(--border-width-md) solid var(--border-default);
+  border: var(--border-width-md) solid var(--border-default-secondary);
   background: var(--surface-default-primary);
   color: var(--text-heading);
   font-family: var(--font-body);
@@ -772,7 +772,7 @@ svg.lucide {
   min-width: 0;
   padding: 6px var(--space-md); /* 6px + 2px border = 8px visual vertical padding, 12px horizontal */
   border-radius: calc(var(--radius-md) + var(--border-width-md));
-  border: var(--border-width-md) solid var(--border-default);
+  border: var(--border-width-md) solid var(--border-default-secondary);
   background: var(--surface-default-primary);
   width: 100%;
   transition: background 0.12s ease, border-color 0.12s ease;
@@ -788,7 +788,7 @@ svg.lucide {
 }
 .dk-field-box.is-active:not(.is-disabled):not(.is-error),
 .dk-field-box:focus-within:not(.is-disabled):not(.is-error) {
-  border-color: var(--border-active);
+  border-color: var(--border-focus);
 }
 .dk-field-box.is-focus:not(.is-error)::after {
   content: '';
@@ -1912,7 +1912,7 @@ svg.lucide {
   height: 36px;
   padding: 6px var(--space-md);
   border-radius: calc(var(--radius-md) + var(--border-width-md));
-  border: var(--border-width-md) solid var(--border-default);
+  border: var(--border-width-md) solid var(--border-default-secondary);
   background: var(--surface-default-primary);
   color: var(--text-heading);
   font-family: var(--font-body);

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Label } from './Label';
 import { Menu } from './Menu';
@@ -42,6 +42,9 @@ export const Dropdown: React.FC<DropdownProps> = ({
 }) => {
   const [open, setOpen] = useState(defaultOpen);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const labelId = useId();
+  const hintId = useId();
 
   useEffect(() => {
     if (!open || defaultOpen) return;
@@ -50,9 +53,43 @@ export const Dropdown: React.FC<DropdownProps> = ({
         setOpen(false);
       }
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
     window.addEventListener('mousedown', onOutside);
-    return () => window.removeEventListener('mousedown', onOutside);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('mousedown', onOutside);
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open, defaultOpen]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (disabled) return;
+    const enabled = options.filter(o => !o.disabled);
+    if (enabled.length === 0) return;
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) {
+        setOpen(true);
+        return;
+      }
+      const idx = enabled.findIndex(o => o.value === value);
+      const nextIdx =
+        e.key === 'ArrowDown'
+          ? (idx + 1) % enabled.length
+          : (idx - 1 + enabled.length) % enabled.length;
+      onChange(enabled[nextIdx].value);
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
+  };
 
   if (skeleton) {
     return (
@@ -66,13 +103,16 @@ export const Dropdown: React.FC<DropdownProps> = ({
   const current = options.find(o => o.value === value);
 
   return (
-    <div className="dk-field-wrap dk-dropdown" ref={wrapRef}>
-      {label && <Label required={required} showInfo={showInfo} disabled={disabled}>{label}</Label>}
+    <div className="dk-field-wrap dk-dropdown" ref={wrapRef} onKeyDown={handleKeyDown}>
+      {label && <Label id={labelId} required={required} showInfo={showInfo} disabled={disabled}>{label}</Label>}
       <button
+        ref={triggerRef}
         type="button"
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-labelledby={label ? labelId : undefined}
+        aria-describedby={hint ? hintId : undefined}
         className={`dk-dropdown__trigger ${open ? 'is-open' : ''}`}
         onClick={() => setOpen(o => !o)}
       >
@@ -80,12 +120,12 @@ export const Dropdown: React.FC<DropdownProps> = ({
           {current ? current.label : placeholder}
         </span>
         {open ? (
-          <ChevronUp size={18} className="dk-dropdown__chevron" />
+          <ChevronUp size={18} className="dk-dropdown__chevron" aria-hidden="true" />
         ) : (
-          <ChevronDown size={18} className="dk-dropdown__chevron" />
+          <ChevronDown size={18} className="dk-dropdown__chevron" aria-hidden="true" />
         )}
       </button>
-      {hint && <span className="dk-hint">{hint}</span>}
+      {hint && <span id={hintId} className="dk-hint">{hint}</span>}
       {open && !disabled && (
         <div className={defaultOpen ? 'dk-dropdown__inline-menu' : 'dk-dropdown__popover'}>
           <Menu

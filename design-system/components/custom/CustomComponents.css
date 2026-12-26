@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm); /* 8px */
-  border: var(--border-width-md) solid var(--border-default);
+  border: var(--border-width-md) solid var(--border-default-secondary);
   border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner = 4px outer */
   padding: 6px var(--space-md); /* 6px 12px */
   height: 36px;
@@ -77,6 +77,8 @@
 .dk-nav__search:focus-within {
   width: 280px;
   border-color: var(--border-focus);
+  outline: var(--border-width-md) solid var(--border-focus);
+  outline-offset: 2px;
 }
 .dk-nav__search-icon {
   color: var(--icon-default);
