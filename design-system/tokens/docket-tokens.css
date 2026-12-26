@@ -122,8 +122,8 @@
 
   /* --- SEMANTIC: ICONS (12 tokens) --- */
   --icon-default: var(--grey-700);
-  --icon-caption: var(--grey-500);
-  --icon-placeholder: var(--grey-500);
+  --icon-caption: var(--grey-600);
+  --icon-placeholder: var(--grey-600);
   --icon-on-action: var(--white);
   --icon-on-action-hover: var(--white);
   --icon-action: var(--indigo-500);
@@ -193,4 +193,71 @@
     --body-lg-size: 16px; --body-lg-lh: 20px; --body-lg-ps: 8px;
     --body-md-size: 14px; --body-md-lh: 20px; --body-md-ps: 8px;
   }
+}
+
+/* ==========================================================================
+   SEMANTIC: DARK MODE (Synced 1:1 from Figma Semantic/Dark mode 908:0)
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --surface-page: var(--black);
+  --surface-default-primary: var(--black);
+  --surface-default-secondary: var(--grey-900);
+  --surface-default: var(--grey-900);
+  --surface-action: var(--indigo-500);
+  --surface-action-hover: var(--indigo-400);
+  --surface-action-hover-light: var(--indigo-800);
+  --surface-active: var(--indigo-900);
+  --surface-success: var(--green-800);
+  --surface-success-secondary: var(--green-400);
+  --surface-error: var(--red-800);
+  --surface-error-secondary: var(--red-500);
+  --surface-warning: var(--amber-700);
+  --surface-warning-secondary: var(--amber-200);
+  --surface-disabled: var(--grey-100);
+
+  /* Borders */
+  --border-default: var(--grey-100);
+  --border-default-secondary: var(--grey-500);
+  --border-action: var(--indigo-500);
+  --border-action-hover: var(--indigo-400);
+  --border-active: var(--indigo-700);
+  --border-active-fill: var(--indigo-800);
+  --border-success: var(--green-600);
+  --border-success-secondary: var(--green-800);
+  --border-error: var(--red-500);
+  --border-warning: var(--amber-600);
+  --border-disabled: var(--grey-500);
+  --border-focus: var(--indigo-500);
+
+  /* Text */
+  --text-heading: var(--grey-100);
+  --text-body: var(--grey-300);
+  --text-caption: var(--grey-400);
+  --text-placeholder: var(--grey-400);
+  --text-on-action: var(--black);
+  --text-on-action-hover: var(--black);
+  --text-action: var(--indigo-500);
+  --text-action-hover: var(--indigo-400);
+  --text-active: var(--indigo-500);
+  --text-success: var(--green-200);
+  --text-error: var(--red-300);
+  --text-warning: var(--amber-300);
+  --text-disabled: var(--grey-400);
+
+  /* Icons */
+  --icon-default: var(--grey-300);
+  --icon-caption: var(--grey-400);
+  --icon-placeholder: var(--grey-400);
+  --icon-on-action: var(--black);
+  --icon-on-action-hover: var(--black);
+  --icon-action: var(--indigo-500);
+  --icon-action-hover: var(--indigo-400);
+  --icon-active: var(--indigo-500);
+  --icon-success: var(--green-400);
+  --icon-error: var(--red-500);
+  --icon-warning: var(--amber-400);
+  --icon-disabled: var(--grey-400);
 }

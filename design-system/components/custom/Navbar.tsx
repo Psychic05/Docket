@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Search, User } from 'lucide-react';
+import { Moon, Search, Sun, User } from 'lucide-react';
 import { DOCKET_CATEGORIES, ScreenRoute, TIER_META, UserProfile } from '../../types/docket';
 import { Button, Dropdown, IconButton, Menu } from '../ui';
 import './CustomComponents.css';
@@ -47,6 +47,23 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [category, setCategory] = useState(route.name === 'search' ? route.category || '' : '');
   const [searchKbFocus, setSearchKbFocus] = useState(false);
   const pointerDownRef = useRef(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = window.localStorage.getItem('docket-theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('docket-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
 
   useEffect(() => {
     if (route.name === 'search') {
@@ -138,8 +155,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         )}
 
-        {/* Right: Onboarding -> Exit to Home | Home Guest -> Find My Tier, Compare, Sign Up, Log In | Default Guest -> Compare, Sign Up, Log In | Logged In -> Compare, User IconButton */}
+        {/* Right: Theme Toggle + Onboarding/Guest/Logged-In actions (Figma 321:2424) */}
         <nav className="dk-nav__actions" aria-label="Main navigation">
+          <IconButton
+            variant="transparent"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={toggleTheme}
+          >
+            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </IconButton>
+
           {isOnboarding ? (
             <Button variant="transparent" onClick={() => onNavigate({ name: 'home' })}>
               Exit to Home
