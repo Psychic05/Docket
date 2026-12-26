@@ -70,23 +70,27 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             <h1 className="t-h6">{product.name}</h1>
             <div className="dk-prod-info__reviews-stack">
               <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
-                {product.verifiedOwners} verified reviews
+                {product.verifiedOwners === 0
+                  ? 'No verified reviews yet'
+                  : `${product.verifiedOwners} verified ${product.verifiedOwners === 1 ? 'review' : 'reviews'}`}
               </span>
-              <AvatarGroup
-                maxVisible={8}
-                items={[
-                  { name: 'Maya K', initials: 'MK' },
-                  { name: 'Hannah L', initials: 'HL' },
-                  { name: 'Marco V', initials: 'MV' },
-                  { name: 'Priya N', initials: 'PN' },
-                  { name: 'Daniel B', initials: 'DB' },
-                  { name: 'Tariq Z', initials: 'TZ' },
-                  { name: 'Alex C', initials: 'AC' },
-                  { name: 'Sam R', initials: 'SR' },
-                  { name: 'Jordan P', initials: 'JP' },
-                  { name: 'Elena W', initials: 'EW' },
-                ]}
-              />
+              {product.verifiedOwners > 0 && (
+                <AvatarGroup
+                  maxVisible={Math.min(product.verifiedOwners, 8)}
+                  items={[
+                    { name: 'Maya K', initials: 'MK' },
+                    { name: 'Hannah L', initials: 'HL' },
+                    { name: 'Marco V', initials: 'MV' },
+                    { name: 'Priya N', initials: 'PN' },
+                    { name: 'Daniel B', initials: 'DB' },
+                    { name: 'Tariq Z', initials: 'TZ' },
+                    { name: 'Alex C', initials: 'AC' },
+                    { name: 'Sam R', initials: 'SR' },
+                    { name: 'Jordan P', initials: 'JP' },
+                    { name: 'Elena W', initials: 'EW' },
+                  ].slice(0, Math.min(product.verifiedOwners, 10))}
+                />
+              )}
             </div>
           </div>
         </div>
@@ -145,19 +149,19 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
         </div>
       </div>
 
-      {/* Row 3: Full-Width Horizontal Pros & Cons */}
-      <div className="dk-prod-info__proscons-row">
-        <ProsCons pro={product.topPro} con={product.topCon} padding="none" />
-      </div>
+      {/* Row 3: Full-Width Horizontal Pros & Cons (only when present) */}
+      {(product.topPro || product.topCon) && (
+        <div className="dk-prod-info__proscons-row">
+          <ProsCons pro={product.topPro} con={product.topCon} padding="none" />
+        </div>
+      )}
 
-      {/* Row 4: Full-Width Traps */}
-      <div className="dk-prod-info__section">
-        <span className="t-body-md" style={{ color: 'var(--text-body)' }}>
-          Traps
-        </span>
-        {traps.length === 0 ? (
-          <span className="t-caption">No variant traps flagged</span>
-        ) : (
+      {/* Row 4: Full-Width Traps (only when flagged) */}
+      {traps.length > 0 && (
+        <div className="dk-prod-info__section">
+          <span className="t-body-md" style={{ color: 'var(--text-body)' }}>
+            Traps
+          </span>
           <div className="dk-prod-info__traps-list">
             {traps.map(t => (
               <Badge
@@ -169,8 +173,8 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
               </Badge>
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Row 5: Full-Width Bordered Breakage Timeline Card */}
       {problems.length > 0 && activeProblem && (

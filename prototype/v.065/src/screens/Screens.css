@@ -116,7 +116,6 @@
   flex-direction: column;
   gap: 24px;
   padding: 24px 0 40px;
-  border-top: 1px solid var(--border-default);
 }
 .dk-home-section__header {
   display: flex;
@@ -237,8 +236,7 @@
   gap: 28px;
 }
 .dk-product-overview {
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 8px;
 }
 .dk-breadcrumb {
   display: flex;

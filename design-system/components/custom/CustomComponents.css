@@ -77,6 +77,8 @@
 .dk-nav__search:focus-within {
   width: 280px;
   border-color: var(--border-focus);
+}
+.dk-nav__search.is-kb-focus {
   outline: var(--border-width-md) solid var(--border-focus);
   outline-offset: 2px;
 }
@@ -324,7 +326,7 @@
 }
 .dk-metric {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   background: var(--surface-default-primary);
   border: var(--border-width-md) solid var(--border-default);
   border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner + 2px border */
@@ -340,6 +342,7 @@
   top: 0;
   left: 0;
   bottom: 0;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
   pointer-events: none;
   z-index: 0;
   background: var(--surface-default-secondary);
@@ -381,6 +384,41 @@
   line-height: var(--body-sm-lh); /* 16px */
   font-weight: 400;
   color: var(--text-body);
+}
+.dk-metric__help {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: help;
+  border-radius: var(--radius-full);
+}
+.dk-metric__tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 220px;
+  padding: 8px 10px;
+  border-radius: var(--radius-lg);
+  border: var(--border-width-md) solid var(--border-default);
+  background: var(--surface-default-primary);
+  color: var(--text-heading);
+  font-family: var(--font-body);
+  font-size: var(--body-sm-size);
+  line-height: var(--body-sm-lh);
+  font-weight: 400;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, visibility 0.14s ease;
+  z-index: 40;
+}
+.dk-metric__help:hover .dk-metric__tooltip,
+.dk-metric__help:focus-visible .dk-metric__tooltip {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* --- REVIEW CARD (Figma: 459:12303 — 8px radius, 12px padding, 20px gap, plain text body) --- */

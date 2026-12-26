@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Search, User } from 'lucide-react';
 import { DOCKET_CATEGORIES, ScreenRoute, TIER_META, UserProfile } from '../../types/docket';
 import { Button, Dropdown, IconButton, Menu } from '../ui';
@@ -45,6 +45,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [query, setQuery] = useState(route.name === 'search' ? route.query : '');
   const [category, setCategory] = useState(route.name === 'search' ? route.category || '' : '');
+  const [searchKbFocus, setSearchKbFocus] = useState(false);
+  const pointerDownRef = useRef(false);
 
   useEffect(() => {
     if (route.name === 'search') {
@@ -110,12 +112,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                     options={NAV_CATEGORIES}
                   />
                 </div>
-                <form className="dk-nav__search" onSubmit={handleSubmit}>
+                <form
+                  className={`dk-nav__search ${searchKbFocus ? 'is-kb-focus' : ''}`}
+                  onSubmit={handleSubmit}
+                  onMouseDown={() => {
+                    pointerDownRef.current = true;
+                  }}
+                >
                   <Search size={18} className="dk-nav__search-icon" />
                   <input
                     ref={searchInputRef}
                     value={query}
                     onChange={e => setQuery(e.target.value)}
+                    onFocus={() => {
+                      setSearchKbFocus(!pointerDownRef.current);
+                      pointerDownRef.current = false;
+                    }}
+                    onBlur={() => setSearchKbFocus(false)}
                     placeholder="Search"
                     aria-label="Search Docket"
                   />
