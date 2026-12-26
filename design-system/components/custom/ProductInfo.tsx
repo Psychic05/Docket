@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Plus } from 'lucide-react';
 import { Product, ProductVariant, ReviewerTier, TIER_META } from '../../types/docket';
 import { AvatarGroup, Badge, Button, ButtonGroup, Dropdown, ProsCons, Thumbnail } from '../ui';
 import './CustomComponents.css';
@@ -95,13 +94,19 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             <Dropdown
               label="Variant"
               value={selectedVariantId}
-              onChange={onSelectVariant}
-              options={product.variants.map(v => ({ value: v.id, label: v.name }))}
+              onChange={val => {
+                if (val === '__add_variant__') {
+                  onAddVariant();
+                  return;
+                }
+                onSelectVariant(val);
+              }}
+              options={[
+                ...product.variants.map(v => ({ value: v.id, label: v.name })),
+                { value: '__add_variant__', label: '+ Add Variant' },
+              ]}
             />
           </div>
-          <Button variant="secondary" onClick={onAddVariant}>
-            <Plus size={14} /> Add Variant
-          </Button>
           <Button variant={isCompared ? 'fill' : 'outline'} onClick={onToggleCompare}>
             {isCompared ? 'In Compare' : 'Compare'}
           </Button>

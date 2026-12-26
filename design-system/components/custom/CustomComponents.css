@@ -820,7 +820,7 @@
   grid-template-columns: repeat(3, 1fr);
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--radius-xl); /* 8px */
-  background: var(--surface-default-secondary);
+  background: transparent;
   overflow: hidden;
 }
 .dk-prod-info__kpi-cell {
@@ -835,10 +835,11 @@
 .dk-prod-info__kpi-cell:last-child {
   border-right: none;
 }
-.dk-prod-info__proscons-row .dk-proscons {
+.dk-prod-info__proscons-row .dk-pros-cons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-md); /* 12px */
+  width: 100%;
 }
 .dk-prod-info__section {
   display: flex;
@@ -869,7 +870,7 @@
 }
 @media (max-width: 768px) {
   .dk-prod-info__kpi-strip,
-  .dk-prod-info__proscons-row .dk-proscons {
+  .dk-prod-info__proscons-row .dk-pros-cons {
     grid-template-columns: 1fr;
   }
   .dk-prod-info__kpi-cell {
