@@ -219,7 +219,7 @@
   --surface-disabled: var(--grey-100);
 
   /* Borders */
-  --border-default: var(--grey-100);
+  --border-default: var(--grey-700);
   --border-default-secondary: var(--grey-500);
   --border-action: var(--indigo-500);
   --border-action-hover: var(--indigo-400);
