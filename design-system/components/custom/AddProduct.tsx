@@ -62,7 +62,7 @@ export const AddProduct: React.FC<AddProductProps> = ({
       topCon: 'No recurring failure patterns reported yet',
       trueCostPerYear: `$${Math.round(numPrice / 5)} / yr (est.)`,
       warrantyNote: '1-yr manufacturer standard',
-      imageTint: '#F4F4F5',
+      imageTint: 'var(--surface-default-secondary)',
       imageGlyph: (brand || name).slice(0, 4).toUpperCase(),
       variants: [
         { id: `${id}-base`, name: variantName.trim() || 'Base Configuration', sku: 'STD-2026', price: numPrice },

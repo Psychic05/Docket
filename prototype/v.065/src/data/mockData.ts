@@ -47,7 +47,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'fw-p2', title: 'Battery Wear', timeframe: '24–36 mo', partCost: '$69 OEM battery', difficulty: 'Easy DIY', summary: '5 captive T5 screws, zero glue; 4-minute swap with included driver.' },
       { id: 'fw-p3', title: 'Display Hinge', timeframe: '18–30 mo', partCost: '$29 hinge kit', difficulty: 'Easy DIY', summary: 'Upgradeable to 4.0kg stiffer hinges using standard T5 driver.' },
     ],
-    imageTint: '#F4F4F5',
+    imageTint: 'var(--surface-default-secondary)',
     imageGlyph: 'FW13',
     imageUrl: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=640&q=80',
     variants: [
@@ -96,7 +96,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'x1-p2', title: 'Fan Dust / Whine', timeframe: '12–24 mo', partCost: '$38 dual-fan assembly', difficulty: 'Easy DIY', summary: 'Direct access under bottom panel; 15-min clean or swap.' },
       { id: 'x1-p3', title: 'Keyboard Deck', timeframe: '24+ mo', partCost: '$180 palmrest', difficulty: 'Pro Shop', summary: 'Top-loaded keyboard requires full motherboard removal.' },
     ],
-    imageTint: '#F4F4F5',
+    imageTint: 'var(--surface-default-secondary)',
     imageGlyph: 'X1G12',
     imageUrl: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=640&q=80',
     variants: [
@@ -145,7 +145,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'mba-p2', title: 'Battery Aging', timeframe: '36+ mo', partCost: '$159 Apple / $75 DIY', difficulty: 'Pro Shop', summary: 'Stretch-release adhesive strips under trackpad cable.' },
       { id: 'mba-p3', title: 'USB-C Port Wear', timeframe: '24+ mo', partCost: '$25 I/O board', difficulty: 'Easy DIY', summary: 'Modular USB-C daughterboard swaps in 15 mins.' },
     ],
-    imageTint: '#F4F4F5',
+    imageTint: 'var(--surface-default-secondary)',
     imageGlyph: 'MBA3',
     imageUrl: 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=640&q=80',
     variants: [
@@ -188,7 +188,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'xm5-p2', title: 'Earpad Peeling', timeframe: '14–24 mo', partCost: '$22 snap-on pads', difficulty: 'Easy DIY', summary: 'Clip-off pads swap in 2 minutes with a plastic pry tool.' },
       { id: 'xm5-p3', title: 'Ghost Touch Taps', timeframe: '6–12 mo', partCost: '$0 firmware / $45 panel', difficulty: 'Glued / Unfixable', summary: 'Cold weather triggers capacitive cup; disable touch in app.' },
     ],
-    imageTint: '#F4F4F5',
+    imageTint: 'var(--surface-default-secondary)',
     imageGlyph: 'XM5',
     imageUrl: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=640&q=80',
     variants: [
@@ -230,7 +230,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'bes-p2', title: 'Solenoid Buzz', timeframe: '30–48 mo', partCost: '$22 3-way valve', difficulty: 'Easy DIY', summary: 'Remove back panel; 2 spade connectors and clip retainers.' },
       { id: 'bes-p3', title: 'ULKA Pump Weak', timeframe: '48+ mo', partCost: '$32 standard pump', difficulty: 'Easy DIY', summary: 'Widely stocked industry-standard vibration pump.' },
     ],
-    imageTint: '#F4F4F5',
+    imageTint: 'var(--surface-default-secondary)',
     imageGlyph: 'BES870',
     imageUrl: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=640&q=80',
     variants: [
@@ -272,7 +272,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'v15-p2', title: 'Battery Decay', timeframe: '24 mo', partCost: '$150 OEM / $65 3rd-party', difficulty: 'Easy DIY', summary: '1-click tool-free release button on handle.' },
       { id: 'v15-p3', title: 'Cyclone Seal Ring', timeframe: '18–30 mo', partCost: '$18 seal', difficulty: 'Pro Shop', summary: 'Press-fit red rubber seal inside bin assembly.' },
     ],
-    imageTint: '#F4F4F5',
+    imageTint: 'var(--surface-default-secondary)',
     imageGlyph: 'V15',
     imageUrl: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=640&q=80',
     variants: [
