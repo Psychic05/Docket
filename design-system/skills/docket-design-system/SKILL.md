@@ -37,7 +37,10 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 ### 2.2 Depth, Borders & Surfaces (Purely Flat)
 - **Zero drop shadows anywhere** — Docket is strictly flat.
 - **All borders are `2px` (`Border Width/Md`, `VariableID:308:1673`) positioned `OUTSIDE` (`strokeAlign = "OUTSIDE"`)** and bound to semantic border tokens (`border/default`, `border/active`, `border/focus`, etc.). Never use `1px` (`Border Width/Sm`) or `INSIDE`/`CENTER` strokes on cards, containers, or components, and keep `clipsContent = false` on parent auto-layout wrappers so outside strokes are never clipped.
-- Create hierarchy using **`2px` borders** and **surface contrast** (`surface/page`, `surface/default-primary` `#FFFFFF`, `surface/default-secondary` `#F9F9F9`).
+- **Borders vs. Surface Separation Rule:**
+  - Use **`border/default` (`Border Width/Md`)** for **interactable components** (buttons, inputs, fields, dropdowns, button groups, checkboxes, radios, navbar search) and floating overlays (`Menu`, `DialogShell`, `Compare Float`).
+  - Use **`surface/default-secondary`** (borderless) for **visually separating static information containers** (`Product Info`, `Review Card`, `Info Card`, non-interactive panels).
+- Create hierarchy using **`2px` borders** on interactive controls and **surface contrast** (`surface/page`, `surface/default-primary`, `surface/default-secondary`).
 - Floating overlays (`Menu`, `Dropdown`, `Info Card`) also remain flat — never add drop shadows to them.
 
 ### 2.3 Corner Radius Hierarchy (`2px → 4px → 8px`)
