@@ -701,7 +701,7 @@ svg.lucide {
 .dk-textarea {
   width: 100%;
   border-radius: calc(var(--radius-md) + var(--border-width-md));
-  border: var(--border-width-md) solid var(--border-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
   background: var(--surface-default-primary);
   color: var(--text-heading);
   font-family: var(--font-body);
@@ -772,7 +772,7 @@ svg.lucide {
   min-width: 0;
   padding: 6px var(--space-md); /* 6px + 2px border = 8px visual vertical padding, 12px horizontal */
   border-radius: calc(var(--radius-md) + var(--border-width-md));
-  border: var(--border-width-md) solid var(--border-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
   background: var(--surface-default-primary);
   width: 100%;
   transition: background 0.12s ease, border-color 0.12s ease;
@@ -1912,7 +1912,7 @@ svg.lucide {
   height: 36px;
   padding: 6px var(--space-md);
   border-radius: calc(var(--radius-md) + var(--border-width-md));
-  border: var(--border-width-md) solid var(--border-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
   background: var(--surface-default-primary);
   color: var(--text-heading);
   font-family: var(--font-body);

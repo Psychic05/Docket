@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm); /* 8px */
-  border: var(--border-width-md) solid var(--border-default-secondary);
+  border: var(--border-width-md) solid var(--border-default);
   border-radius: calc(var(--radius-md) + var(--border-width-md)); /* 2px inner = 4px outer */
   padding: 6px var(--space-md); /* 6px 12px */
   height: 36px;
