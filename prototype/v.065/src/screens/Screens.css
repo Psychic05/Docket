@@ -236,7 +236,7 @@
   gap: 28px;
 }
 .dk-product-overview {
-  padding-bottom: 8px;
+  padding-bottom: 28px;
 }
 .dk-breadcrumb {
   display: flex;
@@ -261,6 +261,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   align-items: stretch;
+  padding-bottom: 28px;
 }
 @media (max-width: 960px) {
   .dk-product-split { grid-template-columns: 1fr; }
