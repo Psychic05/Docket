@@ -50,10 +50,15 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
   const isHover = status === 'hover';
   const showImage = Boolean(src) && !imgFailed;
 
+  const resolvedTint =
+    !tint || tint.toUpperCase() === '#F4F4F5'
+      ? 'var(--surface-default-secondary)'
+      : tint;
+
   return (
     <div
       className={`dk-thumb ${ratioClass} ${isUpload ? 'dk-thumb--upload' : ''} ${isHover ? 'is-hover' : ''} ${!isUpload && onClick ? 'is-clickable' : ''}`}
-      style={tint ? { background: tint } : undefined}
+      style={{ background: resolvedTint }}
       role={!isUpload && onClick ? 'button' : undefined}
       tabIndex={!isUpload && onClick ? 0 : undefined}
       aria-label={alt}
