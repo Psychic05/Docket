@@ -210,11 +210,11 @@
   --surface-action-hover: var(--indigo-500);
   --surface-action-hover-light: var(--indigo-800);
   --surface-active: var(--indigo-900);
-  --surface-success: var(--green-900);
+  --surface-success: var(--green-950);
   --surface-success-secondary: var(--green-400);
-  --surface-error: var(--red-900);
+  --surface-error: var(--red-950);
   --surface-error-secondary: var(--red-600);
-  --surface-warning: var(--amber-900);
+  --surface-warning: var(--amber-950);
   --surface-warning-secondary: var(--amber-200);
   --surface-disabled: var(--grey-800);
 
@@ -242,9 +242,9 @@
   --text-action: var(--indigo-300);
   --text-action-hover: var(--indigo-200);
   --text-active: var(--indigo-300);
-  --text-success: var(--green-200);
-  --text-error: var(--red-300);
-  --text-warning: var(--amber-300);
+  --text-success: var(--green-700);
+  --text-error: var(--red-700);
+  --text-warning: var(--amber-700);
   --text-disabled: var(--grey-400);
 
   /* Icons */
