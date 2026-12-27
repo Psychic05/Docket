@@ -265,13 +265,18 @@
 @media (max-width: 960px) {
   .dk-product-split { grid-template-columns: 1fr; }
 }
+.dk-product-top .dk-section {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
 .dk-section__head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 4px;
 }
 .dk-spec-table {
   width: 100%;
