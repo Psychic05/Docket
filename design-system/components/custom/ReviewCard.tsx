@@ -95,17 +95,17 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       {/* Figma Review Card Frame 7: Owned for + Repairs/Costs + Right Badge */}
       <div className="dk-rcard__meta-row">
         <div className="dk-rcard__meta-stack">
-          <span className="t-body-sm" style={{ color: 'var(--text-heading)' }}>
+          <span className="t-body-sm" style={{ color: 'var(--text-body)' }}>
             Owned for: {review.ownershipDuration}
           </span>
-          <span className="t-caption">
+          <span className="t-body-sm" style={{ color: 'var(--text-body)' }}>
             {review.repairDifficulty && review.repairDifficulty !== 'No repairs yet'
               ? `${review.issueFaced ? `${review.issueFaced} · ` : ''}${review.repairDifficulty}${review.repairCost ? ` (${review.repairCost})` : ''}`
               : 'No repairs needed yet'}
           </span>
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          {review.workload && <Badge>{review.workload}</Badge>}
+          {review.workload && <Badge tone="neutral">{review.workload}</Badge>}
           {review.isSetupError && <Badge tone="warning">Novice setup issue</Badge>}
         </div>
       </div>
@@ -136,7 +136,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Button variant="outline" onClick={onReply}>
+          <Button variant="transparent" onClick={onReply}>
             Reply
           </Button>
           {onUpdate && (
