@@ -206,46 +206,46 @@
   --surface-default-primary: var(--grey-950);
   --surface-default-secondary: var(--grey-900);
   --surface-default: var(--grey-900);
-  --surface-action: var(--indigo-400);
-  --surface-action-hover: var(--indigo-500);
+  --surface-action: var(--indigo-500);
+  --surface-action-hover: var(--indigo-600);
   --surface-action-hover-light: var(--indigo-800);
   --surface-active: var(--indigo-900);
   --surface-success: var(--green-950);
-  --surface-success-secondary: var(--green-400);
+  --surface-success-secondary: var(--green-700);
   --surface-error: var(--red-950);
   --surface-error-secondary: var(--red-600);
   --surface-warning: var(--amber-950);
-  --surface-warning-secondary: var(--amber-200);
+  --surface-warning-secondary: var(--amber-600);
   --surface-disabled: var(--grey-800);
 
   /* Borders */
-  --border-default: var(--grey-900);
+  --border-default: var(--grey-800);
   --border-default-secondary: var(--grey-600);
-  --border-action: var(--indigo-400);
-  --border-action-hover: var(--indigo-500);
+  --border-action: var(--indigo-500);
+  --border-action-hover: var(--indigo-600);
   --border-active: var(--indigo-500);
   --border-active-fill: var(--indigo-800);
   --border-success: var(--green-600);
-  --border-success-secondary: var(--green-800);
-  --border-error: var(--red-500);
+  --border-success-secondary: var(--green-700);
+  --border-error: var(--red-600);
   --border-warning: var(--amber-600);
   --border-disabled: var(--grey-500);
-  --border-focus: var(--indigo-400);
+  --border-focus: var(--indigo-500);
 
   /* Text */
-  --text-heading: var(--grey-100);
-  --text-body: var(--grey-300);
-  --text-caption: var(--grey-400);
+  --text-heading: var(--grey-50);
+  --text-body: var(--grey-200);
+  --text-caption: var(--grey-300);
   --text-placeholder: var(--grey-400);
   --text-on-action: var(--white);
   --text-on-action-hover: var(--white);
-  --text-action: var(--indigo-300);
-  --text-action-hover: var(--indigo-200);
-  --text-active: var(--indigo-300);
-  --text-success: var(--green-700);
-  --text-error: var(--red-700);
-  --text-warning: var(--amber-700);
-  --text-disabled: var(--grey-400);
+  --text-action: var(--indigo-200);
+  --text-action-hover: var(--indigo-100);
+  --text-active: var(--indigo-200);
+  --text-success: var(--green-600);
+  --text-error: var(--red-200);
+  --text-warning: var(--amber-400);
+  --text-disabled: var(--grey-200);
 
   /* Icons */
   --icon-default: var(--grey-300);
@@ -253,8 +253,8 @@
   --icon-placeholder: var(--grey-400);
   --icon-on-action: var(--white);
   --icon-on-action-hover: var(--white);
-  --icon-action: var(--indigo-300);
-  --icon-action-hover: var(--indigo-200);
+  --icon-action: var(--indigo-200);
+  --icon-action-hover: var(--indigo-100);
   --icon-active: var(--indigo-300);
   --icon-success: var(--green-400);
   --icon-error: var(--red-300);
