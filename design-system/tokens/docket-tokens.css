@@ -202,19 +202,19 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --surface-page: var(--grey-950);
-  --surface-default-primary: var(--grey-950);
+  --surface-page: var(--grey-900);
+  --surface-default-primary: var(--grey-900);
   --surface-default-secondary: var(--grey-900);
   --surface-default: var(--grey-900);
   --surface-action: var(--indigo-500);
   --surface-action-hover: var(--indigo-600);
   --surface-action-hover-light: var(--indigo-800);
   --surface-active: var(--indigo-900);
-  --surface-success: var(--green-950);
+  --surface-success: var(--green-900);
   --surface-success-secondary: var(--green-700);
-  --surface-error: var(--red-950);
+  --surface-error: var(--red-900);
   --surface-error-secondary: var(--red-600);
-  --surface-warning: var(--amber-950);
+  --surface-warning: var(--amber-900);
   --surface-warning-secondary: var(--amber-600);
   --surface-disabled: var(--grey-800);
 
