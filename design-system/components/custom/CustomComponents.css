@@ -423,9 +423,9 @@
 
 /* --- REVIEW CARD (Figma: 459:12303 — 8px radius, 12px padding, 20px gap, plain text body) --- */
 .dk-rcard {
-  background: var(--surface-default-primary);
-  border: var(--border-width-md) solid var(--border-default);
-  border-radius: calc(var(--radius-xl) + var(--border-width-md)); /* 8px inner + 2px border */
+  background: var(--surface-default-secondary);
+  border: none;
+  border-radius: var(--radius-xl); /* 8px */
   padding: var(--space-md); /* 12px (Spacing/md) */
   display: flex;
   flex-direction: column;
@@ -809,14 +809,15 @@
   gap: var(--space-md); /* 12px */
 }
 
-/* --- PRODUCT INFO (Figma: 855:7017 — Custom Component, 32px vertical gap) --- */
+/* --- PRODUCT INFO (Figma: 855:7017 — surface/default-secondary, 20px pad, 8px radius, 32px gap) --- */
 .dk-prod-info {
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: 0;
-  background: transparent;
+  padding: var(--space-xl); /* 20px */
+  background: var(--surface-default-secondary);
   border: none;
+  border-radius: var(--radius-xl); /* 8px */
 }
 .dk-prod-info__row1 {
   display: flex;
@@ -865,7 +866,15 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border: var(--border-width-md) solid var(--border-default); /* 2px */
-  border-radius: var(--radius-xl); /* 8px */
+  border-radius: var(--radius-lg); /* 4px */
+  background: transparent;
+  overflow: hidden;
+}
+.dk-prod-info__proscons-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: var(--border-width-md) solid var(--border-default); /* 2px */
+  border-radius: var(--radius-lg); /* 4px */
   background: transparent;
   overflow: hidden;
 }
@@ -927,6 +936,7 @@
 }
 @media (max-width: 768px) {
   .dk-prod-info__kpi-strip,
+  .dk-prod-info__proscons-strip,
   .dk-prod-info__proscons-row .dk-pros-cons {
     grid-template-columns: 1fr;
   }

@@ -1107,7 +1107,7 @@ svg.lucide {
 /* --- INFO CARD / POPUP (Figma: 573:4795 — Type=Snackbar | Info × Tone=Default | Info | Error | Success | Warning) --- */
 .dk-popup {
   background: var(--surface-active);
-  border: var(--border-width-md) solid var(--border-active);
+  border: none;
   color: var(--text-body);
   overflow: hidden;
 }
@@ -1668,7 +1668,7 @@ svg.lucide {
 
 /* --- THUMBNAIL (Figma: 346:1379 — 16:9 / 4:3 / 1:1 × Filled / Upload) --- */
 .dk-thumb {
-  border: var(--border-width-sm) solid var(--border-default);
+  border: none;
   border-radius: var(--radius-md); /* 2px */
   background: var(--surface-default-secondary);
   overflow: hidden;

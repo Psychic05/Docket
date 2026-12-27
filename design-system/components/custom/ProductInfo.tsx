@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product, ProductVariant, ReviewerTier, TIER_META } from '../../types/docket';
-import { AvatarGroup, Badge, Button, ButtonGroup, Dropdown, ProsCons, Thumbnail } from '../ui';
+import { AvatarGroup, Badge, Button, ButtonGroup, Dropdown, Thumbnail } from '../ui';
 import './CustomComponents.css';
 
 /**
@@ -149,36 +149,46 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
         </div>
       </div>
 
-      {/* Row 3: Full-Width Horizontal Pros & Cons (only when present) */}
+      {/* Row 3: 2-Column Bordered Pros & Cons Strip (Figma 938:13913) */}
       {(product.topPro || product.topCon) && (
-        <div className="dk-prod-info__proscons-row">
-          <ProsCons pro={product.topPro} con={product.topCon} padding="none" />
-        </div>
-      )}
-
-      {/* Row 4: Full-Width Traps (only when flagged) */}
-      {traps.length > 0 && (
-        <div className="dk-prod-info__section">
-          <span className="t-body-md" style={{ color: 'var(--text-body)' }}>
-            Traps
-          </span>
-          <div className="dk-prod-info__traps-list">
-            {traps.map(t => (
-              <Badge
-                key={t}
-                tone="error"
-                style={{ width: '100%', height: 'auto', padding: '4px 8px', textAlign: 'left', justifyContent: 'flex-start', alignItems: 'flex-start' }}
-              >
-                {t}
-              </Badge>
-            ))}
+        <div className="dk-prod-info__proscons-strip">
+          <div className="dk-prod-info__kpi-cell">
+            <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
+              Pros
+            </span>
+            <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
+              {product.topPro}
+            </span>
+          </div>
+          <div className="dk-prod-info__kpi-cell">
+            <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
+              Cons
+            </span>
+            <span className="t-body-md" style={{ color: 'var(--text-heading)' }}>
+              {product.topCon}
+            </span>
           </div>
         </div>
       )}
 
-      {/* Row 5: Full-Width Bordered Breakage Timeline Card */}
+      {/* Row 4: Full-Width Traps Badge (no heading label — Figma 855:7013) */}
+      {traps.length > 0 && (
+        <div className="dk-prod-info__traps-list">
+          {traps.map(t => (
+            <Badge
+              key={t}
+              tone="error"
+              style={{ width: '100%', height: 'auto', padding: '4px 8px', textAlign: 'left', justifyContent: 'flex-start', alignItems: 'flex-start' }}
+            >
+              {t}
+            </Badge>
+          ))}
+        </div>
+      )}
+
+      {/* Row 5: Borderless Breakage Timeline (Figma 867:237) */}
       {problems.length > 0 && activeProblem && (
-        <div className="dk-prod-info__timeline-card">
+        <div className="dk-prod-info__section">
           <span className="t-body-md" style={{ color: 'var(--text-body)' }}>
             Breakage Timeline
           </span>
