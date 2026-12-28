@@ -6,7 +6,6 @@ import {
   Badge,
   Button,
   ButtonGroup,
-  ComparisonBars,
   EmptyState,
   Filters,
   IconButton,
@@ -154,19 +153,6 @@ export const ProductScreen: React.FC<ProductScreenProps> = ({
                 key: 'claimed',
                 header: 'CLAIMED',
                 render: s => <span style={{ color: 'var(--text-caption)' }}>{s.claimed}</span>,
-              },
-              {
-                key: 'bars',
-                header: 'DIFF',
-                render: s => (
-                  <ComparisonBars
-                    claimedValue={s.claimedValue}
-                    foundValue={s.foundValue}
-                    verdict={s.verdict}
-                    label={s.label}
-                    lowerIsBetter={s.lowerIsBetter}
-                  />
-                ),
               },
               {
                 key: 'found',
