@@ -105,7 +105,7 @@ All `Semantic` variables are `COLOR` tokens aliased to `Alias` variables with tw
 | `text/placeholder` | `Neutral/600` (`#646464`) | `Neutral/400` (`#979797`) | Placeholder text inside text input fields. |
 | `text/on-action` | `Foundation/White` (`#FFFFFF`) | `Foundation/White` (`#FFFFFF`) | Text placed on filled actionable elements or CTAs. |
 | `text/on-action-hover` | `Foundation/White` (`#FFFFFF`) | `Foundation/White` (`#FFFFFF`) | Text on filled actionable elements or CTAs when hovered. |
-| `text/action` | `Primary/500` (`#1D4ED8`) | `Primary/700` (`#112F82`) | Actionable CTA/link text and default/info `Badge` text. |
+| `text/action` | `Primary/500` (`#1D4ED8`) | `Primary/200` (`#A5B8EF`) | Actionable CTA/link text on neutral or transparent surfaces. |
 | `text/action-hover` | `Primary/600` (`#173EAD`) | `Primary/300` (`#7795E8`) | Hover text on actionable elements or links. |
 | `text/active` | `Primary/500` (`#1D4ED8`) | `Primary/200` (`#A5B8EF`) | Text of unfilled active elements (`Button` Outline/Transparent/Secondary Active, `Breadcrumb` Active). |
 | `text/on-active` | `Primary/500` (`#1D4ED8`) | `Primary/700` (`#112F82`) | Text on top of `surface/active` (`Menu`, `Button Group`, `Tab Bar`, `Tag`, `Button Fill Active`). |

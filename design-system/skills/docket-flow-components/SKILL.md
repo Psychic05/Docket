@@ -17,8 +17,9 @@ description: >-
 ## 1. Core Flow Architecture Rules
 
 1. **Fixed Dialog Dimensions (Never Jump Size):** Every flow dialog uses a fixed outer `DialogShell` width and height that **never changes between steps**. Only the nested inner `.item` variant swaps inside the shell.
-2. **Outer Shell vs. Inner `.item` Split:**
-   - **Outer Shell (`Public`):** `surface/default-primary` (`#FFFFFF`), `2px` (`Border Width/Md`) `OUTSIDE` stroke (`border/default`), `8px` (`Border Radius/Xl`) inner corner radius, **`20px` (`Spacing/xl`) outer padding on all 4 sides**, `0` drop shadow, top-right `36×36` close `Icon Button` at `20px` inset.
+2. **Outer Shell vs. Inner `.item` Split & Accessibility:**
+   - **Outer Shell (`Public`):** `surface/default-primary` (`#FFFFFF` Light / `#191919` Dark), `2px` (`Border Width/Md`) `OUTSIDE` stroke (`border/default`), `8px` (`Border Radius/Xl`) inner corner radius, **`20px` (`Spacing/xl`) outer padding on all 4 sides**, `0` drop shadow, top-right `36×36` close `Icon Button` at `16px–20px` inset.
+   - **Modal Accessibility (`DialogShell.tsx`):** Automatically wires `role="dialog"`, `aria-modal="true"`, `aria-labelledby` (to the first heading), traps keyboard focus (`Tab` / `Shift+Tab`), closes on `Escape`, and restores focus to the trigger element on unmount.
    - **Inner `.item` Set (`Internal`, dot-prefixed `.`):** Bare `0px`-padding step variants using `SPACE_BETWEEN` between the top `Content` stack (`44px` gap on Onboarding / Write Review / Add Variant / Report Product / Report Review / Reply; `60px` gap on Add Product) and bottom `Actions` row (`12px` gap, right-aligned). **Never** place `.item` sets standalone on a page without their outer dialog shell.
 3. **Inline Feedback via `Info Card` (`Type=Info`):** Use `Info Card` (`573:4795`, `Type=Info`) inside flow steps for duplicate detection (`Tone=Info`), preview summaries (`Tone=Default`), submission confirmations (`Tone=Success`), and moderation notices (`Tone=Warning`). Never build ad-hoc callout boxes.
 4. **Unified Metric & Category Rules:**
@@ -38,7 +39,7 @@ description: >-
 | **`Add Variant`** | `712:14020` | **`520 × 660`** | `.add-variant-items` (`710:1733`, `480×620`) | Product Page → `+ Add Variant` next to variant selector. |
 | **`Report Product`** | `712:14018` | **`440 × 672`** | `.report-product-items` (`710:1881`, `400×632`) | Product Page → `Report` in Specs section. |
 | **`Report Review`** | `712:13977` | **`440 × 480`** | `.report-review-items` (`710:1977`, `400×440`) | Review Card → `Report` action. |
-| **`Reply`** | `710:2039` | **`520 × 456`** | `.reply-items` (`480×416`) | Review Card → `Reply` Outline button. |
+| **`Reply`** | `710:2039` | **`520 × 456`** | `.reply-items` (`480×416`) | Review Card → `Reply` Transparent button. |
 
 ---
 
@@ -53,7 +54,7 @@ description: >-
 ### 3.2 `Onboarding` (`675:14334`, `420×510`) & `.onboarding-item` (`675:14309`)
 - **Code:** `design-system/components/custom/Onboarding.tsx` (`flow="onboarding"`).
 - **Steps (`7`, uniform `380×470`, `60px` outer gap, `44px` content gap, `12px` header/actions gap):** `Type=01 · Q1 — First Instinct` (`675:14302`), `Type=02A · Q2A — Quick DIY` (`675:14305`), `Type=02B · Q2B — Tools Owned` (`675:14303`), `Type=03B · Q3B — Past Repairs` (`675:14304`), `Type=Result-1` (`675:14308`), `Type=Result-2` (`675:14307`), `Type=Result-3` (`675:14306`).
-- **Info Card usage:** Result steps use `Info Card` (`Type=Info`, `Tone=Info`, `Pill#819:9` showing `Tier 1 · Casual` / `Tier 2 · DIYer` / `Tier 3 · Pro`) to display unlocked tier capabilities.
+- **Tier Order & Actions:** **Tier 1 = Pro / Technical DIYer** (soldering/mechanical/sealed repairs), **Tier 2 = Everyday DIYer** (basic/precision tools, simple part swaps), **Tier 3 = Casual / Shop-first** (warranty/shop/replacement). Result step uses `Info Card` (`Type=Info`, `Tone=Info`, `Pill#819:9`) and strictly two actions: `Retake Quiz` (`Outline`) + `Apply Tier` / `Save Tier & Continue` (`Fill`) — no `Create Account` button on the result step.
 
 ### 3.3 `Add product` (`701:8195`, `520×640`) & `.add-product items` (`701:8128`)
 - **Code:** `design-system/components/custom/AddProduct.tsx` (`flow="add-product"`).
@@ -84,7 +85,7 @@ description: >-
 - **Steps (`3`, `400×440`):** `Type=Reason` (uses `Info Card` `Tone=Default` for quoted review snippet), `Type=Context`, `Type=Submitted` (uses `Info Card` `Tone=Warning` + `"Under Review"` pill).
 
 ### 3.8 `Reply` (`710:2039`, `520×456`)
-- **Code:** `design-system/components/custom/ReplyFlow.tsx` (`flow="reply"`).
+- **Code:** `design-system/components/custom/Reply.tsx` (`flow="reply"`).
 - **Steps (`2`, `480×416`):** `Type=Compose` (uses `Info Card` `Tone=Default` to quote the parent review), `Type=Posted`.
 
 ---

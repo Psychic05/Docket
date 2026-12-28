@@ -249,7 +249,7 @@
   --text-placeholder: var(--grey-400);
   --text-on-action: var(--white);
   --text-on-action-hover: var(--white);
-  --text-action: var(--indigo-700);
+  --text-action: var(--indigo-200);
   --text-action-hover: var(--indigo-300);
   --text-active: var(--indigo-200);
   --text-on-active: var(--indigo-700);

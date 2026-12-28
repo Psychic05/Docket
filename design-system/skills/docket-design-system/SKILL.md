@@ -21,7 +21,7 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 | Inputs, selects, menus, toggles | `docket-form-elements` | `Label`, `Field`, `Input`, `Menu`, `Dropdown`, `Checkbox`, `Radio Button`, `Switch`, `Text Area`. |
 | CTAs, links, tabs, navbars, pagination, footer | `docket-navigation-elements` | `Button`, `Button Group`, `Icon Button`, `Link`, `Breadcrumb`, `Tab Bar`, `Navbar`, `Pagination Bar`, `Footer`. |
 | Status pills, chips, tables, info cards, media, empty states | `docket-data-display-elements` | `Badge`, `Tag`, `Carousel`, `Progress Bar`, `Info Card` *(formerly `Popup`, 10 variants)*, `Table`, `Avatar`, `Thumbnail`, `Pros/Cons`, `Empty State`. |
-| Domain cards, metrics, profile bar & filters | `docket-custom-components` | `Compare Float`, `Metrics`, `Product Card`, `Review Card`, `Profile-bar`, `Filters` (`→ CUSTOM COMPONENTS`). |
+| Domain cards, metrics, profile bar & filters | `docket-custom-components` | `Compare Float`, `Comparison Header`, `Comparison Bars`, `Metrics`, `Product Info`, `Product Card`, `Review Card`, `Profile-bar`, `Profile Info`, `Filters` (`→ CUSTOM COMPONENTS`). |
 | Multi-step modal dialogs & inner `.item` sets | `docket-flow-components` | Fixed-size `→ FLOWS`: `Signup-Login`, `Onboarding`, `Add product`, `Write Review`, `Add Variant`, `Report Product`, `Report Review`, `Reply` + their `.item` step sets. |
 
 ---
@@ -39,7 +39,8 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 - **All borders are `2px` (`Border Width/Md`, `VariableID:308:1673`) positioned `OUTSIDE` (`strokeAlign = "OUTSIDE"`)** and bound to semantic border tokens (`border/default`, `border/active`, `border/focus`, etc.). Never use `1px` (`Border Width/Sm`) or `INSIDE`/`CENTER` strokes on cards, containers, or components, and keep `clipsContent = false` on parent auto-layout wrappers so outside strokes are never clipped.
 - **Borders vs. Surface Separation Rule:**
   - Use **`border/default` (`Border Width/Md`)** for **interactable components** (buttons, inputs, fields, dropdowns, button groups, checkboxes, radios, navbar search) and floating overlays (`Menu`, `DialogShell`, `Compare Float`).
-  - Use **`surface/default-secondary`** (borderless) for **visually separating static information containers** (`Product Info`, `Review Card`, `Info Card`, non-interactive panels).
+  - Use **`surface/default-secondary`** (borderless) for **visually separating static information containers** (`Product Info`, `Review Card`, `Info Card`, `Thumbnail`, non-interactive panels). On Product pages, Specs, Metrics, and Reviews sections stay borderless without outer section boxes or heading dividers.
+- **Light & Dark Modes:** `Semantic` tokens support both **`Light`** (`296:4`, default) and **`Dark`** (`908:0`, `:root[data-theme="dark"]`) modes, toggled via the `.view-mode` Moon/Sun button in `Navbar`. Always pair `surface/active` with `text/on-active` / `icon/on-active`, `surface/{success|error|warning}` with `text/on-{success|error|warning}`, and `surface/{success|error|warning}-subtle` with `text/{success|error|warning}` so contrast holds in both modes.
 - Create hierarchy using **`2px` borders** on interactive controls and **surface contrast** (`surface/page`, `surface/default-primary`, `surface/default-secondary`).
 - Floating overlays (`Menu`, `Dropdown`, `Info Card`) also remain flat — never add drop shadows to them.
 
@@ -102,6 +103,6 @@ Docket uses three strict structural radius tiers (note exact Alias token names):
 - **Submit button:** Keep enabled unless actively submitting — do not pre-disable Submit while fields are incomplete.
 
 ### 5.2 Accessibility
-- **Contrast:** Meet **WCAG AA** (`4.5:1` for body text, `3:1` for large text and UI boundaries/icons). Watch `warning` yellow/amber tones on light surfaces.
-- **Keyboard Focus:** Use `border/focus` / `border/active` as the consistent keyboard focus ring.
+- **Contrast:** Meet **WCAG 2.1 AA** (`4.5:1` for body text, `3:1` for large text and UI boundaries/icons). `text/caption` and `text/placeholder` use `Neutral/600` (`#646464`) in Light mode for AA contrast; watch warning amber tones and dark-mode action text on dark backgrounds.
+- **Keyboard Focus & Navigation:** Use `border/focus` as the consistent keyboard focus ring (keyboard-only on `.navbar-search`). `DialogShell` provides full focus trapping (`Tab`/`Shift+Tab`), `Escape` close, focus restoration, and `aria-labelledby`; `Dropdown` supports `ArrowUp`/`ArrowDown`/`Escape` and `aria-haspopup="listbox"`; `Input`/`TextArea` wire `aria-describedby` and `aria-invalid`.
 - **Touch Targets:** Minimum **`44×44px`** interactive touch targets on Mobile.

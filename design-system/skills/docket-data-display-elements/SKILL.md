@@ -76,7 +76,7 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
   - `Pill`: short read-only status text (`2px` radius `Border Radius/Md`, `24px` height — e.g., `Best`, `Verified`, `Mixed`, `Overstated`, `Low`).
 - **Variants (`Status` × `Type` — `16` total):**
   - `Status`: `Default` (default), `Info` (Pill only), `Error`, `Success`, `Warning`, `Disabled`
-  - `Type`: `Number` (default — `surface/active` + `text/action` for Default; `surface/{success|warning|error}` + `text/on-{success|warning|error}` for status), `Dot` & `Dot-small` (`surface/active` or `surface/{success|warning|error}`), `Pill` (`surface/default-secondary` + `text/body` for Default; `surface/active` + `text/action` for Info; `surface/{success|warning|error}-subtle` + `text/{success|warning|error}` for status).
+  - `Type`: `Number` (default — `surface/active` + `text/on-active` for Default; `surface/{success|warning|error}` + `text/on-{success|warning|error}` for status), `Dot` & `Dot-small` (`surface/active` or `surface/{success|warning|error}`), `Pill` (`surface/default-secondary` + `text/body` for Default; `surface/active` + `text/on-active` for Info; `surface/{success|warning|error}-subtle` + `text/{success|warning|error}` for status).
   - Pill IDs: `Default/Pill` (`503:16257`), `Error/Pill` (`503:16259`), `Success/Pill` (`503:16261`), `Warning/Pill` (`503:16263`).
   - Dot-small IDs: `Default` (`494:16237`), `Error` (`494:16238`), `Success` (`494:16239`), `Warning` (`494:16240`).
 - **Properties:** `↪ Content#315:64` (`TEXT`, default `"99"`).
@@ -95,9 +95,9 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 - **Properties:** `↪ Content#316:67` (`TEXT`, `"Completion: 10%"`), `Label#316:68` (`BOOLEAN`, `true`).
 
 ### 3.5 `Info Card` (`573:4795` — `COMPONENT_SET`, formerly `Popup`)
-- **Usage:** Unified notification banner (`Type=Snackbar`) and inline status/summary callout (`Type=Info`). **Purely flat** (`2px` border, `4px` inner radius, zero drop shadow).
+- **Usage:** Unified notification banner (`Type=Snackbar`) and inline status/summary callout (`Type=Info`). **Purely flat and borderless** (`border: none`, `4px` inner radius, zero drop shadow) — separated purely by surface fill (`surface/default-primary`, `surface/active`, `surface/error-subtle`, `surface/success-subtle`, `surface/warning-subtle`; Snackbar progress fill uses `surface/action`, `surface/error`, `surface/success`, `surface/warning`).
   - **Do:** Show at most **1 `Type=Snackbar`** at a time. Use `Type=Info` inline inside flows for duplicate alerts (`Info`), preview summaries (`Default`), confirmations (`Success`), and moderation status (`Warning`).
-  - **Don't:** Stack multiple Snackbars, add drop shadows, or use for author attribution (use `Profile-bar`).
+  - **Don't:** Stack multiple Snackbars, add borders or drop shadows, or use for author attribution (use `Profile-bar`).
 - **Variants (`Type` × `Tone` — `10` total):**
   - `Type=Snackbar` × `Tone=Default | Info | Error | Success | Warning` (`775:10293`, `316:6191`, `774:10093`, `775:10178`, `775:10217`)
   - `Type=Info` × `Tone=Default | Info | Error | Success | Warning` (`775:10308`, `573:4796`, `774:10108`, `775:10193`, `775:10232`)
@@ -118,7 +118,7 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
 - **`.avatar-item` Properties:** `↪ Initials#318:6` (`TEXT`, `"CP"`, max 2 chars when no image fill).
 
 ### 3.8 `Thumbnail` (`346:1379` — `COMPONENT_SET`)
-- **Usage:** Responsive image container organized by aspect ratio (`Border Radius/Md`, `2px`). On hover (`Status=Hover`), border transitions from `border/default` to `border/action-hover` (`#173EAD`).
+- **Usage:** Responsive **borderless** (`border: none`) image container organized by aspect ratio (`Border Radius/Md`, `2px`) on `surface/default-secondary`. On hover (`Status=Hover`), applies `border/action-hover` (`#173EAD`).
 - **Variants (`Aspect Ratio` × `Status` — `9` total):** `16:9` | `4:3` | `1:1` × `Filled` | `Hover` (`804:11120`, `804:11121`, `804:11122`) | `Empty` (upload button).
 
 ### 3.9 `Pros/Cons` (`561:3953` — `COMPONENT_SET`)

@@ -524,7 +524,7 @@ svg.lucide {
   line-height: var(--caption-lh); /* 16px */
   font-weight: 300;
 }
-.dk-badge--pill.dk-badge--default { background: var(--surface-active); color: var(--text-action); }
+.dk-badge--pill.dk-badge--default { background: var(--surface-active); color: var(--text-on-active); }
 .dk-badge--pill.dk-badge--neutral { background: var(--surface-default-secondary); color: var(--text-body); }
 .dk-badge--pill.dk-badge--success { background: var(--surface-success-subtle); color: var(--text-success); }
 .dk-badge--pill.dk-badge--warning { background: var(--surface-warning-subtle); color: var(--text-warning); }
@@ -535,7 +535,7 @@ svg.lucide {
   height: 24px;
 }
 
-/* Number (32x32 circle — Figma: surface/active + text/action, status uses surface/* + text/on-*) */
+/* Number (32x32 circle — surface/active + text/on-active, status uses surface/* + text/on-*) */
 .dk-badge--number {
   width: 32px;
   height: 32px;
@@ -543,9 +543,9 @@ svg.lucide {
   font-size: var(--body-sm-size);
   line-height: 1;
   font-weight: 400;
-  color: var(--text-action);
+  color: var(--text-on-active);
 }
-.dk-badge--number.dk-badge--default { background: var(--surface-active); color: var(--text-action); }
+.dk-badge--number.dk-badge--default { background: var(--surface-active); color: var(--text-on-active); }
 .dk-badge--number.dk-badge--neutral { background: var(--surface-default-secondary); color: var(--text-body); }
 .dk-badge--number.dk-badge--success { background: var(--surface-success); color: var(--text-on-success); }
 .dk-badge--number.dk-badge--warning { background: var(--surface-warning); color: var(--text-on-warning); }

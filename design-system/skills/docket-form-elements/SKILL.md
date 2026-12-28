@@ -60,8 +60,8 @@ Text area (315:4789)       ──▶ wraps Label (312:2209) + .text-area-item (3
 ## 3. Component-by-Component Specifications
 
 ### 3.1 `Label` (`312:2209` — `COMPONENT_SET`)
-- **Usage:** Place above inputs, text areas, and dropdowns; keep copy to 1–4 words.
-- **Variants (`Type`):** `Type=Default` (`312:2207`), `Type=Required` (`312:2210`).
+- **Usage:** Place above inputs, text areas, and dropdowns; keep copy to 1–4 words. Uses `text/heading` for label copy, `icon/error` for the required `*` indicator, and `icon/action` for the optional help icon.
+- **Variants (`Type`):** `Type=Default` (`312:2207`), `Type=Required` (`312:2210`), `Type=Skeleton`.
 - **Properties:** `Content#315:60` (`TEXT`, `"Label"`), `Icon#374:4` (`BOOLEAN`, `true`).
 
 ### 3.2 `Field` (`312:2381` — `COMPONENT_SET`)
@@ -73,7 +73,7 @@ Text area (315:4789)       ──▶ wraps Label (312:2209) + .text-area-item (3
 - **Properties:** `Label#312:10` (`TEXT`, `"Text"`), `Icon Left#312:13` (`BOOLEAN`, `true`), `↪ Icon Left#312:16` (`INSTANCE_SWAP`), `Icon Right#312:19` (`BOOLEAN`, `true`), `↪ Icon Right#312:22` (`INSTANCE_SWAP`).
 
 ### 3.3 `Input` (`312:2748` — `COMPONENT_SET`)
-- **Usage:** Complete form field (`Label` + `Field` + optional `Hint Copy`). Always use `Input` instead of placing `Label` and `Field` separately.
+- **Usage:** Complete form field (`Label` + `Field` + optional `Hint Copy`). Always use `Input` instead of placing `Label` and `Field` separately. Automatically wires `htmlFor`, `aria-describedby` (hint/error), and `aria-invalid` on error.
 - **Variants (`Type`):** `Type=Default` (`312:2735`), `Type=Email` (`312:2749`).
 - **Properties:**
   - `Label#374:7` (`BOOLEAN`, default `true`)
@@ -90,10 +90,10 @@ Text area (315:4789)       ──▶ wraps Label (312:2209) + .text-area-item (3
 - **`.menu-Item` Properties:** `Label#312:32` (`TEXT`, `"Menu"`), `Icon#312:34` (`BOOLEAN`, `true`), `↪ Icon#312:33` (`INSTANCE_SWAP`).
 
 ### 3.5 `Dropdown` (`313:3702` — `COMPONENT_SET`)
-- **Usage:** Dropdown selector combining `Input` + `Menu`. **Purely flat** (`2px` border, zero drop shadow).
+- **Usage:** Dropdown selector combining `Input` + `Menu`. **Purely flat** (`2px` border, zero drop shadow). Supports full keyboard navigation (`ArrowDown`/`ArrowUp` to open/cycle options, `Escape` to close and return focus) and ARIA (`aria-haspopup="listbox"`, `aria-expanded`, `aria-labelledby`, `aria-describedby`).
   - **Do:** Use for **5+ options** or form selection inputs.
   - **Don't:** Use for 2–4 local mode toggles (use `Button Group`) or add drop shadows to the open `Menu`.
-- **Variants (`Type`):** `Type=Default` (`313:3572`, closed), `Type=Open` (`374:1728`, floating menu).
+- **Variants (`Type`):** `Type=Default` (`313:3572`, closed), `Type=Open` (`374:1728`, floating menu), `Type=Skeleton`.
 
 ### 3.6 `Checkbox Label` (`315:4665`) & `.checkbox-item` (`315:4626`)
 - **Outer Properties:** `Label#315:46` (`BOOLEAN`, `true`), `↪ Content#315:47` (`TEXT`, `"Hello"`).
@@ -105,7 +105,7 @@ Text area (315:4789)       ──▶ wraps Label (312:2209) + .text-area-item (3
 
 ### 3.8 `Switch Label` (`315:4762`) & `.switch-item` (`315:4740`)
 - **Outer Properties:** `Label#315:51` (`BOOLEAN`, `true`), `↪ Content#315:50` (`TEXT`, `"Hello"`).
-- **`.switch-item` Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Unselected`, `Selected`.
+- **`.switch-item` Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Unselected` (thumb `text/disabled`, focus thumb `surface/action`), `Selected` (thumb `icon/on-action`, hover thumb `icon/on-action-hover`), `Skeleton`.
 
 ### 3.9 `Text area` (`315:4789`) & `.text-area-item` (`315:4886`)
 - **Outer Properties:** `Hint Copy#315:52` (`BOOLEAN`, `true`), `↪ Content#315:53` (`TEXT`, `"Hint Copy"`).

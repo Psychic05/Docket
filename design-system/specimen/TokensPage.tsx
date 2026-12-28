@@ -94,7 +94,7 @@ const SEMANTIC_GROUPS: Array<{ title: string; tokens: Array<[string, string, str
       ['--text-placeholder', 'Neutral 600 / 400', '#646464'],
       ['--text-on-action', 'White / White', '#FFFFFF'],
       ['--text-on-action-hover', 'White / White', '#FFFFFF'],
-      ['--text-action', 'Primary 500 / 700', '#1D4ED8'],
+      ['--text-action', 'Primary 500 / 200', '#1D4ED8'],
       ['--text-action-hover', 'Primary 600 / 300', '#173EAD'],
       ['--text-active', 'Primary 500 / 200', '#1D4ED8'],
       ['--text-on-active', 'Primary 500 / 700', '#1D4ED8'],

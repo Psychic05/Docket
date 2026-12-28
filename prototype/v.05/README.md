@@ -1,6 +1,6 @@
-# Docket Prototype `v.05`
+# Docket Prototype `v.05` (Frozen Snapshot)
 
-Built directly on the live `design-system/` (tokens, 45 standalone components, updated Docket skills, and Live Specimen).
+Frozen historical milestone at commit `25f3117` using its self-contained `src/frozen-design-system/` snapshot so future `design-system/` and `v.065+` updates never mutate `v.05`.
 
 ## What's New in `v.05`
 - **100% Design System Component Purity:** Every screen (`Home`, `Search`, `Product`, `Compare`, `Profile`) composes real Docket primitives (`Field` w/ `Default-Active`/`Filled-Active`, `Dropdown`, `Breadcrumb`, `TabBar`, `Table`, `Thumbnail`, `AvatarGroup`, `AvatarLabel`, `EmptyState`, `Link`, `Button`/`ButtonGroup` locked at `36px`, `Navbar` at `60px`).

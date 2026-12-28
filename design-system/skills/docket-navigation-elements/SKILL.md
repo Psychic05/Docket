@@ -26,7 +26,7 @@ Always instantiate **Public Components** on screens. Dot-prefixed components (`.
 | **`Link`** | `COMPONENT_SET` (`313:3875`) | — | Inline navigation link to other pages. Right icon should always remain visible to indicate a link. |
 | **`Breadcrumb`** | `COMPONENT` (`314:4532`) | `.breadcrumb-items` (`314:4327`) | Displays the hierarchical path of pages taken by the user. Item count is flexible. |
 | **`Tab Bar`** | `COMPONENT` (`315:5637`) | `.tab-items` (`315:5235`) | Horizontal tab switcher for sections/pages. Flexible item count, **max 8 items**. |
-| **`Navbar`** | `COMPONENT_SET` (`430:2048`) | `.navbar-search` (`432:2288`) | Top navigation bar across all screen types (`Default` vs. `Search` × `Guest`, `Logged In`, `Onboarding`). |
+| **`Navbar`** | `COMPONENT_SET` (`430:2048`) | `.navbar-search` (`432:2288`), `.view-mode` (Moon/Sun theme toggle) | Top navigation bar across all screen types (`Default` vs. `Home` × `Guest`, `Logged In`, `Onboarding`) with Light/Dark theme switcher. |
 | **`Pagination Bar`** | `COMPONENT` (`575:5190`) | — | Page-number navigation bar with optional results context text for search results or long lists. |
 | **`Footer`** | `COMPONENT` (`581:5309`) | — | Bottom page footer chrome across Docket screens. |
 
@@ -52,8 +52,9 @@ Breadcrumb (314:4532)
 Tab Bar (315:5637)
  └── .tab-items (315:5235) × 1..8 [Type=Selected for active tab, Type=Default for inactive]
 
-Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboarding]
- └── .navbar-search (432:2288) [Type=Default (compact icon) | Expanded (search field)]
+Navbar (430:2048) [Type=Default | Home × Status=Guest | Logged In | Onboarding]
+ ├── .navbar-search (432:2288) [Type=Default | Filled × Status=Default | Active | Focus] (keyboard-only focus ring)
+ └── .view-mode [Type=moon | sun] (Light/Dark theme toggle Icon Button, icon/action)
 ```
 
 ---
@@ -101,17 +102,18 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **`.tab-items` Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default` (inactive), `Selected` (active, uses `surface/active`, `border/active`, `text/on-active`, `icon/on-active`).
 - **`.tab-items` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`).
 
-### 3.7 `Navbar` (`430:2048` — `COMPONENT_SET`) & `.navbar-search` (`432:2288`)
-- **Usage:** Top navigation bar (`60px` height, `20px` horizontal padding, `2px` bottom border) for all screen types; pick the variant matching the screen and auth state. Never use `.navbar-search` standalone.
-  - **Do:** Always use the built-in `Navbar` variants as designed.
+### 3.7 `Navbar` (`430:2048` — `COMPONENT_SET`), `.navbar-search` (`432:2288`) & `.view-mode`
+- **Usage:** Top navigation bar (`60px` height, `20px` horizontal padding, `2px` bottom border) for all screen types; pick the variant matching the screen and auth state. Every variant includes the `.view-mode` Light/Dark theme toggle (`Transparent` `Icon Button` with Moon/Sun in `icon/action`, toggling `data-theme="light" | "dark"`). Never use `.navbar-search` or `.view-mode` standalone.
+  - **Do:** Always use the built-in `Navbar` variants as designed. Keep `.navbar-search` focus ring keyboard-only (do not show outer focus outline on mouse click).
   - **Don't:** Detach or invent ad-hoc navigation bars or custom icons.
 - **`Navbar` Variants (`5` — all `60px` height):**
-  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare, Sign Up, Log In.
-  - `Type=Default, Status=Logged In` (`430:2217`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | Compare + User `Icon Button`.
-  - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding header: Docket wordmark | `Exit to Home` transparent `Button`.
-  - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | `Find My Tier` (`Transparent`), Compare (`Transparent`), Sign Up (`Transparent`), Log In (`Fill`).
-  - `Type=Home, Status=Logged In` (`627:5685`) — Authenticated Home landing (no inline search bar): Menu + Docket | Compare + User `Icon Button`.
-- **`.navbar-search` Variants (`2`):** `Type=Default` (`432:2287`, compact icon to conserve space), `Type=Expanded` (`432:2289`, open search field).
+  - `Type=Default, Status=Guest` (`430:2049`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | `.view-mode` theme toggle, Compare, Sign Up, Log In.
+  - `Type=Default, Status=Logged In` (`430:2217`) — Standard pages with Menu + Docket | `Category` `Dropdown` + `.navbar-search` | `.view-mode` theme toggle, Compare + User `Icon Button`.
+  - `Type=Default, Status=Onboarding` (`548:3345`) — Focused onboarding header: Docket wordmark | `.view-mode` theme toggle, `Exit to Home` transparent `Button`.
+  - `Type=Home, Status=Guest` (`627:5659`) — Home landing (no inline search bar): Menu + Docket | `.view-mode` theme toggle, `Find My Tier` (`Transparent`), Compare (`Transparent`), Sign Up (`Transparent`), Log In (`Fill`).
+  - `Type=Home, Status=Logged In` (`627:5685`) — Authenticated Home landing (no inline search bar): Menu + Docket | `.view-mode` theme toggle, Compare + User `Icon Button`.
+- **`.navbar-search` Variants:** `Type=Default | Filled` × `Status=Default | Active | Focus`.
+- **`.view-mode` Variants:** `Type=moon` (Light mode → switch to Dark), `Type=sun` (Dark mode → switch to Light).
 
 ### 3.8 `Pagination Bar` (`575:5190` — `COMPONENT`)
 - **Usage:** Displays page numbers and optional item range context on Search Results or long review lists.
