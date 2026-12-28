@@ -86,7 +86,7 @@ Text area (315:4789)       ──▶ wraps Label (312:2209) + .text-area-item (3
 - **`Menu` Properties:** `Scroll Bar#432:0` (`BOOLEAN`, default `false`).
 - **`.menu-Item` Variants (`Status` × `Type` — 6 total):**
   - `Status`: `Default`, `Hover`, `Disabled`
-  - `Type`: `Unselected` (default), `Selected` (uses `surface/active`, `border/active`, `text/active`, `icon/active`)
+  - `Type`: `Unselected` (default), `Selected` (uses `surface/active`, `border/active`, `text/on-active`, `icon/on-active`)
 - **`.menu-Item` Properties:** `Label#312:32` (`TEXT`, `"Menu"`), `Icon#312:34` (`BOOLEAN`, `true`), `↪ Icon#312:33` (`INSTANCE_SWAP`).
 
 ### 3.5 `Dropdown` (`313:3702` — `COMPONENT_SET`)

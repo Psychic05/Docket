@@ -383,22 +383,3 @@
 @media (max-width: 860px) {
   .dk-profile-layout { grid-template-columns: 1fr; }
 }
-.dk-tabs {
-  display: flex;
-  gap: 20px;
-  border-bottom: var(--border-width-md) solid var(--border-default);
-}
-.dk-tab {
-  background: none;
-  border: none;
-  border-bottom: var(--border-width-md) solid transparent;
-  margin-bottom: -2px;
-  padding: 8px 2px;
-  font-size: 14px;
-  color: var(--text-body);
-  cursor: pointer;
-}
-.dk-tab.is-active {
-  color: var(--text-action);
-  border-bottom-color: var(--border-action);
-}

@@ -347,9 +347,9 @@
   z-index: 0;
   background: var(--surface-default-secondary);
 }
-.dk-metric--good .dk-metric__bar { background: var(--surface-success); }
-.dk-metric--moderate .dk-metric__bar { background: var(--surface-warning); }
-.dk-metric--bad .dk-metric__bar { background: var(--surface-error); }
+.dk-metric--good .dk-metric__bar { background: var(--surface-success-subtle); }
+.dk-metric--moderate .dk-metric__bar { background: var(--surface-warning-subtle); }
+.dk-metric--bad .dk-metric__bar { background: var(--surface-error-subtle); }
 .dk-metric > *:not(.dk-metric__bar) {
   position: relative;
   z-index: 1;

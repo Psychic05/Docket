@@ -35,7 +35,7 @@ export const Metrics: React.FC<MetricsProps> = ({ metrics }) => (
             role="button"
             aria-label={`What ${m.label} means: ${helpText}`}
           >
-            <HelpCircle size={20} color="var(--icon-caption)" aria-hidden="true" />
+            <HelpCircle size={20} color="var(--icon-default)" aria-hidden="true" />
             <span className="dk-metric__tooltip" role="tooltip">
               {helpText}
             </span>

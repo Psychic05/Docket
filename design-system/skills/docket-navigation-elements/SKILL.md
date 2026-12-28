@@ -65,7 +65,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - **Do:** Use at most **1 Primary (`Type=Fill`) CTA per section**; use `Secondary`, `Outline`, and `Transparent` for lower-priority actions. Use direct Verb + Noun labels.
   - **Don't:** Place two Primary (`Type=Fill`) buttons side-by-side or add drop shadows.
 - **Variants (`Status` × `Type` — `26` total):**
-  - `Status`: `Default`, `Hover` *(`Outline` hovers to solid `surface/action-hover` + `text/on-action-hover`; `Outline-Secondary` hovers to `surface/default-secondary`)*, `Focus`, **`Active`** *(Fill: `surface/active` + `border/active` + `text/active`; Outline & Outline-Secondary: transparent + `border/active` + `text/active`; Transparent & Secondary: transparent + `text/active`)*, `Disabled` *(`Outline` & `Outline-Secondary` stay transparent with `border/disabled`)*
+  - `Status`: `Default`, `Hover` *(`Outline` hovers to solid `surface/action-hover` + `text/on-action-hover`; `Outline-Secondary` hovers to `surface/default-secondary` + `border/default-secondary`)*, `Focus`, **`Active`** *(Fill: `surface/active` + `border/active` + `text/on-active` + `icon/on-active`; Outline & Outline-Secondary: transparent + `border/active` + `text/active` + `icon/active`; Transparent & Secondary: transparent + `text/active` + `icon/active`)*, `Disabled` *(`Outline` & `Outline-Secondary` stay transparent with `border/disabled`)*
   - `Type`: `Fill` (primary CTA, default), `Outline` (secondary action), **`Outline-Secondary`** (neutral bordered CTA), `Transparent` (tertiary action), `Secondary` (borderless neutral CTA), `Skeleton`.
 - **Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`), `Icon Right#311:7` (`BOOLEAN`, `true`), `↪ Icon Right#311:9` (`INSTANCE_SWAP`).
 
@@ -74,7 +74,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
   - **Do:** Use for switching local display modes or in-place filters (**2–4 options**, e.g. Grid/List).
   - **Don't:** Use for top-level page/view switching (use `Tab Bar`) or 5+ choices (use `Dropdown`).
 - **`Button Group` Variants (`2`):** `Type=Default` (`316:6067`), `Type=Icon` (`316:6106`).
-- **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover` *(uses `surface/action-hover`, `border/action-hover`, `text/on-action-hover` — applies on inactive items only; keep `Selected` items in their consistent active tint on hover/click)*, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `text/active`, `icon/active`, no extra inner border)*; `Type`: `Default`, `Icon`. Canonical height: `36px`.
+- **`.button-group-item` Variants (`10`):** `Status`: `Default`, `Hover` *(uses `surface/action-hover`, `border/action-hover`, `text/on-action-hover` — applies on inactive items only; keep `Selected` items in their consistent active tint on hover/click)*, `Disabled`, `Focus`, `Selected` *(uses `surface/active`, `border/active`, `text/on-active`, `icon/on-active`)*; `Type`: `Default`, `Icon`. Canonical height: `36px`.
 - **`.button-group-item` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon#311:6` (`BOOLEAN`, `true`), `↪ Icon#311:8` (`INSTANCE_SWAP`).
 
 ### 3.3 `Icon Button` (`311:2065` — `COMPONENT_SET`)
@@ -98,7 +98,7 @@ Navbar (430:2048) [Type=Default | Search × Status=Guest | Logged In | Onboardin
 - **Usage:** Used to change content type and switch top-level sections/views. Flexible item count (**2–5 tabs recommended**, max 8). Never use `.tab-items` standalone.
   - **Do:** Use for switching top-level views/sections (2–5 tabs recommended, max 8).
   - **Don't:** Use for local display mode toggles (use `Button Group`) or form inputs (use `Dropdown`).
-- **`.tab-items` Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default` (inactive), `Selected` (active, uses `border/active`, `text/active`, `icon/active`).
+- **`.tab-items` Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default` (inactive), `Selected` (active, uses `surface/active`, `border/active`, `text/on-active`, `icon/on-active`).
 - **`.tab-items` Properties:** `Label#311:5` (`TEXT`, `"Button"`), `Icon Left#311:6` (`BOOLEAN`, `true`), `↪ Icon Left#311:8` (`INSTANCE_SWAP`).
 
 ### 3.7 `Navbar` (`430:2048` — `COMPONENT_SET`) & `.navbar-search` (`432:2288`)

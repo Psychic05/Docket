@@ -63,7 +63,7 @@ const PAGE_META: Record<ActivePage, { eyebrow: string; title: string; subtitle: 
   tokens: {
     eyebrow: 'Foundations · 02',
     title: 'Tokens & Variables',
-    subtitle: 'All 50 Semantic color tokens, Alias spacing/geometry variables, and the responsive Saira + Inter type scale.',
+    subtitle: 'All 56 Semantic color tokens (Light & Dark), Alias spacing/geometry variables, and the responsive Saira + Inter type scale.',
   },
   form: {
     eyebrow: 'Components · 01',
@@ -808,7 +808,7 @@ export const SpecimenApp: React.FC = () => {
                     slides={[
                       <div key="1" style={{ padding: 32, textAlign: 'center', background: 'var(--surface-active)' }}>Slide 1 — Owner Chassis Photo</div>,
                       <div key="2" style={{ padding: 32, textAlign: 'center', background: 'var(--surface-default)' }}>Slide 2 — Internal SSD Bay</div>,
-                      <div key="3" style={{ padding: 32, textAlign: 'center', background: 'var(--surface-success)' }}>Slide 3 — 18-Month Wear Check</div>,
+                      <div key="3" style={{ padding: 32, textAlign: 'center', background: 'var(--surface-success-subtle)' }}>Slide 3 — 18-Month Wear Check</div>,
                     ]}
                   />
                 </div>

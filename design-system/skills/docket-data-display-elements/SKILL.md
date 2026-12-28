@@ -75,15 +75,15 @@ Avatar Group (318:2158) ──▶ .avatar-item (318:2133) × 1..8 (+ 9th overflo
   - `Dot-small`: compact `12×12` dot to conserve space.
   - `Pill`: short read-only status text (`2px` radius `Border Radius/Md`, `24px` height — e.g., `Best`, `Verified`, `Mixed`, `Overstated`, `Low`).
 - **Variants (`Status` × `Type` — `16` total):**
-  - `Status`: `Default` (default), `Error`, `Success`, `Warning`
-  - `Type`: `Number` (default), `Dot`, `Dot-small`, `Pill`
+  - `Status`: `Default` (default), `Info` (Pill only), `Error`, `Success`, `Warning`, `Disabled`
+  - `Type`: `Number` (default — `surface/active` + `text/action` for Default; `surface/{success|warning|error}` + `text/on-{success|warning|error}` for status), `Dot` & `Dot-small` (`surface/active` or `surface/{success|warning|error}`), `Pill` (`surface/default-secondary` + `text/body` for Default; `surface/active` + `text/action` for Info; `surface/{success|warning|error}-subtle` + `text/{success|warning|error}` for status).
   - Pill IDs: `Default/Pill` (`503:16257`), `Error/Pill` (`503:16259`), `Success/Pill` (`503:16261`), `Warning/Pill` (`503:16263`).
   - Dot-small IDs: `Default` (`494:16237`), `Error` (`494:16238`), `Success` (`494:16239`), `Warning` (`494:16240`).
 - **Properties:** `↪ Content#315:64` (`TEXT`, default `"99"`).
 
 ### 3.2 `Tag` (`315:5003` — `COMPONENT_SET`)
 - **Usage:** Interactive filter/active item chip that can be toggled on/off. Never use for read-only status labels (use `Badge` `Type=Pill` instead).
-- **Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default` (`+`), `Selected` (`×`, uses `surface/active`, `border/active`, `text/active`, `icon/active`).
+- **Variants (`8`):** `Status`: `Default`, `Hover`, `Focus`, `Disabled`; `Type`: `Default` (`+`), `Selected` (`×`, uses `surface/active`, `border/active`, `text/on-active`, `icon/on-active`).
 - **Properties:** `↪ Content#315:66` (`TEXT`, `"Tag"`).
 
 ### 3.3 `Carousel` (`315:5800`), `.carousel-item` (`315:5717`) & `.carousel-bar` (`315:5790`)

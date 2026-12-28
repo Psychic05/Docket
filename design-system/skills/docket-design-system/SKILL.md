@@ -16,7 +16,7 @@ Load **this Hub first**, then load **only** the spoke skills relevant to your ta
 
 | Need | Load Spoke Skill | Covers |
 |---|---|---|
-| Colors, spacing, radius, stroke, responsive tokens | `docket-variables` | All 235 variables across `Primitive`, `Alias`, `Semantic`, and `Responsive` (`Desktop`/`Mobile`) collections. |
+| Colors, spacing, radius, stroke, responsive tokens | `docket-variables` | All 263 variables across `Primitive`, `Alias`, `Semantic` (`Light`/`Dark`), and `Responsive` (`Desktop`/`Mobile`) collections. |
 | Headings, body, caption typography | `docket-type-styles` | `H1`–`H6` (`Saira`), `body-lg` / `body-md` / `body-md-underlined` / `body-sm` / `caption` (`Inter`). |
 | Inputs, selects, menus, toggles | `docket-form-elements` | `Label`, `Field`, `Input`, `Menu`, `Dropdown`, `Checkbox`, `Radio Button`, `Switch`, `Text Area`. |
 | CTAs, links, tabs, navbars, pagination, footer | `docket-navigation-elements` | `Button`, `Button Group`, `Icon Button`, `Link`, `Breadcrumb`, `Tab Bar`, `Navbar`, `Pagination Bar`, `Footer`. |
