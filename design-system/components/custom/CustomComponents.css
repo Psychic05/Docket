@@ -221,10 +221,6 @@
   flex-direction: column;
   gap: var(--space-lg); /* 16px (Spacing/lg) between Thumbnail and title/header */
   min-width: 240px;
-  transition: border-color 0.12s ease;
-}
-.dk-pcard:hover {
-  border-color: var(--border-active);
 }
 .dk-pcard--list {
   flex-direction: row;
