@@ -108,10 +108,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         tier="same"
         tierLabel={user.tier ? TIER_META[user.tier].short : 'Tier Uncalibrated'}
         stats={[
-          { label: 'Verified Reviews', value: String(displayedReviews.length) },
-          { label: 'Helpful Votes', value: '412 (Top 5%)' },
-          { label: 'Owned Products', value: `${ownedCount} tracked` },
-          { label: 'Avg. Ownership', value: '2.1 years' },
+          { label: 'Verified Reviews', value: String(displayedReviews.length), sub: '100% owner logs' },
+          { label: 'Helpful Votes', value: '412', sub: 'Top 5% contributor' },
+          { label: 'Owned Products', value: String(ownedCount), sub: 'Tracked in garage' },
+          { label: 'Avg. Ownership', value: '2.1 yrs', sub: 'Across categories' },
         ]}
         onSettings={() => setTab('settings')}
         onFlag={onStartOnboarding}

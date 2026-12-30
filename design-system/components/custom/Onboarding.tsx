@@ -13,19 +13,19 @@ export interface OnboardingProps {
 
 const UNLOCKS: Record<ReviewerTier, string[]> = {
   1: [
-    'Product pages default to your Tier 1 perspective anytime.',
-    'Prioritizes Part Cost Ratio, Bricking Risk, and SKU Variant Alerts.',
+    'Product pages default to your Tier 1 perspective.',
+    'Prioritizes Part Cost Ratio, Bricking Risk, and SKU Variant.',
     'Enables 1-click Hide Novice Setup Errors in review feeds.',
   ],
   2: [
-    'Product pages default to your Tier 2 perspective anytime.',
-    'Surfaces Claimed vs. Reality specs and Easy DIY vs. Pro-Shop tags.',
-    'Shows upfront whether basic screwdrivers cover common fixes.',
+    'Product pages default to your Tier 2 perspective.',
+    'Shows Claimed vs. Found specs and DIY vs Pro-Shop tags.',
+    'Shows upfront whether basic tools cover common fixes.',
   ],
   3: [
-    'Product pages default to your Tier 3 perspective anytime.',
-    'Highlights True Cost / Year, warranty reliability, and service scores.',
-    'Flags complex internal repairs upfront as Pro-Shop Recommended.',
+    'Product pages default to your Tier 3 perspective.',
+    'Highlights True Cost / Year, warranty reliability, and scores.',
+    'Flags complex repairs upfront as Pro-Shop Recommended.',
   ],
 };
 
@@ -94,13 +94,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                 name="q1"
                 checked={q1 === 'replace'}
                 onChange={() => setQ1('replace')}
-                label="Use a workaround, claim warranty, take it to a shop, or replace it"
+                label="Use a workaround, try to claim warranty, take it to a repair shop, or replace it"
               />
               <RadioButtonLabel
                 name="q1"
                 checked={q1 === 'fix'}
                 onChange={() => setQ1('fix')}
-                label="Look up a fix (YouTube / Reddit) and try fixing it myself"
+                label="Look up a fix online (YouTube/Reddit/forums) and try fixing it myself"
               />
             </div>
           </div>
@@ -127,13 +127,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                 name="q2a"
                 checked={q2a === 'never'}
                 onChange={() => setQ2a('never')}
-                label="No, never — I prefer a shop, warranty, or replacement"
+                label="No, never, I prefer a shop, warranty, or replacement"
               />
               <RadioButtonLabel
                 name="q2a"
                 checked={q2a === 'quick'}
                 onChange={() => setQ2a('quick')}
-                label="Yes, simple swaps under an hour when risk is low"
+                label="Yes, simple swaps that take about an hour when the risk is low"
               />
             </div>
           </div>
@@ -234,7 +234,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
           <div className="dk-dialog__actions">
             <Button variant="outline" onClick={() => setStep('q1')}>Retake Quiz</Button>
             <Button variant="fill" onClick={() => onSaveTier(tier)}>
-              {isGuest ? 'Apply Tier' : 'Save Tier & Continue'}
+              Go to Home
             </Button>
           </div>
         </>
